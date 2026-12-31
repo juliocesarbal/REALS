@@ -1,5 +1,9 @@
 # ASCII IA · Seguimiento
 
+## Biblioteca de música · 31 de diciembre de 2026
+
+- [x] Verificar las nueve grabaciones de la [biblioteca privada](../../guias/musica.md). Las aperturas aceptan MP3 con `--pista`. Se verificaron *Nanana* y *Dare* con los 3.600 cuadros del tren y *Tokyo Drift X Gypsy Woman* con el corte de 20 s. La música es la pista principal y se recalcula el pulso antes de animar. Las pruebas se hicieron localmente sin enviar otra revisión.
+
 ## Edición desde el chat del titular · 31 de diciembre de 2026
 
 - [x] Vincular *Flor de señal* y *El tren de la lluvia* con su [catálogo de retoques](guias/retoques.md) y sus tiempos originales.

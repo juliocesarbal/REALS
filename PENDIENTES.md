@@ -1,10 +1,10 @@
 # Estado general
 
-**Organización local · 31 de diciembre de 2026 UTC.** Cinco líneas tienen motor y tres conservan guías de diseño. Telegram confirmó las [cinco piezas de 120 s](guias/revision.html) y sus cinco copias de opinión. Los cuatro pilotos previos siguen disponibles. Se comprobó el botón **↩️ Responder** en los once originales editables, incluidos los dos de Roblox. Las decisiones se consultan por versión.
+**Organización local · 31 de diciembre de 2026 UTC.** Cinco líneas tienen motor y tres conservan guías de diseño. Telegram confirmó las [cinco piezas de 120 s](guias/revision.html) y sus cinco copias de opinión. Los cuatro pilotos previos siguen disponibles. Se comprobó el botón **↩️ Responder** en los doce originales editables, incluidos los dos de Roblox. La [V3 de boxeo](guias/revision.html#el-tercer-golpe) conserva su revisión propia. Las decisiones se consultan por versión.
 
 | Línea | Próxima decisión cuando se retome |
 |---|---|
-| [Historias IA](agentes/historias-ia/PENDIENTES.md) | *La última curva* V1 quedó aprobada. *El tercer golpe* V2 sigue pendiente. Revisar las opiniones por separado. |
+| [Historias IA](agentes/historias-ia/PENDIENTES.md) | *La última curva* V1 quedó aprobada. Se entregó *El tercer golpe* V3 con la Radio Edit. Consultar las decisiones de cada mezcla por separado. Hay guiones de boxeo y alta montaña. |
 | [Minecraft IA](agentes/minecraft-ia/PENDIENTES.md) | Evaluar el rescate en *El último farol* V2 y el nivel del instrumental cuando habla Nara. |
 | [Anime Tech IA](agentes/anime-tech-ia/PENDIENTES.md) | Comprobar si se entiende qué pasó con los bigotes de Michi en *¿Dónde quedó mi dibujo?* V2. |
 | [ASCII IA](agentes/ascii-ia/PENDIENTES.md) | *El tren de la lluvia* V1 quedó en espera. Mantener separada la revisión de *Flor de señal*. |
@@ -14,6 +14,9 @@
 | [Video generativo IA](agentes/generativo-ia/PENDIENTES.md) | Elegir el tipo de pieza y evaluar la continuidad y el coste de una muestra. |
 
 ## Común al equipo
+
+- **[Fondos de las cinco líneas](guias/musica.md).** Se instalaron y verificaron nueve grabaciones privadas distintas de diez MP3 aportados. Las mezclas nuevas con locución usan el 80 % del nivel musical anterior. Las aperturas ASCII analizan su pista principal. Solo se envió la V3 de boxeo, con acuses del titular y de la copia de opinión.
+- **Control de la biblioteca.** Pasaron 537 pruebas entre la raíz y las cinco líneas. Se reprodujo la V3 a partir de la V2 y se verificaron la imagen y el audio de las pruebas locales de MTB, Minecraft y Anime Tech. El [visor](guias/revision.html) permite comparar las cuatro mezclas sin perder la posición del episodio.
 
 La [arquitectura](ARQUITECTURA.md) y la [entrega compartida por Telegram](envios/telegram/README.md) están integradas. Las cuatro líneas nuevas usan [producción local por versión](guias/flujo.md#producción-local-por-versión). El [estudio por canal](guias/referencias.md) separa los créditos comprobados de las elecciones del montaje. El editor conversacional ya admite las cinco líneas activas. Los tres diseños que aún carecen de videos y motor quedan fuera del registro.
 

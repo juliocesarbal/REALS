@@ -51,6 +51,9 @@ video{display:block;background:#070808;border-radius:12px;aspect-ratio:9/16;obje
 .tarjeta{display:flex;align-items:center;gap:14px;margin:0 0 12px}
 #onda{width:48px;height:48px;flex-shrink:0;color:var(--luz);background:#2b3223;border-radius:50%;padding:8px}
 #tema{line-height:1.28;display:block}
+#mezclas{margin:0 0 12px}
+#mezclas[hidden]{display:none}
+#mezclas button{flex-basis:0;min-width:0;overflow-wrap:anywhere}
 #artista{font-size:13px;display:block;color:var(--tenue);margin-top:4px}
 .descarga{margin-left:auto;font-weight:650;border:1px solid #525d56;border-radius:7px;padding:7px 12px;font-size:13px;white-space:nowrap;text-decoration:none}
 p{color:#c3c9c5;text-wrap:pretty}
@@ -119,6 +122,7 @@ footer{color:#949d97;font-size:12px;padding:15px 0 22px;margin-top:16px;border-t
  <div class="modos" role="group" aria-label="Seleccionar copia">
   <button data-archivo="revision">Máster</button>
   <button data-archivo="telegram">Telegram</button>
+  <button id="conprueba" hidden>Con música</button>
   <button data-archivo="sin-musica" id="sin">Sin música</button>
  </div>
  <p id="faltan" hidden>Falta esta copia en la carpeta de resultados del equipo.</p>
@@ -126,6 +130,10 @@ footer{color:#949d97;font-size:12px;padding:15px 0 22px;margin-top:16px;border-t
 <article>
  <div class="row"><div class="caps" id="categoria"></div><div class="mono" id="version"></div></div>
  <h1 id="titulo"></h1>
+ <div class="modos" id="mezclas" role="group" aria-label="Comparar fondos musicales" hidden>
+  <button id="nueva" aria-pressed="true">V3 · Family Affair</button>
+  <button id="previa" aria-pressed="false">V2 · Victory</button>
+ </div>
  <div class="tarjeta">
   <svg id="onda" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 16v4M8 11v14M13 5v26M18 13v10M23 8v20M28 12v12M33 16v4"/></svg>
   <div><b id="tema"></b><span id="artista"></span></div><a id="mp3" class="descarga">MP3 ↓</a>
@@ -140,7 +148,7 @@ footer{color:#949d97;font-size:12px;padding:15px 0 22px;margin-top:16px;border-t
   <p id="nota"></p>
   <div class="links"><a id="planos">Ver planos</a><a id="estudio">Créditos musicales</a><a id="guion">Guion</a></div>
  </section>
- <section class="pedido">
+ <section class="pedido" id="pedido">
   <h2><span aria-hidden="true">↩</span> Responder en Telegram</h2>
   <p id="ejemplo"></p>
   <div class="acciones"><button id="mostrar" aria-haspopup="dialog">Ver antes y después</button><a id="retoques">Cambios posibles</a></div>
@@ -162,12 +170,26 @@ footer{color:#949d97;font-size:12px;padding:15px 0 22px;margin-top:16px;border-t
 <script>
 "use strict";
 const episodios = [
-  {"a":"historias-ia","e":"el-tercer-golpe","v":"v02","t":"El tercer golpe","cat":"Boxeo","artist":"Ragnar Random","song":"Victory of the Swine","marks":[[0,"La cuenta regresiva"],[26.3,"El hombro lo delata"],[65.1,"Vera anticipa el golpe"],[96.1,"El amague y la derecha"]],"account":"losabias.oficial","note":"En dos finales, el último movimiento prepara el impacto del primer cuadro. Los ocho reels revisados figuran como audio original. El título de la música de fondo sigue sin identificar.","why":"La guitarra cede cuando Nico detiene el guante. La batería vuelve al entrar la derecha.","doc":"losabias"},
+  {"a":"historias-ia","e":"el-tercer-golpe","v":"v03","t":"El tercer golpe","cat":"Boxeo","artist":"MP3 aportado por Julio","song":"Family Affair (Radio Edit)","marks":[[0,"La cuenta regresiva"],[26.3,"El hombro lo delata"],[65.1,"Vera anticipa el golpe"],[96.1,"El amague y la derecha"],[103.6,"El golpe a tiempo con la música"]],"account":"losabias.oficial","note":"En el Reel de Douglas, una cifra abre la historia. Antes de cuatro segundos pasamos del ring a una casa. La mecedora vacía plantea lo que falta en esa pelea.","why":"La canción baja en los dos amagues. El pulso vuelve con la derecha al cuerpo. La voz y los efectos son los mismos de la V2.","doc":"losabias","arte":"v02","previa":{"v":"v02","artist":"Ragnar Random","song":"Victory of the Swine","why":"La guitarra cede cuando Nico detiene el guante. La batería vuelve al entrar la derecha."}},
   {"a":"historias-ia","e":"la-ultima-curva","v":"v01","t":"La última curva","cat":"Mountain bike","artist":"Grieg · Musopen Symphony","song":"La mañana","marks":[[0,"Tres veces la misma promesa"],[17.6,"La foto de mamá"],[77.1,"El reverso de la foto"],[98.9,"La represa aparece"]],"account":"losabias.oficial","note":"Adaptamos el relato deportivo a una subida. Lía pedalea desde Milluni y termina a pie, en grupo, en la plataforma de Zongo. La cumbre queda al fondo. Es una historia de ficción.","why":"La orquesta crece con el esfuerzo. Se escucha cómo el pedaleo deja paso a las pisadas.","doc":"mtb-huayna"},
   {"a":"minecraft-ia","e":"el-ultimo-farol","v":"v02","t":"El último farol","cat":"Mundo de bloques","artist":"TEMPOREX · aporte de Julio","song":"Numbers","marks":[[0,"El último farol"],[34.2,"Una estrella en el vidrio"],[66.1,"El puente se desarma"],[92.5,"El salto sobre los bloques"]],"account":"finywar","note":"20 de 39 Shorts acreditan Numbers. Los seis reels dicen «audio original». La versión exacta quedó sin identificar. En el relato, la estrella permite reconocer el farol cuando regresa.","why":"El instrumental ya estaba en el proyecto. En esta revisión baja con la lluvia para dar lugar al diálogo.","doc":"finywar"},
   {"a":"anime-tech-ia","e":"donde-quedo-mi-dibujo","v":"v02","t":"¿Dónde quedó mi dibujo?","cat":"Anime y tecnología","artist":"Ragnar Random","song":"Ultra Legend of the Mega Quest Alpha","marks":[[0,"Michi pulsa el botón"],[20.8,"Mei recupera el archivo"],[47.1,"La dirección de un dato"],[98.7,"Qué queda al cortar la luz"]],"account":"la_escuelita_de_rei","note":"Cinco de nueve publicaciones nombran el chiptune de la serie. Acá, cinco presentadoras originales de vóxeles usan un dibujo para distinguir la memoria de trabajo de un archivo guardado.","why":"El chiptune se atenúa al apagar la computadora. Cada voz de ElevenLabs tiene un color en los subtítulos.","doc":"escuelita"},
   {"a":"ascii-ia","e":"el-tren-de-la-lluvia","v":"v01","t":"El tren de la lluvia","cat":"Apertura ASCII","artist":"Ragnar Random","song":"Plutonian Thrash","marks":[[0,"El pez en el reflejo"],[24,"Dos orillas"],[55.6,"El empalme musical"],[98,"La primera luz"]],"account":"lartechol","note":"Seis de siete reels indican canción e intérprete. En la secuencia del puerto se ven la imagen y el editor a la vez. En esta apertura, los caracteres rodean dos viajeros y un pez dorado.","why":"La grabación lleva el pulso de 36 planos. La consola inferior muestra el código real de la animación.","doc":"lartechol"}
 ];
+const pruebas = {
+  "la-ultima-curva": {
+    song:"We Can Make the World Stop",
+    why:"Compará la subida con la caminata final. El trinquete y las pisadas tienen que seguir oyéndose."
+  },
+  "el-ultimo-farol": {
+    song:"Still D.R.E. (Instrumental)",
+    why:"En el puente se cruzan el piano, la lluvia y las voces. Escuchá la advertencia de Nara justo después de que caiga el primer bloque."
+  },
+  "donde-quedo-mi-dibujo": {
+    song:"Messages from the Stars",
+    why:"El corte empieza en el segundo dos de la canción. Compará las voces del aula y el maullido de Michi."
+  }
+};
 const sugerencias = {
   "el-tercer-golpe": "Cambiá los guantes de Nico a verde",
   "la-ultima-curva": "Pintá el casco de Lía verde",
@@ -181,10 +203,12 @@ const modos = Array.from(document.querySelectorAll("[data-archivo]"));
 const dos = n => String(n).padStart(2, "0");
 const reloj = t => dos(Math.floor(t/60))+":"+dos(Math.floor(t%60));
 const raiz = p => "../agentes/"+p.a+"/";
-const ruta = p => raiz(p)+"resultados/"+p.e+"/"+p.v+"/";
+const ruta = (p,v=p.v) => raiz(p)+"resultados/"+p.e+"/"+v+"/";
+const prueba = p => ruta(p,"control/prueba-musica")+"previa";
 let actual, archivo, secuencia=0, posicion=0;
-function cambiar(modo, reinicio=false) {
-  if (!reinicio && archivo===modo) return;
+let banda, muestraLocal=false;
+function cambiar(modo, reinicio=false, otraBanda=false) {
+  if (!reinicio && !otraBanda && archivo===modo) return;
   const n=++secuencia;
   const t = reinicio ? 0 : video.readyState ? video.currentTime : posicion;
   const antes = !reinicio && !video.paused && !video.ended;
@@ -199,10 +223,16 @@ function cambiar(modo, reinicio=false) {
     pintarTiempo();
   };
   video.onerror=()=>{ if(n===secuencia) $("faltan").hidden=false; };
-  video.src=ruta(actual)+modo+".mp4";
+  video.src=(muestraLocal && modo!=="sin-musica" ? prueba(actual) : ruta(actual,banda.v)+modo)+".mp4";
   video.load();
-  modos.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.archivo===archivo)));
+  modos.forEach(b=>{
+    if(b.id!=="sin") b.hidden=muestraLocal;
+    b.setAttribute("aria-pressed",String(b.dataset.archivo===archivo));
+  });
+  $("conprueba").hidden=!muestraLocal;
+  $("conprueba").setAttribute("aria-pressed",String(archivo!=="sin-musica"));
 }
+$("conprueba").onclick=()=>{if(archivo==="sin-musica") cambiar("revision")};
 function pintarTiempo(){
   const t=video.currentTime || 0;
   $("reloj").textContent=reloj(t)+" / 02:00";
@@ -210,6 +240,29 @@ function pintarTiempo(){
     b.classList.toggle("actual",t>=actual.marks[i][0] && (i+1===actual.marks.length || t<actual.marks[i+1][0]));
   });
 }
+function seleccionarBanda(alternativa, inicial=false) {
+  const otra = actual.previa || pruebas[actual.e];
+  if(!inicial && (!otra || (alternativa===(banda===otra) && archivo!=="sin-musica"))) return;
+  banda = alternativa ? otra : actual;
+  muestraLocal=alternativa && !actual.previa;
+  $("mezclas").hidden=!otra;
+  $("nueva").textContent=actual.previa?"V3 · Family Affair":"Mezcla enviada";
+  $("previa").textContent=actual.previa?"V2 · Victory":"Prueba local";
+  $("nueva").setAttribute("aria-pressed",String(!alternativa));
+  $("previa").setAttribute("aria-pressed",String(alternativa));
+  $("version").textContent=(muestraLocal?"PRUEBA LOCAL":banda.v.toUpperCase())+"   /   02:00";
+  $("tema").textContent=banda.song;
+  $("artista").textContent=muestraLocal?"Fondo al 80 % · Sin enviar":banda.artist;
+  $("criterio").textContent=banda.why;
+  $("pedido").hidden=muestraLocal;
+  $("mp3").textContent=muestraLocal?"M4A ↓":"MP3 ↓";
+  $("mp3").href=muestraLocal ? prueba(actual)+".m4a" : ruta(actual,banda.v)+actual.e+".mp3";
+  $("mp3").download=actual.e+(muestraLocal?"-prueba.m4a":"-"+banda.v+".mp3");
+  $("mp3").setAttribute("aria-label",muestraLocal?"Descargar mezcla con voces en M4A":"Descargar corte de "+banda.song+" en MP3");
+  if(!inicial) cambiar(archivo==="sin-musica"?"revision":archivo,false,true);
+}
+$("nueva").onclick=()=>seleccionarBanda(false);
+$("previa").onclick=()=>seleccionarBanda(true);
 function elegir(p, fijar=true) {
   if(actual===p) return;
   actual=p;
@@ -225,13 +278,7 @@ function elegir(p, fijar=true) {
   $("ejemplo").textContent="«"+sugerencias[p.e]+"»";
   $("retoques").href=raiz(p)+"guias/retoques.md";
   $("categoria").textContent=p.cat;
-  $("version").textContent=p.v.toUpperCase()+"   /   02:00";
-  $("tema").textContent=p.song;
-  $("artista").textContent=p.artist;
-  $("criterio").textContent=p.why;
-  $("mp3").href=ruta(p)+p.e+".mp3";
-  $("mp3").download=p.e+".mp3";
-  $("mp3").setAttribute("aria-label","Descargar corte de "+p.song+" en MP3");
+  seleccionarBanda(false,true);
   $("nota").textContent=p.note;
   $("cuenta").href="https://www.instagram.com/"+p.account+"/";
   $("cuenta").textContent="@"+p.account+" ↗";
@@ -240,7 +287,7 @@ function elegir(p, fijar=true) {
   $("planos").textContent=mtb?"Recorrido y fuentes":"Ver planos";
   $("estudio").href=base+(mtb?"deportes-ia":p.doc+(p.doc==="escuelita"?"-sonido":"-musica"))+".md";
   $("estudio").textContent=mtb?"Deportes y música":"Créditos musicales";
-  $("guion").href=raiz(p)+"produccion/"+p.e+"/"+(p.v==="v01"?"":p.v+"/")+"guion.md";
+  $("guion").href=raiz(p)+"produccion/"+p.e+"/"+(p.v==="v01"?"":(p.arte||p.v)+"/")+"guion.md";
   $("sin").hidden=intro;
   $("hitos").replaceChildren();
   p.marks.forEach(([t,nombre])=>{
@@ -290,7 +337,7 @@ window.addEventListener("resize",()=>{
 });
 $("mostrar").onclick=()=>{
   video.pause();
-  $("titulo-cambio").textContent=actual.t+" · "+actual.v.toUpperCase();
+  $("titulo-cambio").textContent=actual.t+" · "+banda.v.toUpperCase();
   $("sugerencia").textContent=sugerencias[actual.e];
   $("copiar").textContent="Copiar pedido";
   $("sinmuestras").hidden=true;
@@ -299,7 +346,7 @@ $("mostrar").onclick=()=>{
     const im=$(id);
     im.alt=(id==="antes"?"Fotograma original de ":"Resultado de la prueba en ")+actual.t;
     im.onerror=()=>{$("comparar").hidden=true; $("sinmuestras").hidden=false};
-    im.src=ruta(actual)+"control/ejemplo-responder/"+id+".jpg";
+    im.src=ruta(actual,actual.arte||actual.v)+"control/ejemplo-responder/"+id+".jpg";
   }
   $("vista").showModal();
   $("vista").scrollTop=0;

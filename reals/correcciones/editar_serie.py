@@ -7,7 +7,7 @@ import subprocess
 import sys
 import wave
 
-from reals import exportar, montaje
+from reals import exportar, montaje, pistas as fondos
 from . import Version, camara_series, mezcla_series
 
 
@@ -21,14 +21,15 @@ def recursos(motor, destino):
     """Comprobar imagen y pistas antes de solicitar una locución nueva."""
     motor.base.verificar()
     fuente = motor.interpretacion.resultados / motor.base.edicion
-    imagen = fuente / "imagen.mp4"
+    originales = motor.interpretacion.resultados / motor.material
+    imagen = originales / "imagen.mp4"
     if motor.base.episodio == "flor-de-senal":
         imagen = fuente / "revision.mp4"
     _original(imagen)
     cuadros = motor.base.fotogramas
     camara_series._inspeccionar(montaje.FF, imagen, cuadros)
     musica = fuente / "musica.wav"
-    if not musica.exists() and not motor.instrumental:
+    if not musica.exists() and not motor.instrumental and motor.material == motor.base.edicion:
         musica = motor.interpretacion.privados / "musica.wav"
     pistas = [(musica, 2)]
     if not motor.instrumental:
@@ -82,7 +83,7 @@ def ejecutar(datos):
         propios = [a for a in v.visuales if any(
             p["objetivo"] in motor.propios for p in a.get("aspecto", []))]
         if propios:
-            nueva = motor.modulo.renderizar(v.episodio, v.edicion, destino, propios)
+            nueva = motor.modulo.renderizar(v.episodio, motor.material, destino, propios)
             if nueva is not None and Path(nueva) != destino / "imagen.mp4":
                 raise ValueError("El motor no devolvió la imagen prevista.")
             imagen = _original(destino / "imagen.mp4")
@@ -90,8 +91,10 @@ def ejecutar(datos):
         if motor.instrumental:
             tiempos, cfg = {"duracion": v.fotogramas/v.fps}, {}
         else:
+            nivel = fondos.restaurar(fuente, {}, obligatorio=motor.material != v.edicion)
             fase = "locución"
             tiempos, cfg = motor.interpretacion.aplicar(destino, v.dialogos, set(ids))
+            cfg.update(nivel)
         fase = "mezcla"
         mezcla_series.aplicar(destino, fuente, tiempos, cfg, v.visuales, motor.instrumental)
         fase = "imagen"

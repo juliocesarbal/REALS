@@ -12,10 +12,15 @@ import numpy as np
 
 from .motor import ffmpeg, OUT, ROOT
 from envios import telegram
+from reals import biblioteca
+from reals.pistas import FACTOR_FONDO
 
 RATE = 48000
-RUTA = ROOT / "produccion/musica/dos-golpes-tres-respuestas.json"
+RUTA = ROOT / "produccion/musica/numbers-v4.json"
 PCM = ["-ac","2","-ar",str(RATE),"-f","f32le"]
+ECUALIZACION = "highpass=f=54,equalizer=f=230:t=q:w=1:g=-1.4,equalizer=f=2200:t=q:w=0.85:g=-2.5"
+# Numbers, tras esta ecualización, tanto en el piloto como en la comedia de 120 s.
+REFERENCIA_LUFS = -16.9
 
 
 def huella(ruta):
@@ -34,8 +39,9 @@ def ff(args, datos=None, log=False):
     return r.stderr.decode("utf-8","replace") if log else r.stdout
 
 
-def medir(ruta):
-    s = ff(["-i",ruta,"-map","0:a:0","-af","ebur128=peak=true","-f","null","-"],log=True).rsplit("Summary:",1)[-1]
+def medir(ruta, *, filtros=None):
+    cadena = f"{filtros},ebur128=framelog=verbose" if filtros else "ebur128=peak=true"
+    s = ff(["-i",ruta,"-map","0:a:0","-af",cadena,"-f","null","-"],log=True).rsplit("Summary:",1)[-1]
     pares = re.findall(r"(I|LRA|Peak):\s+(-?[\d.]+) (?:LUFS|LU|dBFS)",s)
     return {k:float(v) for k,v in pares}
 
@@ -43,8 +49,10 @@ def medir(ruta):
 def pista(ruta,n,filtros=None):
     a = ff(["-i",ruta,"-map","0:a:0",*(["-af",filtros] if filtros else []),"-t",f"{n/RATE:.8f}",*PCM,"pipe:1"])
     x = np.frombuffer(a,dtype="<f4").reshape(-1,2)
-    if len(x)<n-int(RATE*.25) or not np.isfinite(x).all() or np.max(np.abs(x))<.001:
-        raise ValueError(f"Audio corto, inválido o vacío en {ruta.name}")
+    if len(x)<n-int(RATE*.25):
+        raise ValueError(f"Audio corto en {ruta.name}. Hay {len(x)/RATE:.2f} s para {n/RATE:.2f} s.")
+    if not np.isfinite(x).all() or np.max(np.abs(x))<.001:
+        raise ValueError(f"Audio inválido o vacío en {ruta.name}")
     return np.pad(x[:n],((0,max(0,n-len(x))),(0,0)))
 
 
@@ -96,9 +104,17 @@ def origen(config,k,hashkey):
     return path
 
 
+def pista_privada(alias):
+    """Solo se admiten nombres simples de los MP3 instalados en esta serie."""
+    if not isinstance(alias, str):
+        raise ValueError("Usá un alias de la biblioteca.")
+    return biblioteca.buscar(ROOT, alias)
+
+
 def mezclar(config,resultado=None):
     origen_mp4 = origen(config,"base","sha256_base")
-    audio = origen(config,"fuente","sha256")
+    privada = config.get("pista", "original") != "original"
+    audio = pista_privada(config["pista"]) if privada else origen(config,"fuente","sha256")
     out = (resultado or OUT/config["salida"]).resolve()
     if out.exists() or out.suffix.lower()!=".mp4":
         raise ValueError("Elige un MP4 nuevo. Se mantienen los másteres anteriores.")
@@ -117,14 +133,27 @@ def mezclar(config,resultado=None):
     # el montaje PCM original del episodio junto con una huella independiente.
     dialogo = origen(config,"audio_pcm","sha256_pcm") if "audio_pcm" in config else origen_mp4
     voz = pista(dialogo,n)
-    musica = pista(audio,n,"highpass=f=54,equalizer=f=230:t=q:w=1:g=-1.4,equalizer=f=2200:t=q:w=0.85:g=-2.5")
+    huella_musica = huella(audio) if privada else config["sha256"]
+    musica = pista(audio,n,ECUALIZACION)
+    ajuste_db = 0.
+    if privada:
+        # Igualar el fragmento que se va a usar, antes de abrir huecos para la voz.
+        corte = f"atrim=duration={duracion:.8f},{ECUALIZACION}"
+        nivel = medir(audio, filtros=corte).get("I", math.nan)
+        if not math.isfinite(nivel) or nivel <= -70:
+            raise ValueError("No se pudo medir la sonoridad de la pista privada.")
+        if huella(audio) != huella_musica:
+            raise ValueError("La pista privada cambió durante el montaje.")
+        ajuste_db = REFERENCIA_LUFS - nivel
     env = niveles(n,config["envolvente_db"],config["silencios_s"])
     for t in config.get("golpes_s",[]):
         if not 0<=t<duracion:
             raise ValueError("Golpe fuera de la duración del video.")
         if np.any(env[max(0,round((t-.02)*RATE)):min(n,round((t+.19)*RATE))]):
             raise ValueError("Un golpe queda cubierto por la música")
+    # Se parte del original en cada versión. El ajuste afecta únicamente al fondo.
     fondo = musica*(env*acompanar(voz))[:,None]
+    fondo *= 10**(ajuste_db/20) * FACTOR_FONDO
     mezcla = (voz+fondo).astype("<f4")
     # La voz y los efectos se leen del máster validado. La imagen se remultiplexa intacta.
     with TemporaryDirectory(dir=out.parent) as tmp:
@@ -139,9 +168,15 @@ def mezclar(config,resultado=None):
             "-movflags","+faststart",candidato],mezcla.tobytes())
         if huella_video(origen_mp4)!=huella_video(candidato):
             raise ValueError("Cambió el flujo de imagen.")
-        meta = {"titulo":config["titulo"],"archivo":out.name,"duracion_s":round(duracion,6),
+        titulo = config["titulo"]
+        if privada:
+            historia = config.get("episodio", out.stem).replace("-", " ").capitalize()
+            titulo = f"{historia} · {config['pista']}"
+        meta = {"titulo":titulo,"archivo":out.name,"duracion_s":round(duracion,6),
                 "fotogramas":config["fotogramas"],"sha256":huella(candidato),"bytes":candidato.stat().st_size,
                 "video_sin_recodificar":True,"fondo":medir(stem),"mezcla":medir(candidato),
+                "pista":audio.name,"sha256_musica":huella_musica,
+                "normalizacion_musica_db":round(ajuste_db,3),"factor_musica":FACTOR_FONDO,
                 "silencios_fondo_s":config["silencios_s"]}
         if (not -17.8<=meta["mezcla"]["I"]<=-13 or meta["mezcla"]["Peak"]>-.95
                 or not -35<=meta["fondo"]["I"]<=-22):
@@ -156,11 +191,14 @@ def mezclar(config,resultado=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--ficha",default=RUTA,type=Path)
+    p.add_argument("--pista",metavar="ALIAS",help="MP3 de recursos/privados/musica, por ejemplo family-affair-instrumental. Sin esta opción se conserva la música de la ficha.")
     p.add_argument("--salida",type=Path)
     p.add_argument("--finalizar",metavar="TÍTULO", help="Al superar los controles, enviar la revisión privada con su título y versión.")
     args = p.parse_args()
     try:
         config = json.loads(args.ficha.read_text("utf-8-sig"))
+        if args.pista is not None:
+            config["pista"] = args.pista
         meta = mezclar(config,args.salida)
         print(json.dumps(meta,ensure_ascii=False,indent=2))
     except (ValueError,KeyError,OSError,subprocess.SubprocessError) as e:

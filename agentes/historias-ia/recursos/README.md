@@ -2,6 +2,10 @@
 
 ## Grabaciones de la edición de 120 segundos
 
+### El tercer golpe · V3
+
+*Family Affair (Radio Edit)*, MP3 de Julio en `privados/musica/family-affair-radio.mp3`. SHA-256 `fa524a592308fe32fff7486231838ca86973397c2b4c20ef762735edda3ab70e`. [Entrada y descensos en las fintas](../produccion/el-tercer-golpe/musica.json) · [Escuchar el corte](../resultados/el-tercer-golpe/v03/el-tercer-golpe.mp3) · [Biblioteca](../../../guias/musica.md). La voz de Carlos y los efectos provienen de la V2.
+
 ### El tercer golpe · V2
 
 *Victory of the Swine* · Ragnar Random · [Rock Music for Games, pista 27](https://ragnarrandom.itch.io/rock-music-for-games). El autor publica su grabación con CC0 y declara que se produjo sin IA generativa.

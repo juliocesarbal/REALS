@@ -8,7 +8,7 @@ En tu chat privado tocá **↩️ Responder** debajo del MP4. Escribí `/ayuda` 
 
 | Video | Ejemplo que reconoce el bot | Qué cambia |
 |---|---|---|
-| [El tercer golpe V2](../agentes/historias-ia/guias/retoques.md) | Cambiá los guantes de Nico a verde. | El cuero de los guantes de Nico. Darío conserva su color. |
+| [El tercer golpe V2 y V3](../agentes/historias-ia/guias/retoques.md) | Cambiá los guantes de Nico a verde. | El cuero de los guantes de Nico. La V3 mantiene *Family Affair (Radio Edit)* y la V2 su propia música. |
 | [La última curva V1](../agentes/historias-ia/guias/retoques.md) | De 00:35 a 00:40 pintá el casco de Lía verde. | El casco durante esos cinco segundos. La bicicleta mantiene su pintura. |
 | [El último farol V2](../agentes/minecraft-ia/guias/retoques.md) | Cambiá la luz del farol a violeta. | La luz del objeto en sus apariciones. |
 | [¿Dónde quedó mi dibujo? V2](../agentes/anime-tech-ia/guias/retoques.md) | Entre 00:14 y 00:17, poné el pelo de Nia de color rosa y los auriculares verdes. | Dos materiales en la misma revisión. |
@@ -22,8 +22,8 @@ En tu chat privado tocá **↩️ Responder** debajo del MP4. Escribí `/ayuda` 
 
 - «En 00:37» selecciona el plano que contiene ese segundo. «De 00:37 a 00:42» termina justo antes de 00:42. «En el cuadro de 00:37» elige un solo fotograma. Los números de cuadro empiezan en cero.
 - Para cámara y luz, las órdenes con porcentajes explícitos se pueden resolver en el equipo. Probá «En 00:10 acercá la cámara un 8 %» o «De 00:08 a 00:12 bajá la luz un 15 %». Se puede acercar hasta un 50 %, alejar hasta un 25 % y variar la luz hasta un 50 %. Si alejás la imagen, se extienden los bordes con fondo desenfocado.
-- En los nueve videos se admiten encuadre, luz y volumen de la música. Pedí «bajá un poco» para −3 dB, «bajá mucho» para −9 dB, «subí» para +4 dB y «restaurá el volumen original de la música» para volver al nivel de partida. Los ajustes de pista se calculan con respecto al montaje original.
-- En los siete relatos hablados también podés ajustar la voz y los efectos por separado, silenciar la música o los efectos, cambiar una frase o el tono y modificar la posición, el tamaño, el color de la palabra destacada o la visibilidad de los subtítulos. Los tres pilotos narrados conservan sus diseños iniciales. Los accesorios de las animaciones largas pertenecen a sus respectivos catálogos.
+- En las diez versiones de estas cuatro series se admiten encuadre, luz y volumen de la música. Pedí «bajá un poco» para −3 dB, «bajá mucho» para −9 dB, «subí» para +4 dB y «restaurá el volumen original de la música» para volver al nivel de partida. Los ajustes de pista se calculan con respecto al montaje original.
+- En las ocho versiones con locución también podés ajustar la voz y los efectos por separado, silenciar la música o los efectos, cambiar una frase o el tono y modificar la posición, el tamaño, el color de la palabra destacada o la visibilidad de los subtítulos. Los tres pilotos narrados conservan sus diseños iniciales. Los accesorios de las animaciones largas pertenecen a sus respectivos catálogos.
 - Las dos aperturas ASCII son instrumentales. Admiten cambios de tinta y consola. El tren admite también lluvia y pez. No hay una voz que reemplazar ni se puede silenciar la única pista.
 - Los cambios de materiales afectan las apariciones dentro del tramo elegido. Si un accesorio queda fuera del encuadre durante ese tramo, elegí otro momento. Un cambio de guion conserva el personaje, su voz y la duración de la escena. Los nuevos audios pueden consumir créditos.
 
@@ -94,7 +94,7 @@ Mantené el equipo encendido y conectado. El modo anterior `atender` sigue dispo
 
 ## Alcance comprobado y límites
 
-El [registro local](../reals/correcciones/__init__.py) vincula once originales y las correcciones sucesivas de cinco motores. El 31 de diciembre de 2026 Telegram confirmó el botón en los once mensajes originales del titular. Las cuatro series nuevas conservan sus tiempos, pistas y materiales de partida, incluso al ramificar una revisión antigua. El [editor local de series](../reals/correcciones/editar_serie.py) comprueba la copia de origen y reconstruye cada combinación en una carpeta nueva. Una pieza creada fuera del flujo necesita una inscripción explícita de su huella y edición de origen antes de aceptar pedidos.
+El [registro local](../reals/correcciones/__init__.py) vincula doce originales y las correcciones sucesivas de cinco motores. El 31 de diciembre de 2026 Telegram confirmó el botón en los doce mensajes originales del titular. Las cuatro series nuevas conservan sus tiempos, pistas y materiales de partida, incluso al ramificar una revisión antigua. El [editor local de series](../reals/correcciones/editar_serie.py) comprueba la copia de origen y reconstruye cada combinación en una carpeta nueva. Una pieza creada fuera del flujo necesita una inscripción explícita de su huella y edición de origen antes de aceptar pedidos.
 
 En Roblox IA están registrados [Hablar con un humano V1](../agentes/roblox-ia/produccion/hablar-con-un-humano/README.md) y [La última letra V4 con Numbers](../agentes/roblox-ia/produccion/musica/numbers-v4.md). La primera dura 120 s a 30 fps. Su cuadro 2250 corresponde a 01:15 y a la intervención 18. La segunda dura 59,633 s y requiere otra marca de tiempo.
 

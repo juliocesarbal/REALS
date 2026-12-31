@@ -1,0 +1,8 @@
+{
+  "duracion": 120,
+  "predeterminada": "still-dre-instrumental",
+  "pistas": {
+    "still-dre-instrumental": {"inicio": 0, "presencia_db": -4.5, "salida": 1.6},
+    "family-affair-instrumental": {"inicio": 0, "presencia_db": -3, "salida": 1.6}
+  }
+}

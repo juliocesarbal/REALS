@@ -46,7 +46,7 @@ Para añadir el botón sobre un original confirmado, comprobá primero la huella
 python -B -m envios.telegram habilitar-respuesta HUELLA_COMPLETA --simular
 ```
 
-Con autorización y tras revisar el estado local, el mismo comando sin `--simular` usa [editMessageReplyMarkup](https://core.telegram.org/bots/api#editmessagereplymarkup) sobre el mensaje del titular. Comprueba bot, chat, tarjeta y acuse. Se mantienen pie, video, estado y opinión. El modo real también admite revisiones derivadas mediante su registro privado. Ante un resultado incierto, verificá el mensaje antes de repetir. [Las simulaciones de los ejemplos](simulacion.py) usan las nueve versiones de las cuatro series y los dos originales de Roblox sin abrir la base de entregas.
+Con autorización y tras revisar el estado local, el mismo comando sin `--simular` usa [editMessageReplyMarkup](https://core.telegram.org/bots/api#editmessagereplymarkup) sobre el mensaje del titular. Comprueba bot, chat, tarjeta y acuse. Se mantienen pie, video, estado y opinión. El modo real también admite revisiones derivadas mediante su registro privado. Ante un resultado incierto, verificá el mensaje antes de repetir. [Las simulaciones de los ejemplos](simulacion.py) usan las diez versiones de las cuatro series y los dos originales de Roblox sin abrir la base de entregas.
 
 ### Copia adicional solicitada
 

@@ -122,6 +122,23 @@ class MontajeTest(unittest.TestCase):
                     mezcla.origen(dict(self.ficha, fuente=nombre), "fuente", "sha256")
                 huella.assert_not_called()
 
+    def test_alias_de_mp3_queda_en_la_carpeta_privada(self):
+        local = self.raiz / "recursos/privados/musica/dare.mp3"
+        local.parent.mkdir(parents=True)
+        local.write_bytes(b"audio")
+        with (patch.object(mezcla, "ROOT", self.raiz),
+              patch.dict(mezcla.biblioteca.HUELLAS, dare=sha256(b"audio").hexdigest())):
+            self.assertEqual(mezcla.pista_privada("dare"), local)
+            for alias in ("../dare", r"..\dare", "dare.mp3", "Dare", "dare/otro", "ausente", "", None):
+                with self.subTest(alias=alias), self.assertRaises(ValueError):
+                    mezcla.pista_privada(alias)
+            with patch.object(Path, "resolve", return_value=self.raiz / "fuera.mp3"):
+                with self.assertRaises(ValueError):
+                    mezcla.pista_privada("dare")
+            local.write_bytes(b"otro")
+            with self.assertRaisesRegex(ValueError, "cambió"):
+                mezcla.pista_privada("dare")
+
     def test_pcm_opcional_se_valida_y_sustituye_el_audio_del_video(self):
         pcm = self.out / "voces.wav"
         pcm.write_bytes(b"audio")
@@ -186,6 +203,54 @@ class MontajeTest(unittest.TestCase):
         self.medir = self.enterContext(patch.object(mezcla, "medir"))
         self.escribir = self.enterContext(patch.object(Path, "write_text"))
 
+    def test_cada_revision_rebaja_una_vez_solo_los_originales_musicales(self):
+        self.simular_revision()
+        voz = np.full((1000, 2), .12, dtype="<f4")
+        musica = np.full_like(voz, .25)
+        ficha = dict(self.ficha, silencios_s=[[.3, .5]])
+        esperado = musica * mezcla.acompanar(voz)[:, None] * .80
+        esperado[300:500] = 0.
+        for extras in ({}, {"pista": "original"}):
+            self.pista.side_effect = [voz, musica]
+            self.medir.side_effect = [{"I": -29}, {"I": -15, "Peak": -1}]
+            meta = mezcla.mezclar(dict(ficha, **extras))
+            self.assertEqual((meta["normalizacion_musica_db"], meta["factor_musica"]), (0., .80))
+            fondo, total = (np.frombuffer(c.args[1], "<f4").reshape(-1, 2)
+                            for c in self.ff.call_args_list[-2:])
+            np.testing.assert_allclose(fondo, esperado)
+            np.testing.assert_allclose(total, voz + esperado)
+            np.testing.assert_array_equal(total[300:500], voz[300:500])
+
+    def test_mp3_opcional_se_iguala_antes_de_rebajar_el_fondo(self):
+        audio = self.raiz / "dare.mp3"
+        self.simular_revision()
+        voz = np.zeros((1000, 2), dtype="<f4")
+        self.pista.side_effect = [voz, np.full_like(voz, .5)]
+        self.medir.side_effect = [{"I": -10.9}, {"I": -29}, {"I": -15, "Peak": -1}]
+        with patch.object(mezcla, "pista_privada", return_value=audio):
+            meta = mezcla.mezclar(dict(self.ficha, pista="dare"))
+        self.assertEqual((meta["pista"], meta["sha256_musica"]), ("dare.mp3", "simulada"))
+        self.assertEqual(meta["normalizacion_musica_db"], -6)
+        self.medir.assert_any_call(audio, filtros="atrim=duration=1.00000000," + mezcla.ECUALIZACION)
+        fondo = np.frombuffer(self.ff.call_args_list[0].args[1], "<f4")
+        np.testing.assert_allclose(fondo, .5 * 10**(-6 / 20) * .8)
+
+    def test_rechaza_mediciones_invalidas_antes_de_normalizar(self):
+        with patch.object(mezcla, "pista_privada", return_value=self.out / "fuente.txt"):
+            for medida in ({}, {"I": -70}, {"I": np.nan}, {"I": np.inf}):
+                with self.subTest(medida=medida), patch.object(mezcla, "medir", return_value=medida):
+                    with self.assertRaisesRegex(ValueError, "sonoridad"):
+                        mezcla.mezclar(dict(self.ficha, pista="dare"))
+        self.ff.assert_not_called()
+
+    def test_rechaza_mp3_sustituido_entre_lecturas(self):
+        with (patch.object(mezcla, "pista_privada", return_value=self.out / "dare.mp3"),
+              patch.object(mezcla, "huella", side_effect=[self.ficha["sha256_base"], "antes", "después"]),
+              patch.object(mezcla, "medir", return_value={"I": -12})):
+            with self.assertRaisesRegex(ValueError, "cambió"):
+                mezcla.mezclar(dict(self.ficha, pista="dare"))
+        self.ff.assert_not_called()
+
     def test_tasa_aac_y_etiquetas_de_idioma_conservan_el_video(self):
         self.simular_revision()
         for ajustes, tasa, espanol in (({}, "192k", False), (dict(aac_kbps=192, idioma="es"), "192k", True),
@@ -240,6 +305,15 @@ class CierreTest(unittest.TestCase):
         with patch("sys.argv", ["mezcla"]):
             mezcla.main()
         self.montar.assert_called_once()
+        self.assertEqual(self.montar.call_args.args[0]["fuente"], "musica/Numbers-aporte.mp3")
+        self.assertNotIn("pista", self.montar.call_args.args[0])
+        self.finalizar.assert_not_called()
+
+    def test_pista_opcional_solo_afecta_el_borrador_actual(self):
+        with patch("sys.argv", ["mezcla", "--pista", "family-affair-instrumental"]):
+            mezcla.main()
+        self.assertEqual(self.montar.call_args.args[0]["pista"], "family-affair-instrumental")
+        self.assertEqual(json.loads(mezcla.RUTA.read_text("utf-8-sig")), self.ficha)
         self.finalizar.assert_not_called()
 
     def test_finalizar_entrega_solo_el_resultado_validado(self):

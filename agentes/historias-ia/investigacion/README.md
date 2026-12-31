@@ -4,6 +4,8 @@
 
 [Ocho reels de Losabias](losabias-planos.md) · [Atribución musical](losabias-musica.md) · [36 ejemplos deportivos](deportes-ia.md) · [Milluni y Zongo](mtb-huayna.md)
 
+[Cómo arrancan Douglas, Pacquiao y Tyson](losabias-relato.md) · [El K2 y otras tres historias de montaña](montana-relatos.md) · [Guion de La cuenta de Eva](../guias/relato-deportivo.md)
+
 [Comparación de las cuatro cuentas](../../../guias/referencias.md) · [Decisiones del episodio largo](../guias/deportes.md)
 
 ## Referencias del piloto

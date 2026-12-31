@@ -1,5 +1,10 @@
 # Anime Tech IA · Seguimiento
 
+## Biblioteca de música · 31 de diciembre de 2026
+
+- [x] Verificar el [MP4 local](resultados/donde-quedo-mi-dibujo/control/prueba-musica/previa.mp4) de 3.600 cuadros. En el [visor](../../guias/revision.html#donde-quedo-mi-dibujo), alternar «Mezcla enviada» y «Prueba local» para comparar la escena de Michi.
+- [x] Verificar las nueve grabaciones de la [biblioteca privada](../../guias/musica.md). La próxima producción del aula usa *Messages from the Stars* desde el segundo 2. La prueba mantuvo la voz de las presentadoras y el maullido. La V2 conserva el chiptune. Las pruebas se hicieron localmente sin enviar otra revisión.
+
 ## Edición desde el chat del titular · 31 de diciembre de 2026
 
 - [x] Vincular las dos versiones de *¿Dónde quedó mi dibujo?* con su [catálogo de retoques](guias/retoques.md) y sus tiempos originales.

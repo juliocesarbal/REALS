@@ -1,5 +1,10 @@
 # Minecraft IA · Seguimiento
 
+## Biblioteca de música · 31 de diciembre de 2026
+
+- [x] Verificar el [MP4 local](resultados/el-ultimo-farol/control/prueba-musica/previa.mp4) de 3.600 cuadros. En el [visor](../../guias/revision.html#el-ultimo-farol), el botón «Prueba local» carga el instrumental. La frase de Nara empieza a los 71,05 s.
+- [x] Verificar las nueve grabaciones de la [biblioteca privada](../../guias/musica.md). *Still D.R.E. (Instrumental)* queda como fondo para la próxima producción del episodio. La V2 entregada mantiene *Numbers*. El diálogo en el puente se distingue en la prueba de mezcla. Las pruebas se hicieron localmente sin enviar otra revisión.
+
 ## Edición desde el chat del titular · 31 de diciembre de 2026
 
 - [x] Vincular las dos versiones de *El último farol* con su [catálogo de retoques](guias/retoques.md) y sus tiempos originales.

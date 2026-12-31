@@ -93,17 +93,19 @@ class Encuadre:
 
 
 class Motor:
-    def __init__(self, v, originales):
+    def __init__(self, v, originales, *, material=None):
         self.ORIGINALES = originales
         bases = [b for b in originales if (b.agente, b.episodio, b.edicion, b.fotogramas, b.fps, b.titulo) ==
                  (v.agente, v.episodio, v.edicion, v.fotogramas, v.fps, v.titulo)]
         if len(bases) != 1:
             raise NoDisponible("La edición no coincide con su material original.")
         self.base = bases[0]
+        # Una nueva banda sonora puede conservar la imagen, el reparto y los cortes.
+        self.material = material or v.edicion
         self.instrumental = v.agente == "ascii-ia"
-        self.interpretacion = Interpretacion(v.agente, v.episodio, v.edicion)
+        self.interpretacion = Interpretacion(v.agente, v.episodio, self.material)
         self.modulo = import_module(f"agentes.{v.agente}.reals.retoques")
-        self.propios = self.modulo.catalogo(v.episodio, v.edicion)
+        self.propios = self.modulo.catalogo(v.episodio, self.material)
         self.reencuadre = Encuadre(self.base, {**self.propios, **mezcla(self.instrumental)})
         sonido = ("Esta apertura instrumental admite el volumen de la música. No hay locución ni subtítulos."
                   if self.instrumental else
@@ -133,7 +135,7 @@ class Motor:
 
     @cached_property
     def cortes(self):
-        cortes = self.modulo.cortes(self.base.episodio, self.base.edicion)
+        cortes = self.modulo.cortes(self.base.episodio, self.material)
         if (not cortes or cortes[0] != 0 or cortes[-1] != self.base.fin
                 or any(type(t) is not int for t in cortes) or list(cortes) != sorted(set(cortes))):
             raise NoDisponible("No se pudo verificar el mapa de planos de esta edición.")

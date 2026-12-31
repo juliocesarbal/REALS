@@ -1,0 +1,7 @@
+{
+  "duracion": 120,
+  "predeterminada": "messages-from-the-stars",
+  "pistas": {
+    "messages-from-the-stars": {"inicio": 2, "presencia_db": -5, "salida": 1.8}
+  }
+}

@@ -2,7 +2,9 @@
 
 Usá **Responder** sobre el video que querés corregir en el chat de revisión. Nombrá a la persona y el objeto. Para acotar el cambio, indicá dos tiempos del video.
 
-## El tercer golpe · V2
+## El tercer golpe · V2 y V3
+
+Respondé a la V3 para trabajar con *Family Affair (Radio Edit)*. «Restaurá el volumen original de la música» recupera la mezcla de esa tarjeta, con la reducción del 20 % ya aplicada. La V2 conserva *Victory of the Swine*. Ambas ediciones tienen la misma imagen y locución.
 
 - «De 00:08 a 00:10 poné los guantes de Darío verdes».
 - «Poné los guantes de Nico violeta en todo el video». Un cambio visual mantiene la locución. En este guion se menciona el guante rojo a los 96 s. Si querés modificar también esa frase, pedilo de forma explícita.
@@ -24,6 +26,7 @@ El casco y la bicicleta se pueden ajustar por separado. El color de la bicicleta
 | --- | ---: | ---: | --- |
 | `el-tercer-golpe/v01` | 41,6 s | 15 | Piloto con mapa de planos y ajustes comunes del editor |
 | `el-tercer-golpe/v02` | 120 s | 41 | `nico.guantes`, `dario.guantes`, `ring.flechas` |
+| `el-tercer-golpe/v03` | 120 s | 41 | Mismos controles de dibujo de V2, con la pista y la curva de V3 |
 | `la-ultima-curva/v01` | 120 s | 41 | `lia.casco`, `lia.bicicleta` |
 
 Todos los objetivos admiten `rojo`, `azul`, `verde`, `turquesa`, `amarillo`, `naranja`, `violeta`, `rosa`, `negro`, `blanco` y `original`. Las señales también admiten `ocultar`.

@@ -2,9 +2,23 @@
 
 [Inicio](../README.md) · [Guion de la revancha](../produccion/el-tercer-golpe/v02/guion.md) · [Guion de Lía](../produccion/la-ultima-curva/guion.md)
 
+## Cómo abrir la próxima historia
+
+Partí de una [curiosidad deportiva](../investigacion/losabias-relato.md). En los primeros cuatro segundos, mostrale al espectador una contradicción y un detalle que la vuelva visible. Probá «¿Sabías que…?» con una cifra y una acción concreta. En el [K2](../investigacion/montana-relatos.md), una fila de huellas se detiene a diez metros de la cima. En [La cuenta de Eva](relato-deportivo.md), la calculadora da un ganador y el árbitro señala al otro.
+
+| Tiempo orientativo | Pregunta que debe resolver el plano |
+|---|---|
+| 0–8 s | ¿Qué acaba de pasar? Mostrá la cifra en el objeto, el reloj, la tarjeta o la altura. |
+| 8–35 s | ¿A quién le importa? Pasá del escenario deportivo a una escena de su vida. |
+| 35–75 s | ¿Qué detalle se repetirá? Mostrá dos consecuencias de la misma pista. |
+| 75–100 s | ¿Qué faltaba ver? Regresá al encuadre inicial y abrilo. |
+| 100–120 s | ¿Por qué tomó esa decisión? Mostrá la consecuencia deportiva y después el gesto humano que cierra la historia. |
+
+En un hecho documentado, vinculá el dato central a la crónica y distinguí las recreaciones. Evitá atribuir pensamientos a una persona por lo que viste en una animación. En una ficción, presentá al protagonista por su nombre y hacé reconocible el objeto que reaparecerá. La cámara cambia para revelar información.
+
 ## Una decisión que se pueda ver
 
-Cada relato sigue a un personaje de ficción bajo presión. El montaje tiene que mostrar qué percibió el protagonista, qué hizo a continuación y qué consecuencia tuvo. Si la explicación depende de una palabra, mostrá el gesto al pronunciarla y dejá un instante para leer su efecto.
+El montaje muestra qué percibió el protagonista, qué hizo a continuación y qué consecuencia tuvo. Si la explicación depende de una palabra, mostrá el gesto al pronunciarla y dejá un instante para leer su efecto. Las historias de senderismo y alta montaña pueden usar el mismo criterio que estas dos ficciones.
 
 | Elemento | El tercer golpe · V2 | La última curva · V1 |
 |---|---|---|

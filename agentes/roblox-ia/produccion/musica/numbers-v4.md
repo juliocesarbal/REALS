@@ -31,7 +31,7 @@ Se redujeron graves por debajo de 54 Hz y se abrió espacio a la voz en 230 Hz y
 | Archivo | 43.550.563 bytes · `c176d94e8822823883e837a7ac2399fd8733eff217240e8a40bb3f408c2ca92a` |
 | Destino | Telegram privado. El bot confirmó la entrega al titular y la copia para el invitado. Julio confirmó la recepción de Cova. El [menú independiente](../../../../guias/bot.md) recoge su opinión. |
 
-Las huellas del MP3 y de la base se guardan en la [ficha técnica](numbers-v4.json). El [informe de mezcla](../../resultados/La-ultima-letra-V4-Numbers.mezcla.json) contiene las medidas originales. Para repetir la mezcla sin sobrescribir esta copia, desde la carpeta del agente y con ambos archivos restaurados, usá una salida libre.
+Las huellas del MP3 y de la base se guardan en la [ficha técnica](numbers-v4.json). El [informe de mezcla](../../resultados/La-ultima-letra-V4-Numbers.mezcla.json) contiene las medidas originales. Para preparar una nueva versión con el [fondo al 80 %](README.md) desde la carpeta del agente, restaurá ambos archivos y usá una salida libre. La V4 histórica queda intacta.
 
 ```powershell
 python -m reals.mezcla --ficha produccion/musica/numbers-v4.json --salida resultados/La-ultima-letra-V4-revision.mp4

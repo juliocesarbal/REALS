@@ -1,5 +1,22 @@
 # Historias IA · Seguimiento
 
+## [El tercer golpe · V3](resultados/el-tercer-golpe/v03/revision.mp4) · 31 de diciembre de 2026
+
+- [x] Reemplazar el fondo de la V2 por *Family Affair (Radio Edit)* del usuario. El [corte](produccion/el-tercer-golpe/musica.json) arranca a los 0,240 s del MP3. Ganancia de fondo al 80 % después de normalizar, con dos descensos breves en los amagues.
+- [x] Comprobar los 3.600 cuadros a 30 fps y escuchar la mezcla. El máster y la copia móvil conservan el video de sus respectivas V2 y comparten audio AAC. Voz, efectos, base sin música y subtítulos siguen idénticos. Mezcla final a −14,5 LUFS y −1,7 dBTP.
+- [x] Simular la revisión y los pedidos desde el menú de Telegram. Una prueba de cambio de guantes volvió a producir las mismas muestras de la mezcla con la Radio Edit.
+- Máster de 134.033.435 bytes · SHA-256 `4132d91284f44786d1aaaf6ecae7839ca0ac891ac5090f9b411f0e0024c7d4aa`.
+- Telegram de 20.501.596 bytes · SHA-256 `f77f6a6f6ec086fdd3869d3c8c319d4252cf130a43f2b420be40f72c87642daf`.
+- [x] Telegram confirmó el video del titular con los cuatro botones y la copia privada con el menú de opinión independiente para `f77f6a6f6ec0`. Conservar las versiones anteriores.
+- [ ] Registrar decisión del titular y opinión del segundo chat por separado.
+
+## Próximas historias de deporte
+
+- [x] Comparar en el reproductor las aperturas de [Douglas, Pacquiao y Tyson](investigacion/losabias-relato.md), además de los siete pies deportivos. Dejar propuestas de [boxeo](guias/relato-deportivo.md), [senderismo y alta montaña](investigacion/montana-relatos.md).
+- [x] Comprobar el [visor local](../../guias/revision.html#el-tercer-golpe) con la copia móvil en reproducción. El cambio V3 → V2 → V3 conservó el punto de la acción en el segundo 65. La comparación de guantes cargó las dos imágenes correctas.
+- [x] Probar *We Can Make the World Stop* en [la subida de Lía](resultados/la-ultima-curva/control/prueba-musica/previa.mp4). Se mantuvieron los 3.600 cuadros de la copia móvil, la voz y los efectos. Disponible en el [visor](../../guias/revision.html#la-ultima-curva) como prueba local. La V1 aprobada conserva la orquesta.
+- [ ] Al producir un episodio nuevo, medir los tiempos con la grabación y comprobar que la pregunta se entiende desde la primera escena.
+
 ## Edición desde el chat del titular · 31 de diciembre de 2026
 
 - [x] Vincular las dos versiones de *El tercer golpe* y la V1 de *La última curva* con su [catálogo de retoques](guias/retoques.md) y sus tiempos originales.

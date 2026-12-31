@@ -114,6 +114,11 @@ def automatizar(puntos_db, segundos):
     return 10**(np.interp(np.arange(muestras(segundos))/HZ, puntos, valores) / 20)
 
 
+def ganancia_fondo(cfg, energia):
+    """La reserva previa al PCM no cambia la proporción de música bajo la voz."""
+    return 10**(cfg["fondo_db"] / 20) * cfg.get("factor_fondo", 1.) / energia
+
+
 def mezclar(priv, dest, datos, cfg):
     n = muestras(datos["duracion"])
     voz = pcm(dest / "voz.wav", 1)
@@ -134,7 +139,7 @@ def mezclar(priv, dest, datos, cfg):
         envolvente *= automatizar(cfg["curva_db"], datos["duracion"])
     if "ambiente_db" in cfg:
         efectos = efectos * automatizar(cfg["ambiente_db"], datos["duracion"])[:, None]
-    fondo = musica * (10**(cfg["fondo_db"] / 20) / np.sqrt(np.mean(musica**2)))
+    fondo = musica * ganancia_fondo(cfg, np.sqrt(np.mean(musica**2)))
     base = voz + efectos * cfg["efectos"]
     for nombre_pista, mezcla in (("base", base), ("mezcla", base + fondo * envolvente[:, None])):
         # Compresión suave de los picos antes de codificar AAC.
@@ -189,7 +194,7 @@ Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackC
     return "\n".join(salida) + "\n"
 
 
-def montar(agente, episodio, version, solo_voz=False, previo=False, edicion=None):
+def montar(agente, episodio, version, solo_voz=False, previo=False, edicion=None, pista=None, inicio=None):
     if not re.fullmatch(r"v[0-9]{2,3}", version):
         raise ValueError("Formato de versión incorrecto. Usá v01, v02, etc.")
     raiz = BASE / nombre(agente)
@@ -212,10 +217,13 @@ def montar(agente, episodio, version, solo_voz=False, previo=False, edicion=None
     if solo_voz:
         preparar(priv, prod, dest, datos)
         return
-    cfg = leer(prod / "montaje.json")
+    from reals import pistas
+    cfg = pistas.fondo_local(raiz, episodio, datos["duracion"],
+                             leer(prod / "montaje.json"), pista, inicio)
     if "fondo" in cfg:
-        from reals.pistas import musicalizar
-        musicalizar(priv, dest, datos["duracion"], cfg["fondo"])
+        carpeta = raiz / "recursos" / "privados" / "musica" if "biblioteca" in cfg else priv
+        pistas.musicalizar(carpeta, dest, datos["duracion"], cfg["fondo"])
+        pistas.registrar(dest, cfg, carpeta / cfg["fondo"]["archivo"])
     mezclar(priv, dest, datos, cfg)
     (dest / "subtitulos.ass").write_text(subtitulos(datos, cfg), encoding="utf-8-sig")
     if previo:
@@ -242,5 +250,8 @@ if __name__ == "__main__":
     cli.add_argument("--voz", action="store_true", help="Preparar solo la voz desde tomas existentes")
     cli.add_argument("--previo", action="store_true", help="Generar mezcla y subtítulos sin codificar video")
     cli.add_argument("--edicion", help="Reutilizar los editables de una versión anterior")
+    cli.add_argument("--pista", help="Alias local o 'original' para conservar la selección previa")
+    cli.add_argument("--inicio-musica", type=float, help="Segundo de entrada en el MP3 aportado")
     args = cli.parse_args()
-    montar(args.agente, args.episodio, args.version, args.voz, args.previo, args.edicion)
+    montar(args.agente, args.episodio, args.version, args.voz, args.previo, args.edicion,
+           args.pista, args.inicio_musica)

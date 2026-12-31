@@ -123,6 +123,31 @@ class Mezcla(unittest.TestCase):
             ass = (self.destino / "subtitulos.ass").read_text("utf-8-sig")
             self.assertEqual(ass, self.motor.subtitulos(self.datos, self.cfg))
 
+    def test_fondo_nuevo_al_ochenta_y_retoques_sin_segunda_reduccion(self):
+        from reals import pistas
+        np = self.np
+        self.pistas()
+        self.aplicar()
+        base = self.leer("base")
+        def antes_del_compresor(audio):
+            return np.arctanh(audio.astype("f8") / (32767 * .86))
+        anterior = antes_del_compresor(self.leer()) - antes_del_compresor(base)
+        self.cfg = pistas.fondo_local(self.origen, "prueba", 2, self.cfg, "original")
+        self.motor.mezclar(self.destino, self.destino, self.datos, self.cfg)
+        nuevo = self.leer()
+        np.testing.assert_array_equal(base, self.leer("base"))
+        fondo = antes_del_compresor(nuevo) - antes_del_compresor(base)
+        self.assertAlmostEqual(float(np.linalg.norm(fondo) / np.linalg.norm(anterior)), .8, places=4)
+        pistas.registrar(self.destino, self.cfg, self.destino / "musica.wav")
+        self.cfg = pistas.restaurar(self.destino, self.cfg)
+        self.aplicar(cambio(0, 1000, escena_luz="rojo"))
+        np.testing.assert_array_equal(nuevo, self.leer())
+        self.aplicar(cambio(0, 2000, musica_volumen="original"))
+        np.testing.assert_array_equal(nuevo, self.leer())
+        (self.destino / "musica.wav").write_bytes(b"otra pista")
+        with self.assertRaises(ValueError):
+            pistas.restaurar(self.destino, self.cfg)
+
     def test_silencios_restauracion_y_base_sin_musica(self):
         self.pistas()
         self.aplicar()

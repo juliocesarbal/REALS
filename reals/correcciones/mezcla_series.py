@@ -213,7 +213,7 @@ def _narrado(destino, datos, cfg, cambios, n):
         efectos = efectos * montaje.automatizar(cfg["ambiente_db"], datos["duracion"])[:, None]
     energia = np.sqrt(np.mean(musica**2))
     if energia:
-        musica *= 10**(cfg["fondo_db"] / 20) / energia
+        musica *= montaje.ganancia_fondo(cfg, energia)
     _ganancias({"voz": voz, "musica": musica, "efectos": efectos}, cambios, n)
     base = voz + efectos * cfg["efectos"]
     sin_fondo = .86 * np.tanh(base * (1.26 / .86))

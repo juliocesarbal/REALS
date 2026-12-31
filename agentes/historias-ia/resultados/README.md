@@ -2,6 +2,8 @@
 
 ## Entregas de dos minutos
 
+- [El tercer golpe · V3 · Family Affair (Radio Edit)](el-tercer-golpe/v03/revision.mp4) · [Telegram](el-tercer-golpe/v03/telegram.mp4) · [MP3](el-tercer-golpe/v03/el-tercer-golpe.mp3) · [Voz y efectos](el-tercer-golpe/v03/sin-musica.mp4) · −14,5 LUFS · −1,7 dBTP.
+
 - [El tercer golpe · V2](el-tercer-golpe/v02/revision.mp4) · [Telegram](el-tercer-golpe/v02/telegram.mp4) · [MP3](el-tercer-golpe/v02/el-tercer-golpe.mp3) · [Voz y efectos](el-tercer-golpe/v02/sin-musica.mp4) · −14,4 LUFS · −2,0 dBTP.
 - [La última curva · V1](la-ultima-curva/v01/revision.mp4) · [Telegram](la-ultima-curva/v01/telegram.mp4) · [MP3](la-ultima-curva/v01/la-ultima-curva.mp3) · [Voz y efectos](la-ultima-curva/v01/sin-musica.mp4) · −14,0 LUFS · −2,9 dBTP.
 

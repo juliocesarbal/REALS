@@ -1,5 +1,7 @@
 # ASCII IA · Aperturas musicales en ASCII
 
+[Elegir música y escuchar las pruebas](../../guias/musica.md) · Las aperturas aceptan MP3 con `--pista`. Se verificaron *Nanana* y *Dare* con los 3.600 cuadros del tren y *Tokyo Drift X Gypsy Woman* con el corte de 20 s. La música es la pista principal y se recalcula el pulso antes de animar.
+
 [Reproducir en el visor](../../guias/revision.html#el-tren-de-la-lluvia) · [Cómo editar desde Telegram](../../guias/correcciones.md) · [Controles del diseño](guias/retoques.md)
 
 Dos pasajeros siguen a un pez dorado en un tren nocturno. Los 36 planos combinan dibujo original, lluvia de caracteres y una consola con código del motor. La intensidad y los cortes responden al arreglo de la grabación.

@@ -1,5 +1,6 @@
 # Material privado y entregas de cualquier agente, incluidas las rutas antiguas.
 .local/
+/musica/
 mi-canal/
 **/recursos/privados/
 salidas/

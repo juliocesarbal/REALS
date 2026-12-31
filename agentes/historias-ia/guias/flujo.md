@@ -2,6 +2,8 @@
 
 ## Formato vigente de dos minutos
 
+Para boxeo, ciclismo, caminatas y nevados, abrí con una [pregunta y una señal visible](deportes.md#cómo-abrir-la-próxima-historia). Consultá las [historias de montaña](../investigacion/montana-relatos.md) y el [ejemplo con tarjetas de los jueces](relato-deportivo.md). Usá la [biblioteca de Julio](../../../guias/musica.md) para el fondo. El mezclador ya aplica el nivel del 80 %.
+
 Consultá la [guía de montaje](deportes.md) y el [catálogo para corregir desde Telegram](retoques.md). Los episodios nuevos usan grabaciones musicales existentes de procedencia comprobada. La locución de ElevenLabs marca los cortes de imagen y los subtítulos. Guardá las pistas separadas y la versión sin música. [Compará las ediciones](../../../guias/revision.html#el-tercer-golpe) antes de cerrar la revisión.
 
 ## Método del piloto corto

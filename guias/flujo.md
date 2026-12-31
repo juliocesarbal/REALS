@@ -25,7 +25,7 @@ Para un episodio nuevo elegí un nombre corto, por ejemplo `puerta-azul`. Conser
 - [Salud IA](../agentes/salud-ia/guias/flujo.md) separa la comprobación de fuentes y privacidad de la evaluación creativa.
 - [Generativo IA](../agentes/generativo-ia/guias/flujo.md) prevé instrucciones, continuidad y coste por plano.
 
-Cada línea define sus recursos. La elección de música, voces, personajes, motor y dimensiones de un agente no se distribuye a los demás.
+Cada línea define su reparto, motor, dimensiones y selección musical. Las cinco series activas comparten la [biblioteca de Julio](musica.md). Las nuevas mezclas de fondo aplican una vez el 80 % del nivel anterior. Para cambiar solo la música en un episodio narrado de dos minutos, usá `--solo-fondo`. La música principal de ASCII mueve los cuadros y requiere renderizar la imagen con el nuevo pulso.
 
 ## Producción local por versión
 

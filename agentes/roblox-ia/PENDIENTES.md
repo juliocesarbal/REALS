@@ -1,5 +1,12 @@
 # Roblox IA · Dos episodios entregados e investigación en pausa
 
+## Fondo musical para nuevas revisiones · 31 de diciembre de 2026
+
+- [x] Mantener *Numbers* como fondo predeterminado y aplicar el [80 % de la amplitud anterior](produccion/musica/README.md) solo a la música. Se conservan las pausas narrativas, la voz y los efectos.
+- [x] Aceptar `--pista` con los MP3 privados del agente, verificar huellas y registrar la procedencia en el informe local. Cada edición parte del original. Se comprobaron dos ediciones consecutivas y los controles de rutas y reemplazos.
+- [x] Pasaron las 29 pruebas de mezcla, 13 de exportación y 6 de correcciones del motor desde la raíz y desde la carpeta del agente. En copias temporales de 120 s, *Numbers* quedó a −29,8 LUFS y los ocho MP3 suficientemente largos quedaron entre −30,4 y −29,7 LUFS. *Tokyo Drift X Gypsy Woman* se detuvo por duración insuficiente y pasó en el piloto de 59,63 s. Con *Numbers*, el piloto quedó a −29,6 LUFS de fondo.
+- [x] Comparar el flujo de imagen y las huellas de las versiones históricas. Las pruebas no enviaron archivos, no modificaron las tarjetas ni reanudaron la investigación.
+
 **31 de diciembre de 2026 · Menú de correcciones.** Telegram confirmó [↩️ Responder](../../guias/correcciones.md) sobre los mensajes originales de *Hablar con un humano* V1 y *La última letra* V4. Se mantienen las tarjetas anteriores, sus estados y la opinión independiente. No se reenviaron archivos ni se reabrió la investigación.
 
 [Estado general](../../PENDIENTES.md) · [Guía del repositorio](../../guias/repositorio.md)

@@ -1,5 +1,7 @@
 # Anime Tech IA · Tecnología en 3D pixelado
 
+[Elegir música y escuchar las pruebas](../../guias/musica.md) · La próxima producción del aula usa *Messages from the Stars* desde el segundo 2. La prueba mantuvo la voz de las presentadoras y el maullido. La V2 conserva el chiptune.
+
 [Reproducir en el visor](../../guias/revision.html#donde-quedo-mi-dibujo) · [Cómo editar desde Telegram](../../guias/correcciones.md) · [Controles del diseño](guias/retoques.md)
 
 [Cinco presentadoras originales](produccion/reparto.md) entran en la computadora para averiguar por qué desaparecieron los bigotes de Michi. Cambios de cámara, modelos de vóxeles y una comparación antes y después de apagar la compu muestran qué se guarda.

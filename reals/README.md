@@ -4,6 +4,8 @@ Este paquete conserva el [simulador](../guias/simulador.md), las pruebas compart
 
 ## Producción local de las series
 
+La [biblioteca local](biblioteca.py) distribuye las grabaciones aportadas entre las cinco líneas activas. [pistas.py](pistas.py) verifica la duración, prepara los cortes y registra sus niveles. Para conservar la imagen exacta de un episodio narrado de 120 s, [remezcla.py](remezcla.py) reutiliza el máster y la copia móvil. [Ejemplos y pruebas de audio](../guias/musica.md).
+
 [El flujo por versión](../guias/flujo.md#producción-local-por-versión) usa [produccion.py](produccion.py) para coordinar las órdenes de cada línea. Para los capítulos narrados, [montaje.py](montaje.py) lee cortes de las voces, mezcla con NumPy, genera subtítulos ASS y exporta con FFmpeg. Las rutas específicas y la dirección de arte quedan dentro de cada agente. El comando `producir.py` termina con `--simular` y deja el envío a cargo de quien verifica la copia.
 
 [pistas.py](pistas.py) prepara las tomas y [exportar.py](exportar.py) verifica las salidas y las huellas de la copia móvil, del máster y de la mezcla sin música cuando corresponde. Para ver las entregas y sus fuentes, abrí la [sala de revisión](../guias/revision.html).

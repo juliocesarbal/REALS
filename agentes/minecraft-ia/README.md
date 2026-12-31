@@ -1,5 +1,7 @@
 # Minecraft IA · Aventuras de bloques
 
+[Elegir música y escuchar las pruebas](../../guias/musica.md) · *Still D.R.E. (Instrumental)* queda como fondo para la próxima producción del episodio. La V2 entregada mantiene *Numbers*. El diálogo en el puente se distingue en la prueba de mezcla.
+
 [Reproducir en el visor](../../guias/revision.html#el-ultimo-farol) · [Cómo editar desde Telegram](../../guias/correcciones.md) · [Controles del diseño](guias/retoques.md)
 
 Nara persigue al ladrón de los faroles y descubre por qué hay una luz en cada curva. La estrella del vidrio permite reconocer el mismo farol antes y después del rescate. Esta edición conserva la estética 3D de bloques del piloto.

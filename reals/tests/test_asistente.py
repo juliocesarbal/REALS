@@ -14,7 +14,8 @@ from unittest.mock import Mock, patch
 
 from envios.telegram import asistente, cambios, despacho, modelo, pedido, telegram
 from reals import correcciones
-from reals.correcciones import codex
+from reals.correcciones import codex, mcp_voz
+from reals.tests.test_mcp_voz import estado as estado_mcp
 from reals.tests.test_telegram import BOT, CHAT, configuracion, mp4_con_metadatos
 
 MOTOR = import_module(correcciones.MOTORES["roblox-ia"])
@@ -413,6 +414,60 @@ class Asistente(unittest.TestCase):
         self.procesar(True)
         self.assertEqual(self.ultimo()["estado"], "entregada")
         self.assertEqual(json.loads(self.ultimo()["resultado"])["dialogos"][0]["texto"], frase)
+
+    def test_aclaracion_toma_mcp_y_nuevo_encuadre_sobre_esa_voz(self):
+        """Conservar el audio de V2 al editar la imagen en V3. Solo una petición de síntesis."""
+        voz = MOTOR.interpretacion
+        frase = self.v.ficha()["intervenciones"][18]["texto"]
+        self.enterContext(patch.object(voz.eleven, "duracion_mp3", return_value=5))
+        self.enterContext(patch.object(mcp_voz, "_archivo", return_value=b"contenido de prueba"))
+        self.enterContext(patch("socket.create_connection", side_effect=AssertionError("Red real.")))
+        conector = self.enterContext(patch.object(mcp_voz, "Servidor"))
+        canal = conector.return_value.__enter__.return_value
+        canal.hilo = "temporal"
+
+        def llamada(metodo, parametros, **_):
+            if metodo == "mcpServerStatus/list":
+                return estado_mcp()
+            self.assertEqual((metodo, parametros["tool"]), ("mcpServer/tool/call", "creative_generate_speech"))
+            arg = parametros["arguments"]
+            self.assertEqual(arg["prompt"], "[calmly] " + frase)
+            palabras = [dict(text=p, start=i*.18, end=i*.18+.15) for i, p in enumerate(frase.split())]
+            medio = dict(kind="audio", generation_id="simulada", model_id=arg["model_id"],
+                         voice={"voice_id": arg["voice_id"]}, words=palabras)
+            enlace = dict(kind="audio", generation_id="simulada", download_url="descarga simulada")
+            return {"structuredContent": dict(all_completed=True, media=[medio], generation_links=[enlace])}
+
+        def montar(args, **kwargs):
+            datos = json.loads(kwargs["input"])
+            v = datos["version"]
+            tomas = voz._encargos(*voz._plan(v["episodio"], v["dialogos"]))
+            listas = voz.obtener(tomas, sintetizables=set(datos["sintetizables"]))
+            self.assertEqual(set(listas), {18})
+            self.assertEqual(listas[18][0].read_bytes(), b"contenido de prueba")
+            return self.producir(args, **kwargs)
+
+        canal.llamar.side_effect = llamada
+        self.render.side_effect = montar
+        self.analisis.side_effect = [
+            orden(accion="preguntar", texto="¿Cómo querés que suene?", tipos=[]),
+            orden(tipos=["voz"], texto="Solo Sheyla más tranquila en 01:15.", lineas=[18],
+                  tono="tranquilo", campos_imagen=[]), orden()]
+        self.codex.side_effect = [dict(plan(), visuales=[], dialogos=[dict(id=18, texto=frase, tono="tranquilo")]),
+                                  plan()]
+        self.recibir(evento(1, "En 01:15 cambiá la interpretación de Sheyla."))
+        self.procesar()
+        conector.assert_not_called()
+        for e in (evento(2, "Más tranquila.", 201), evento(3, respuesta=501)):
+            self.recibir(e)
+            self.procesar()
+            self.procesar(True)
+            self.assertEqual(self.ultimo()["estado"], "entregada")
+        self.assertEqual(json.loads(self.ultimo()["resultado"])["version"], 3)
+        self.assertEqual(self.llamadas.count("sendVideo"), 2)
+        self.assertEqual(self.llamadas.count("copyMessage"), 2)
+        conector.assert_called_once()
+        self.assertEqual(canal.llamar.call_count, 2)
 
     def test_error_de_api_no_finaliza_receptor_ni_duplica(self):
         self.analisis.side_effect = modelo.FalloModelo("No se pudo interpretar.")

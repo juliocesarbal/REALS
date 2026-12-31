@@ -83,3 +83,16 @@ def demostrar():
                       unas="original", aspecto=orden["aspecto"])
         correcciones.validar_plan(comedia, ficha, orden, dict(pregunta="", visuales=[ajuste], dialogos=[]))
         print(f"Plan válido · {orden['texto']} Duración {comedia.fin} ms.")
+
+    def sin_modelo(*args):
+        raise ValueError("La sugerencia de Responder requiere interpretación externa.")
+
+    for v in correcciones.originales():
+        if not v.edicion:
+            continue
+        historia = [{"rol": "titular", "texto": v.ejemplo}]
+        orden = pedido.analizar(None, v, historia, (), sin_modelo)
+        ficha = pedido.para_codex(v, orden)
+        plan = v.motor.plan_local(ficha["ventana_ms"], orden["aspecto"])
+        correcciones.validar_plan(v, ficha, orden, plan)
+        print(f"Responder · {v.titulo} V{v.version} · {v.ejemplo} · plan válido.")

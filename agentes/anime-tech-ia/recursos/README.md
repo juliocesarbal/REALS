@@ -1,4 +1,16 @@
-# Recursos de Anime Tech IA · V01
+# Recursos de Anime Tech IA
+
+## Grabaciones de la edición de 120 segundos
+
+### ¿Dónde quedó mi dibujo? · V2
+
+*Ultra Legend of the Mega Quest Alpha* · Ragnar Random · [Fakebit / Chiptune Music for Games, pista 16](https://ragnarrandom.itch.io/retro-game-music). El autor publica su grabación con CC0 y declara que se produjo sin IA generativa.
+
+El chiptune se atenúa en la explicación de direcciones, caché y pérdida de datos. Subtítulos con cinco colores de voz. Sofi interpreta a Nia, Lucero a Mei, Gaby a Luz, Sandra a Sol y Gabriela a Iris. Las tomas son de ElevenLabs v4. Los perfiles permanecen en el archivo privado de la edición.
+
+Original de trabajo en `privados/donde-quedo-mi-dibujo/v02/ultra.ogg`. SHA-256 `1209367f0084503a639434d5316b95e2900e397394570d15fe324c19f23f8da6`. Se conserva también la conversión a MP3 en la carpeta privada y el [corte musical de 120 s](../resultados/donde-quedo-mi-dibujo/v02/donde-quedo-mi-dibujo.mp3) en resultados.
+
+## Recursos del piloto corto
 
 | Recurso | Origen y comprobación |
 |---|---|

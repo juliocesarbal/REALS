@@ -1,5 +1,7 @@
 # Roblox IA · Dos episodios entregados e investigación en pausa
 
+**31 de diciembre de 2026 · Menú de correcciones.** Telegram confirmó [↩️ Responder](../../guias/correcciones.md) sobre los mensajes originales de *Hablar con un humano* V1 y *La última letra* V4. Se mantienen las tarjetas anteriores, sus estados y la opinión independiente. No se reenviaron archivos ni se reabrió la investigación.
+
 [Estado general](../../PENDIENTES.md) · [Guía del repositorio](../../guias/repositorio.md)
 
 **Cierre solicitado por Julio · 31 de diciembre de 2026 UTC.** Los tres equipos que estaban investigando se detuvieron. Este documento conserva sus consignas y el punto de reanudación. No quedan subagentes trabajando ni tareas de investigación programadas. El receptor local del bot permanece disponible para las decisiones de los dos chats.

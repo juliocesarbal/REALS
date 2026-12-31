@@ -1,4 +1,25 @@
-# Minecraft IA · El último farol
+# Minecraft IA · Seguimiento
+
+## Edición desde el chat del titular · 31 de diciembre de 2026
+
+- [x] Vincular las dos versiones de *El último farol* con su [catálogo de retoques](guias/retoques.md) y sus tiempos originales.
+- [x] Simular el botón, el ejemplo del mensaje y dos correcciones consecutivas. Las revisiones conservan su propia decisión y la opinión sigue en el segundo chat.
+- [x] Telegram confirmó **↩️ Responder** en los dos mensajes originales del titular. Se verificaron las huellas y los acuses sin generar copias. [Uso y límites](../../guias/correcciones.md).
+- [x] Comprobar `/ayuda` por versión y los pedidos de cámara, luz y volumen. Las pruebas de corrección usaron un entorno local aislado y reutilizaron las grabaciones disponibles.
+- [x] *El último farol* · Cuadro 975. Comparar la luz del farol y su reflejo en la escena [antes](resultados/el-ultimo-farol/v02/control/ejemplo-responder/antes.jpg) y [después](resultados/el-ultimo-farol/v02/control/ejemplo-responder/despues.jpg). La edición local conservó los 3.600 cuadros y la pista AAC exacta. La prueba no se envió.
+
+## [El último farol](produccion/el-ultimo-farol/v02/guion.md) · V2 · 120 s
+
+31 de diciembre de 2026 · Revisión privada con música.
+
+- [x] Analizar seis reels de FinyWAR, los [cambios de plano](investigacion/finywar-planos.md) y los [créditos de 39 Shorts](investigacion/finywar-musica.md). Conservar la V1.
+- [x] Revisar los dos zorros, la estrella, los saltos y la continuidad de los objetos. Escuchar los siete cambios de diálogo de Nara con el narrador. Música de la revisión privada, *Numbers*, en la copia instrumental aportada. Sin atribuir la pista a los seis reels de Instagram. Audio final a −14,0 LUFS y −2,2 dBTP.
+- [x] Decodificar también la copia local sin música con voces, efectos y subtítulos.
+- [x] Verificar el máster y la copia móvil de 3.600 cuadros cada uno. Audio AAC idéntico entre ambas copias. Simulación local completada.
+- Máster de 79.369.565 bytes · SHA-256 `3b643cf28622d1d02080d24531605dd06479e13b778b45ef12672bfd54517048`.
+- Telegram de 20.461.372 bytes · SHA-256 `6723005d1ed1a38ddda50127fa026613332e98ba3832d3eb68ca40788a72ed9c`.
+- [x] Telegram confirmó el video y la copia de opinión para `6723005d1ed1` el 31 de diciembre de 2026. Conservar ambas tarjetas.
+- [ ] Registrar por separado la decisión del titular y la opinión de la segunda persona.
 
 [Guion](produccion/el-ultimo-farol/guion.md) · [Controles y comandos](guias/flujo.md) · [Recursos](recursos/README.md) · [Resultados](resultados/README.md)
 

@@ -13,14 +13,14 @@ import sys
 import time
 from contextlib import closing, contextmanager, nullcontext
 
-from .clave_telegram import cargar, directorio
+from .clave_telegram import cargar, cargar_titular, directorio
 from . import opinion
 
 
 ACCIONES = {"a": ("✅ Aprobar", "aprobada"), "e": ("⏸ En espera", "en espera"),
             "d": ("❌ Denegar", "denegada")}
 FINALES = ("aprobada", "denegada")
-METODOS = {"getMe", "getWebhookInfo", "getChat", "copyMessage", "getUpdates",
+METODOS = {"getMe", "getWebhookInfo", "getChat", "copyMessage", "getUpdates", "editMessageReplyMarkup",
            "editMessageCaption", "answerCallbackQuery", "sendMessage", "editMessageMedia", "editMessageText"}
 
 
@@ -33,6 +33,10 @@ class TelegramError(Exception):
         self.espera = espera if type(espera) is int and 0 < espera <= 86400 else 0
         self.previo = previo
         self.temporal = not definitivo and (not rechazo or codigo == 429)
+
+
+class TecladoSinCambios(TelegramError):
+    """Telegram ya tiene exactamente el teclado solicitado en ese mensaje."""
 
 
 def multipart(datos, video):
@@ -71,6 +75,10 @@ class API:
             d = json.loads(resp.read())
             if d.get('ok') and 'result' in d and resp.status==200:
                 return d['result']
+            if (metodo == "editMessageReplyMarkup" and resp.status == 400 and d.get("ok") is False
+                    and d.get("error_code") == 400 and isinstance(d.get("description"), str)
+                    and re.fullmatch(r"Bad Request: message is not modified(?:: .+)?", d["description"], re.I)):
+                raise TecladoSinCambios("El teclado ya coincide.", rechazo=True, codigo=400)
             causas = {400:"solicitud inválida o chat inaccesible",401:"credencial inválida",
                       403:"abrí el bot y pulsá Iniciar, o comprobá el bloqueo",
                       409:"otro receptor activo", 413:"archivo demasiado grande",429:"límite temporal"}
@@ -131,11 +139,17 @@ def menu(llave,estado='pendiente', *, responder=False):
     return {"inline_keyboard": filas}
 
 
-def _editable(db, bot, chat, sha):
+def _anterior(db, bot, chat, sha):
     if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cambios'").fetchone():
-        return False
-    return bool(db.execute("""SELECT 1 FROM cambios WHERE bot=? AND chat=? AND sha_nueva=?
-                            AND resultado IS NOT NULL""", (bot, chat, sha)).fetchone())
+        return None
+    fila = db.execute("""SELECT resultado FROM cambios WHERE bot=? AND chat=? AND sha_nueva=?
+                         AND resultado IS NOT NULL ORDER BY id DESC LIMIT 1""", (bot, chat, sha)).fetchone()
+    return fila[0] if fila else None
+
+
+def _editable(db, bot, chat, sha):
+    from reals import correcciones
+    return correcciones.es_original(sha) or _anterior(db, bot, chat, sha) is not None
 
 
 def leyenda(titulo,estado):
@@ -396,6 +410,9 @@ def main():
     movil.add_argument('archivo', type=Path)
     sub.add_parser('estado')
     sub.add_parser('comprobar')
+    habilitar = sub.add_parser('habilitar-respuesta', help='Activar Responder en el video ya entregado al titular.')
+    habilitar.add_argument('sha', help='SHA-256 completo del MP4 recibido en Telegram.')
+    habilitar.add_argument('--simular', action='store_true', help='Verificar el original local sin abrir el bot.')
     reenvio = sub.add_parser('reenviar',help='Tarjeta con botón Responder para el titular de una entrega confirmada.')
     reenvio.add_argument('sha',help='SHA-256 completo del video entregado.')
     reenvio.add_argument('--simular',action='store_true',help='Comprobar la copia original sin conectarse.')
@@ -414,6 +431,10 @@ def main():
     a = p.parse_args()
     if os.name!='nt':
         os.umask(0o077)
+    if a.accion=='habilitar-respuesta':
+        from .responder import habilitar_respuesta
+        print(habilitar_respuesta(a.sha, simular=a.simular))
+        return
     if a.accion=='reenviar':
         from .responder import reenviar
         print(reenviar(a.sha,simular=a.simular,ausencia_comprobada=a.ausencia_comprobada))

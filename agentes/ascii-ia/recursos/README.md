@@ -1,4 +1,16 @@
-# Recursos de Flor de señal
+# Recursos de ASCII IA
+
+## Grabaciones de la edición de 120 segundos
+
+### El tren de la lluvia · V1
+
+*Plutonian Thrash* · Ragnar Random · [Rock Music for Games, pista 05](https://ragnarrandom.itch.io/rock-music-for-games). El autor publica su grabación con CC0 y declara que se produjo sin IA generativa.
+
+Se retiran 32 segundos con un fundido cruzado de 120 ms. El motor calcula la energía y el pulso sobre el corte resultante. Instrumental sin locución.
+
+Original de trabajo en `privados/el-tren-de-la-lluvia/plutonian.ogg`. SHA-256 `ef87704eb65630cb295270a6bc8e3068cb73bb6e31788289b1693c8bfa7bcf13`. Se conserva también la conversión a MP3 en la carpeta privada y el [corte musical de 120 s](../resultados/el-tren-de-la-lluvia/v01/el-tren-de-la-lluvia.mp3) en resultados.
+
+## Recursos del piloto corto
 
 | Recurso | Origen y uso |
 |---|---|

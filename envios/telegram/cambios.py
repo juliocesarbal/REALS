@@ -125,7 +125,7 @@ def recibir(db, bot, cfg, actualizacion, config):
 
 AVISOS = {
     "ayuda": "Usá Responder en el video de revisión y contame qué querés cambiar. "
-             "Por ejemplo, «En 01:15 acercá un poco la cámara» o «Que Sheyla hable más tranquila». "
+             "También podés responder con /ayuda para ver qué admite esa versión. "
              "Si está claro, preparo una nueva revisión y la envío a los chats privados configurados. "
              "Usá /estado para consultar o respondé /cancelar antes de que empiece la edición.",
     "privacidad": "Mandá una indicación de hasta 1800 caracteres, sin credenciales, datos privados ni enlaces.",

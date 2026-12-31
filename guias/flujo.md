@@ -17,7 +17,7 @@ Para un episodio nuevo elegí un nombre corto, por ejemplo `puerta-azul`. Conser
 ## Qué varía según el agente
 
 - [Roblox IA](../agentes/roblox-ia/guias/flujo.md) usa personajes 3D, tiempos por palabra, cámaras y mezcla de diálogo.
-- [Historias IA](../agentes/historias-ia/guias/flujo.md) explica una decisión deportiva con dos personajes dibujados, repeticiones y una pista visual.
+- [Historias IA](../agentes/historias-ia/guias/flujo.md) combina boxeo y MTB con repeticiones y una pista visual que cobra sentido al final.
 - [Minecraft IA](../agentes/minecraft-ia/guias/flujo.md) anima un mundo original de bloques en WebGL y combina una narración y una segunda voz.
 - [Anime Tech IA](../agentes/anime-tech-ia/guias/flujo.md) plantea una duda, explica el mecanismo con gráficos en píxeles y lo demuestra en la escena inicial.
 - [ASCII IA](../agentes/ascii-ia/guias/flujo.md) convierte la energía de una pista en movimiento de glifos, con una vista del código que los genera.
@@ -29,24 +29,24 @@ Cada línea define sus recursos. La elección de música, voces, personajes, mot
 
 ## Producción local por versión
 
-Para cada piloto, dos personas del equipo de cinco estudian los originales y los comparables. Las otras tres se reparten el arte, la animación y el sonido. Registrá enlace, autor, duración disponible, momentos observados y limitaciones de cada muestra. Una portada identifica el encuadre inicial publicado. Una secuencia de vistas previas permite comparar acciones y planos. Reservá las conclusiones sobre voces y música para el audio efectivamente escuchado.
+Para estudiar cada formato, dos personas del equipo de cinco estudian los originales y los comparables. Las otras tres se reparten el arte, la animación y el sonido. Registrá enlace, autor, duración disponible, momentos observados y limitaciones de cada muestra. Una portada identifica el encuadre inicial publicado. Una secuencia de vistas previas permite comparar acciones y planos. Reservá las conclusiones sobre voces y música para el audio efectivamente escuchado.
 
 Las cuatro líneas nuevas tienen un `producir.py` que usa las tomas guardadas en el equipo. Los siguientes comandos se ejecutan desde la raíz. El primero comprueba una versión existente y el segundo presenta el plan de una versión nueva sin crear archivos.
 
 ```powershell
-python -B agentes/historias-ia/producir.py 1 --comprobar
-python -B agentes/minecraft-ia/producir.py 2 --plan
+python -B agentes/historias-ia/producir.py 1 --episodio mtb --comprobar
+python -B agentes/minecraft-ia/producir.py 3 --episodio farol --plan
 ```
 
-Para generar el MP4 de una versión nueva, usá el número libre y omití `--plan`. El [ejecutor común](../reals/produccion.py) llama a los pasos de la línea y termina con una simulación local. Funciona desde la carpeta del agente con `python -B producir.py 2`. Instalá las dependencias de su guía y restaurá los originales privados. Para ASCII se puede pasar `--musica` con otro WAV de veinte segundos. Sin esa opción, toma la pista de la primera versión.
+Para generar el MP4 de una versión nueva, usá el número libre y omití `--plan`. El [ejecutor común](../reals/produccion.py) llama a los pasos de la línea y termina con una simulación local. Desde la carpeta de Minecraft IA se puede comprobar una copia con `python -B producir.py 2 --episodio farol --comprobar`. Instalá las dependencias de cada guía y restaurá los originales privados. Los selectores actuales son `boxeo`, `mtb`, `farol`, `ram` y `tren`. Con `--episodio piloto` se conserva el montaje corto de cada agente. En ASCII se admite `--musica` con un WAV de 120 segundos para el tren o de 20 segundos para el piloto. Los cinco montajes largos se pueden comparar en la [sala de revisión](revision.html).
 
-Los pilotos narrados conservan el guion, las palabras con sus tiempos y los cortes de las tomas de ElevenLabs. En `montaje.json`, cada número de `bloques` indica cuántas palabras se muestran juntas. Los reencuadres permiten mover los subtítulos por intervalos. El [montaje local](../reals/montaje.py) prepara las pistas de voz, efectos mezclados con voz, mezcla musical y subtítulos. Conservá el máster de imagen. Si cambiás el relato, adaptá primero las escenas, las tomas de voz y sus marcas. Repetir el render usa el mismo guion y evita gastar créditos.
+Los episodios narrados conservan el guion, las palabras con sus tiempos y los cortes de las tomas de ElevenLabs. En `montaje.json`, cada número de `bloques` indica cuántas palabras se muestran juntas. Los reencuadres permiten mover los subtítulos por intervalos. El [montaje local](../reals/montaje.py) prepara las pistas de voz, efectos mezclados con voz, mezcla musical y subtítulos. Conservá el máster de imagen. Si cambiás el relato, adaptá primero las escenas, las tomas de voz y sus marcas. Repetir el render usa el mismo guion y evita gastar créditos.
 
 ## Revisión privada
 
 Guardar un MP4 en `resultados/` no envía nada. Cuando la revisión esté autorizada y supere los controles de su agente, marcarla como `FINALIZADA` mediante `finalizar` inicia el envío automático. [El módulo común de Telegram](../envios/telegram/README.md) entrega la revisión al titular y copia el mensaje al segundo chat. Julio decide y el invitado puede opinar por separado.
 
-Para [corregir por Telegram](correcciones.md) una versión asociada a un motor, el titular responde al video en el chat privado. Cuando se resuelven las dudas se prepara una versión nueva. El motor genera y valida los archivos y el asistente conecta el resultado con `finalizar` una sola vez. Se mantienen las versiones y decisiones anteriores.
+Para [corregir por Telegram](correcciones.md) una versión asociada a un motor, el titular toca **↩️ Responder** o responde al video en su chat privado. El catálogo, los cortes y las voces corresponden a la edición de origen de esa tarjeta. Cuando se resuelven las dudas se prepara una versión nueva. El motor genera y valida los archivos y el asistente conecta el resultado con `finalizar` una sola vez. Se mantienen las versiones y decisiones anteriores.
 
 Para comprobar el flujo desde la raíz sin usar la red, usá `--simular`. Este ejemplo necesita la copia local del piloto y no vuelve a enviar la V4.
 

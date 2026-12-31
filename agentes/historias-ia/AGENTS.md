@@ -1,5 +1,7 @@
 # Historias IA · Reglas de trabajo
 
+Para los capítulos nuevos, apuntá a 120 segundos con música de procedencia registrada. Revisá [el formato vigente](guias/deportes.md) y [los retoques disponibles](guias/retoques.md). Al corregir desde Telegram, usá la edición asociada al mensaje original y conservá sus otras versiones.
+
 Aplicá las [reglas comunes](../../AGENTS.md) y leé el [estado de esta línea](PENDIENTES.md). El equipo crea relatos breves de personajes de ficción. El primer episodio transcurre en un cuadrilátero. Una historia nueva puede elegir otro deporte u otro escenario.
 
 - Documentá en [investigación](investigacion/README.md) qué respalda cada referencia. Separá lo que muestra la portada, lo que dice el autor y lo que se comprobó en movimiento. Creá personajes, dibujos, guion y audios propios.

@@ -1,0 +1,65 @@
+[
+  {
+    "voz": "nia",
+    "desde": 0,
+    "hasta": 21.08,
+    "inicio": 0.15,
+    "velocidad": 1.0220115
+  },
+  {
+    "voz": "mei",
+    "desde": 0,
+    "hasta": 4.64,
+    "inicio": 20.861,
+    "velocidad": 1.0220115
+  },
+  {
+    "voz": "nia",
+    "desde": 21.08,
+    "hasta": 38.84,
+    "inicio": 25.486,
+    "velocidad": 1.0220115
+  },
+  {
+    "voz": "luz",
+    "desde": 0,
+    "hasta": 4.08,
+    "inicio": 42.949,
+    "velocidad": 1.0220115
+  },
+  {
+    "voz": "nia",
+    "desde": 38.84,
+    "hasta": 61.08,
+    "inicio": 47.026,
+    "velocidad": 1.0220115
+  },
+  {
+    "voz": "sol",
+    "desde": 0,
+    "hasta": 6.4,
+    "inicio": 68.872,
+    "velocidad": 1.0220115
+  },
+  {
+    "voz": "nia",
+    "desde": 61.08,
+    "hasta": 77.78,
+    "inicio": 75.219,
+    "velocidad": 1.0220115
+  },
+  {
+    "voz": "iris",
+    "desde": 0,
+    "hasta": 6.96,
+    "inicio": 91.644,
+    "velocidad": 1.0220115
+  },
+  {
+    "voz": "nia",
+    "desde": 77.78,
+    "hasta": 98.64,
+    "inicio": 98.539,
+    "velocidad": 1.0220115
+  }
+]

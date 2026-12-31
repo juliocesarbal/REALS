@@ -1,4 +1,12 @@
-# Intros ASCII · Referencias de Julio
+# ASCII IA · Estudio de referencias
+
+## Ampliación del 31 de diciembre de 2026
+
+[Planos de Lartechol](lartechol-planos.md) · [Canciones y grabaciones](lartechol-musica.md) · [Aperturas de anime](aperturas.md) · [Lenguaje visual](lenguaje-anime.md)
+
+[Comparación de las cuatro cuentas](../../../guias/referencias.md) · [Decisiones del episodio largo](../guias/opening.md)
+
+## Referencias del piloto
 
 [Flujo de producción](../guias/flujo.md) · [Muestra complementaria](comparables.md) · [Inicio del agente](../README.md)
 

@@ -1,4 +1,24 @@
-# Recursos de El tercer golpe
+# Recursos de Historias IA
+
+## Grabaciones de la edición de 120 segundos
+
+### El tercer golpe · V2
+
+*Victory of the Swine* · Ragnar Random · [Rock Music for Games, pista 27](https://ragnarrandom.itch.io/rock-music-for-games). El autor publica su grabación con CC0 y declara que se produjo sin IA generativa.
+
+Guitarras y batería con un descenso de 6 dB durante el último amague. Carlos narra el combate. Las tomas son de ElevenLabs v4. Los perfiles permanecen en el archivo privado de la edición.
+
+Original de trabajo en `privados/el-tercer-golpe/v02/victory.ogg`. SHA-256 `fb16ad36fb7700a9a14e98e007f16e7c477f02cd74563c40444a08375e3efb32`. Se conserva también la conversión a MP3 en la carpeta privada y el [corte musical de 120 s](../resultados/el-tercer-golpe/v02/el-tercer-golpe.mp3) en resultados.
+
+### La última curva · V1
+
+*La mañana* · Grieg · Musopen Symphony · [Grabación de Musopen Symphony](https://commons.wikimedia.org/wiki/File%3AGrieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_I._Morning_Mood_%28Musopen_Symphony%29.flac). La ficha distingue la obra de Edvard Grieg y la interpretación de [Musopen](https://musopen.org/es/blog/musopen-kickstarter-project-1-complete/). Ambas se identifican como de dominio público.
+
+El ajuste levanta los primeros compases, reserva espacio a la cadena y permite que crezca la orquesta al despejarse la nube. Daniela narra la historia de Lía. Las tomas son de ElevenLabs v4. Los perfiles permanecen en el archivo privado de la edición.
+
+Original de trabajo en `privados/la-ultima-curva/amanecer.flac`. SHA-256 `b667041ee4766e81b77e062e8fb1861c8aae418b4747fb0e3fec1dc0c80e3292`. Se conserva también la conversión a MP3 en la carpeta privada y el [corte musical de 120 s](../resultados/la-ultima-curva/v01/la-ultima-curva.mp3) en resultados.
+
+## Recursos del piloto corto
 
 | Material | Procedencia y comprobación |
 |---|---|

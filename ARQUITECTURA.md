@@ -25,13 +25,14 @@ flowchart TD
     H -->|Sin confirmar| M["Comprobar el chat antes de repetir"]
     H -->|Nueva| P["Video privado al titular"]
     P --> A["Aprobar · En espera · Denegar"]
+    P -->|Huella editable| RE["↩️ Responder · solo titular"]
     P -->|Con acuse e invitado configurado| C["Copia privada para opinar"]
     C --> O["Me gustó · Haría cambios · No me convenció"]
     A --> DB[("Decisión local")]
     O --> OP[("Opinión independiente")]
 ```
 
-Las líneas discontinuas indican motores en diseño. El recorrido termina en la revisión privada. Una aprobación se vincula al contenido de esa versión y nunca activa una publicación en redes.
+Las líneas discontinuas indican motores en diseño. El menú se actualiza sobre el mismo mensaje. Al cerrar la decisión, el titular puede iniciar una nueva versión si la huella es editable. El recorrido termina en la revisión privada. Una aprobación se vincula al contenido de esa versión y nunca activa una publicación en redes.
 
 ## Del mensaje a la siguiente versión
 
@@ -40,7 +41,9 @@ El [modo local de correcciones](guias/correcciones.md) se activa en el mismo rec
 ```mermaid
 flowchart TD
     T["Telegram · respuesta del titular"] --> B["Receptor único · mensaje y huella de la revisión"]
-    B --> D["API de OpenAI · interpretar el cambio"]
+    B -->|Petición literal del catálogo de series| LOCAL["Plan local por versión"]
+    LOCAL --> V
+    B -->|Interpretación libre| D["API de OpenAI · interpretar el cambio"]
     D -->|Faltan datos| P["Pregunta privada"]
     P -->|Aclaración del titular| B
     D -->|Pedido claro| C["Codex CLI · plan de edición"]

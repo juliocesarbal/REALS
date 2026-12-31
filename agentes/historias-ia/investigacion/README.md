@@ -1,4 +1,12 @@
-# Cómo explicar la historia de un personaje en el ring
+# Historias IA · Estudio de referencias
+
+## Ampliación del 31 de diciembre de 2026
+
+[Ocho reels de Losabias](losabias-planos.md) · [Atribución musical](losabias-musica.md) · [36 ejemplos deportivos](deportes-ia.md) · [Milluni y Zongo](mtb-huayna.md)
+
+[Comparación de las cuatro cuentas](../../../guias/referencias.md) · [Decisiones del episodio largo](../guias/deportes.md)
+
+## Referencias del piloto
 
 [Diez Shorts comparados](comparables.md) · [Flujo](../guias/flujo.md) · [Texto de El tercer golpe](../produccion/el-tercer-golpe/texto.json)
 

@@ -1,5 +1,13 @@
 # Resultados locales de ASCII IA
 
+## Entregas de dos minutos
+
+- [El tren de la lluvia · V1](el-tren-de-la-lluvia/v01/revision.mp4) · [Telegram](el-tren-de-la-lluvia/v01/telegram.mp4) · [MP3](el-tren-de-la-lluvia/v01/el-tren-de-la-lluvia.mp3) · −13,7 LUFS · −3,6 dBTP.
+
+[Ver en paralelo con las anotaciones](../../../guias/revision.html#el-tren-de-la-lluvia). La tarjeta de revisión y la de opinión se entregaron por separado. Los controles se conservan en `control/exportacion.json` dentro de cada versión.
+
+## Piloto corto
+
 La carpeta de trabajo del piloto es `flor-de-senal/v01/`. Estos enlaces requieren los archivos del equipo de producción.
 
 | Archivo local | Uso |

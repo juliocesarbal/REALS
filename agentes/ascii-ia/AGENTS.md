@@ -1,5 +1,7 @@
 # Reglas de ASCII IA
 
+Para los capítulos nuevos, apuntá a 120 segundos con música de procedencia registrada. Revisá [el formato vigente](guias/opening.md) y [los retoques disponibles](guias/retoques.md). Al corregir desde Telegram, usá la edición asociada al mensaje original y conservá sus otras versiones.
+
 Aplicá las [reglas compartidas](../../AGENTS.md). Al retomar una intro, leé su [guion](produccion/README.md), el [flujo](guias/flujo.md) y los [pendientes](PENDIENTES.md).
 
 - Trabajá con figuras propias, caracteres distinguibles y una secuencia visual que se entienda incluso con el teléfono en silencio. Apoyá cada cambio en un gesto musical.

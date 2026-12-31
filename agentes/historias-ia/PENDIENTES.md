@@ -1,4 +1,40 @@
-# Historias IA · Estado del piloto
+# Historias IA · Seguimiento
+
+## Edición desde el chat del titular · 31 de diciembre de 2026
+
+- [x] Vincular las dos versiones de *El tercer golpe* y la V1 de *La última curva* con su [catálogo de retoques](guias/retoques.md) y sus tiempos originales.
+- [x] Simular el botón, el ejemplo del mensaje y dos correcciones consecutivas. Las revisiones conservan su propia decisión y la opinión sigue en el segundo chat.
+- [x] Telegram confirmó **↩️ Responder** en los tres mensajes originales del titular. Se verificaron las huellas y los acuses sin generar copias. [Uso y límites](../../guias/correcciones.md).
+- [x] Comprobar `/ayuda` por versión y los pedidos de cámara, luz y volumen. Las pruebas de corrección usaron un entorno local aislado y reutilizaron las grabaciones disponibles.
+- [x] *El tercer golpe* · Cuadro 735. Comparar el color de ambos guantes de Nico [antes](resultados/el-tercer-golpe/v02/control/ejemplo-responder/antes.jpg) y [después](resultados/el-tercer-golpe/v02/control/ejemplo-responder/despues.jpg). La edición local conservó los 3.600 cuadros y la pista AAC exacta. La prueba no se envió.
+- [x] *La última curva* · Cuadro 1755. Comparar el casco de Lía [antes](resultados/la-ultima-curva/v01/control/ejemplo-responder/antes.jpg) y [después](resultados/la-ultima-curva/v01/control/ejemplo-responder/despues.jpg). La edición local conservó los 3.600 cuadros y la pista AAC exacta. La prueba no se envió.
+
+## [La última curva](produccion/la-ultima-curva/guion.md) · V1 · 120 s
+
+31 de diciembre de 2026 · Revisión privada con música.
+
+- [x] Ampliar el formato a deportes y contrastar las [referencias de MTB y geografía](investigacion/mtb-huayna.md). Relato de ficción desde Milluni a la plataforma de Zongo.
+- [x] Revisar las tres curvas, la foto, la indicación de la altura y la reunión del grupo. Escuchar narración, bicicleta y *La mañana* de Grieg por Musopen Symphony. Audio a −14,0 LUFS y −2,9 dBTP.
+- [x] Decodificar también la copia local sin música con voces, efectos y subtítulos.
+- [x] Verificar el máster y la copia móvil de 3.600 cuadros cada uno. Audio AAC idéntico entre ambas copias. Simulación local completada.
+- Máster de 87.090.756 bytes · SHA-256 `2f7104c2d7d7e96b527607671d63936ec7d0e3c5435e53b25ca4f011f1dcd392`.
+- Telegram de 20.351.352 bytes · SHA-256 `b76f17391e50edaa966c5375db0719c67bb82ec9eba98bfa14116fb7d95019d3`.
+- [x] Telegram confirmó el video y la copia de opinión para `b76f17391e50` el 31 de diciembre de 2026. Conservar ambas tarjetas.
+- [x] El titular aprobó la V1. La opinión del segundo chat sigue pendiente.
+- [ ] Registrar por separado la opinión sobre la V1.
+
+## [El tercer golpe](produccion/el-tercer-golpe/v02/guion.md) · V2 · 120 s
+
+31 de diciembre de 2026 · Revisión privada con música.
+
+- [x] Contrastar ocho reels de Losabias, los [planos](investigacion/losabias-planos.md) y la [atribución musical](investigacion/losabias-musica.md). El perfil no identifica la grabación.
+- [x] Revisar guardia, hombro, gancho visual, manoplas, repetición y cierre. Comprobar que la narración se entienda con *Victory of the Swine* de Ragnar Random y el golpe final. Audio a −14,4 LUFS y −2,0 dBTP.
+- [x] Decodificar también la copia local sin música con voces, efectos y subtítulos.
+- [x] Verificar el máster y la copia móvil de 3.600 cuadros cada uno. Audio AAC idéntico entre ambas copias. Simulación local completada.
+- Máster de 133.949.734 bytes · SHA-256 `423b0e5c77dcb54c544cdfec361582f5a047327f81f6e0b61039dd62b3d5cfd6`.
+- Telegram de 20.417.895 bytes · SHA-256 `ba6694300b118f45a7201dc69ad6339527c726cd6257b85d475f37113dba80e9`.
+- [x] Telegram confirmó el video y la copia de opinión para `ba6694300b11` el 31 de diciembre de 2026. Conservar ambas tarjetas.
+- [ ] Registrar por separado la decisión del titular y la opinión de la segunda persona.
 
 **31 de diciembre de 2026 · [El tercer golpe](produccion/el-tercer-golpe/guion.md) · V1**
 

@@ -1,5 +1,7 @@
 # Reglas de Anime Tech IA
 
+Para los capítulos nuevos, apuntá a 120 segundos con música de procedencia registrada. Revisá [el formato vigente](guias/aula.md) y [los retoques disponibles](guias/retoques.md). Al corregir desde Telegram, usá la edición asociada al mensaje original y conservá sus otras versiones.
+
 Aplicá las [reglas comunes](../../AGENTS.md). Leé la [portada](README.md), los [pendientes](PENDIENTES.md) y el [flujo de este agente](guias/flujo.md). Los comandos propios parten de `agentes/anime-tech-ia/`.
 
 - Elegí una pregunta técnica por episodio. Prepará un ejemplo que se pueda comprobar y contrastá la explicación con fuentes técnicas. Identificá las analogías y sus límites en el guion.

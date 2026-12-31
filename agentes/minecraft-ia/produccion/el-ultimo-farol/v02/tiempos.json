@@ -1,0 +1,1903 @@
+{
+  "duracion": 120,
+  "frases": [
+    {
+      "inicio": 0.225,
+      "fin": 3.746,
+      "texto": "En esta aldea desaparecía un farol cada vez que llovía.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 4.345,
+      "fin": 7.941,
+      "texto": "Siempre el de la última casa. Siempre a la misma hora.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 8.465,
+      "fin": 10.638,
+      "texto": "Y esa noche, Nara vio al ladrón.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 11.013,
+      "fin": 12.445,
+      "texto": "¡Ey! ¡Dejá eso!",
+      "voz": "nara"
+    },
+    {
+      "inicio": 12.868,
+      "fin": 18.636,
+      "texto": "Era un zorro de cola blanca. Cruzó la plaza con la luz entre los dientes y desapareció en el bosque.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 19.085,
+      "fin": 25.153,
+      "texto": "Nara arreglaba los faroles del pueblo. Conocía cada tornillo, cada vidrio y cada abolladura.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 25.378,
+      "fin": 28.973,
+      "texto": "Durante una semana le habían traído los mismos ganchos vacíos.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 29.198,
+      "fin": 33.88,
+      "texto": "Esa tarde, en su taller, había terminado de reparar el último farol que quedaba.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 34.067,
+      "fin": 38.337,
+      "texto": "Lo reconocería en cualquier parte. Tenía una pequeña estrella en el vidrio.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 38.553,
+      "fin": 41.55,
+      "texto": "Si lo perdemos, nadie va a encontrar el puente de noche.",
+      "voz": "nara"
+    },
+    {
+      "inicio": 41.779,
+      "fin": 46.161,
+      "texto": "Salió con el farol en la mano. Entre los árboles vio algo que la hizo parar.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 46.286,
+      "fin": 49.382,
+      "texto": "Una luz. Después otra. Y otra más.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 49.42,
+      "fin": 55.076,
+      "texto": "Eran los faroles robados. El zorro los había dejado en fila, justo en cada vuelta del sendero.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 55.323,
+      "fin": 56.983,
+      "texto": "¿Para quién estás marcando el camino?",
+      "voz": "nara"
+    },
+    {
+      "inicio": 57.236,
+      "fin": 60.308,
+      "texto": "Al llegar al puente, encontró al zorro mirando hacia abajo.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 60.383,
+      "fin": 65.289,
+      "texto": "Del otro lado se veían las ventanas encendidas de la aldea vecina. Pero él no cruzaba.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 65.537,
+      "fin": 70.795,
+      "texto": "La lluvia golpeaba la madera. Una tabla se soltó. Y detrás de ella cayó el primer bloque.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 71.049,
+      "fin": 72.659,
+      "texto": "¡Vení! ¡Se cae el puente!",
+      "voz": "nara"
+    },
+    {
+      "inicio": 72.922,
+      "fin": 76.967,
+      "texto": "El zorro corrió hacia Nara, le quitó el farol de la estrella y volvió al borde.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 77.117,
+      "fin": 79.327,
+      "texto": "Esta vez levantó la luz sobre el vacío.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 79.589,
+      "fin": 82.586,
+      "texto": "Nara se asomó. Dos ojitos le devolvieron la mirada.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 82.961,
+      "fin": 83.916,
+      "texto": "¡Hay otro abajo!",
+      "voz": "nara"
+    },
+    {
+      "inicio": 84.263,
+      "fin": 88.908,
+      "texto": "Un cachorro temblaba en una repisa de piedra. Estaba demasiado abajo para saltar.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 89.133,
+      "fin": 92.354,
+      "texto": "Nara abrió su mochila. Solo le quedaban tres bloques.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 92.689,
+      "fin": 95.798,
+      "texto": "Uno. Dos. El último va acá. ¡Saltá!",
+      "voz": "nara"
+    },
+    {
+      "inicio": 96.176,
+      "fin": 100.171,
+      "texto": "El pequeño subió la escalera. Su hermano agarró el farol y los tres corrieron.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 100.321,
+      "fin": 102.381,
+      "texto": "El puente cayó a sus espaldas.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 102.643,
+      "fin": 105.64,
+      "texto": "A la noche siguiente, alguien rascó la puerta del taller.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 105.984,
+      "fin": 110.584,
+      "texto": "Ahí estaban los dos zorros. Y entre ellos, un farol con una estrella en el vidrio.",
+      "voz": "brian"
+    },
+    {
+      "inicio": 110.88,
+      "fin": 112.928,
+      "texto": "¿Saben qué? Este se queda afuera.",
+      "voz": "nara"
+    },
+    {
+      "inicio": 113.069,
+      "fin": 118.95,
+      "texto": "Desde entonces, cuando llueve, hay una luz en cada curva. Y dos colas blancas durmiendo junto a la puerta.",
+      "voz": "brian"
+    }
+  ],
+  "palabras": [
+    {
+      "start": 0.225,
+      "end": 0.3,
+      "text": "En"
+    },
+    {
+      "start": 0.375,
+      "end": 0.599,
+      "text": "esta"
+    },
+    {
+      "start": 0.674,
+      "end": 1.049,
+      "text": "aldea"
+    },
+    {
+      "start": 1.349,
+      "end": 2.023,
+      "text": "desaparecía"
+    },
+    {
+      "start": 2.098,
+      "end": 2.173,
+      "text": "un"
+    },
+    {
+      "start": 2.248,
+      "end": 2.547,
+      "text": "farol"
+    },
+    {
+      "start": 2.622,
+      "end": 2.847,
+      "text": "cada"
+    },
+    {
+      "start": 2.922,
+      "end": 3.072,
+      "text": "vez"
+    },
+    {
+      "start": 3.146,
+      "end": 3.221,
+      "text": "que"
+    },
+    {
+      "start": 3.259,
+      "end": 3.746,
+      "text": "llovía."
+    },
+    {
+      "start": 4.345,
+      "end": 4.72,
+      "text": "Siempre"
+    },
+    {
+      "start": 4.757,
+      "end": 4.794,
+      "text": "el"
+    },
+    {
+      "start": 4.832,
+      "end": 4.869,
+      "text": "de"
+    },
+    {
+      "start": 4.944,
+      "end": 4.982,
+      "text": "la"
+    },
+    {
+      "start": 5.019,
+      "end": 5.319,
+      "text": "última"
+    },
+    {
+      "start": 5.394,
+      "end": 6.068,
+      "text": "casa."
+    },
+    {
+      "start": 6.368,
+      "end": 6.817,
+      "text": "Siempre"
+    },
+    {
+      "start": 6.967,
+      "end": 7.042,
+      "text": "a"
+    },
+    {
+      "start": 7.079,
+      "end": 7.117,
+      "text": "la"
+    },
+    {
+      "start": 7.267,
+      "end": 7.566,
+      "text": "misma"
+    },
+    {
+      "start": 7.641,
+      "end": 7.941,
+      "text": "hora."
+    },
+    {
+      "start": 8.465,
+      "end": 8.503,
+      "text": "Y"
+    },
+    {
+      "start": 8.54,
+      "end": 8.765,
+      "text": "esa"
+    },
+    {
+      "start": 8.84,
+      "end": 9.589,
+      "text": "noche,"
+    },
+    {
+      "start": 9.664,
+      "end": 9.888,
+      "text": "Nara"
+    },
+    {
+      "start": 9.963,
+      "end": 10.038,
+      "text": "vio"
+    },
+    {
+      "start": 10.076,
+      "end": 10.113,
+      "text": "al"
+    },
+    {
+      "start": 10.151,
+      "end": 10.638,
+      "text": "ladrón."
+    },
+    {
+      "start": 11.013,
+      "end": 11.434,
+      "text": "¡Ey!"
+    },
+    {
+      "start": 11.547,
+      "end": 11.846,
+      "text": "¡Dejá"
+    },
+    {
+      "start": 11.921,
+      "end": 12.445,
+      "text": "eso!"
+    },
+    {
+      "start": 12.868,
+      "end": 13.017,
+      "text": "Era"
+    },
+    {
+      "start": 13.055,
+      "end": 13.092,
+      "text": "un"
+    },
+    {
+      "start": 13.167,
+      "end": 13.392,
+      "text": "zorro"
+    },
+    {
+      "start": 13.467,
+      "end": 13.542,
+      "text": "de"
+    },
+    {
+      "start": 13.617,
+      "end": 13.766,
+      "text": "cola"
+    },
+    {
+      "start": 13.841,
+      "end": 14.441,
+      "text": "blanca."
+    },
+    {
+      "start": 14.665,
+      "end": 14.89,
+      "text": "Cruzó"
+    },
+    {
+      "start": 14.928,
+      "end": 14.965,
+      "text": "la"
+    },
+    {
+      "start": 15.04,
+      "end": 15.34,
+      "text": "plaza"
+    },
+    {
+      "start": 15.415,
+      "end": 15.489,
+      "text": "con"
+    },
+    {
+      "start": 15.527,
+      "end": 15.564,
+      "text": "la"
+    },
+    {
+      "start": 15.639,
+      "end": 15.789,
+      "text": "luz"
+    },
+    {
+      "start": 15.901,
+      "end": 16.014,
+      "text": "entre"
+    },
+    {
+      "start": 16.089,
+      "end": 16.164,
+      "text": "los"
+    },
+    {
+      "start": 16.201,
+      "end": 16.688,
+      "text": "dientes"
+    },
+    {
+      "start": 16.913,
+      "end": 16.988,
+      "text": "y"
+    },
+    {
+      "start": 17.063,
+      "end": 17.587,
+      "text": "desapareció"
+    },
+    {
+      "start": 17.624,
+      "end": 17.662,
+      "text": "en"
+    },
+    {
+      "start": 17.699,
+      "end": 17.737,
+      "text": "el"
+    },
+    {
+      "start": 17.812,
+      "end": 18.636,
+      "text": "bosque."
+    },
+    {
+      "start": 19.085,
+      "end": 19.385,
+      "text": "Nara"
+    },
+    {
+      "start": 19.46,
+      "end": 19.909,
+      "text": "arreglaba"
+    },
+    {
+      "start": 19.984,
+      "end": 20.059,
+      "text": "los"
+    },
+    {
+      "start": 20.134,
+      "end": 20.434,
+      "text": "faroles"
+    },
+    {
+      "start": 20.471,
+      "end": 20.508,
+      "text": "del"
+    },
+    {
+      "start": 20.658,
+      "end": 21.033,
+      "text": "pueblo."
+    },
+    {
+      "start": 21.332,
+      "end": 21.857,
+      "text": "Conocía"
+    },
+    {
+      "start": 21.932,
+      "end": 22.157,
+      "text": "cada"
+    },
+    {
+      "start": 22.231,
+      "end": 22.981,
+      "text": "tornillo,"
+    },
+    {
+      "start": 23.018,
+      "end": 23.205,
+      "text": "cada"
+    },
+    {
+      "start": 23.28,
+      "end": 23.655,
+      "text": "vidrio"
+    },
+    {
+      "start": 23.805,
+      "end": 23.879,
+      "text": "y"
+    },
+    {
+      "start": 24.029,
+      "end": 24.254,
+      "text": "cada"
+    },
+    {
+      "start": 24.329,
+      "end": 25.153,
+      "text": "abolladura."
+    },
+    {
+      "start": 25.378,
+      "end": 25.677,
+      "text": "Durante"
+    },
+    {
+      "start": 25.752,
+      "end": 25.827,
+      "text": "una"
+    },
+    {
+      "start": 25.902,
+      "end": 26.352,
+      "text": "semana"
+    },
+    {
+      "start": 26.426,
+      "end": 26.501,
+      "text": "le"
+    },
+    {
+      "start": 26.539,
+      "end": 26.726,
+      "text": "habían"
+    },
+    {
+      "start": 26.801,
+      "end": 27.101,
+      "text": "traído"
+    },
+    {
+      "start": 27.176,
+      "end": 27.25,
+      "text": "los"
+    },
+    {
+      "start": 27.4,
+      "end": 27.775,
+      "text": "mismos"
+    },
+    {
+      "start": 27.85,
+      "end": 28.149,
+      "text": "ganchos"
+    },
+    {
+      "start": 28.224,
+      "end": 28.973,
+      "text": "vacíos."
+    },
+    {
+      "start": 29.198,
+      "end": 29.348,
+      "text": "Esa"
+    },
+    {
+      "start": 29.423,
+      "end": 29.947,
+      "text": "tarde,"
+    },
+    {
+      "start": 29.985,
+      "end": 30.022,
+      "text": "en"
+    },
+    {
+      "start": 30.097,
+      "end": 30.172,
+      "text": "su"
+    },
+    {
+      "start": 30.247,
+      "end": 30.771,
+      "text": "taller,"
+    },
+    {
+      "start": 30.846,
+      "end": 31.071,
+      "text": "había"
+    },
+    {
+      "start": 31.221,
+      "end": 31.52,
+      "text": "terminado"
+    },
+    {
+      "start": 31.595,
+      "end": 31.67,
+      "text": "de"
+    },
+    {
+      "start": 31.745,
+      "end": 32.12,
+      "text": "reparar"
+    },
+    {
+      "start": 32.195,
+      "end": 32.419,
+      "text": "el"
+    },
+    {
+      "start": 32.457,
+      "end": 32.794,
+      "text": "último"
+    },
+    {
+      "start": 32.869,
+      "end": 33.093,
+      "text": "farol"
+    },
+    {
+      "start": 33.168,
+      "end": 33.243,
+      "text": "que"
+    },
+    {
+      "start": 33.318,
+      "end": 33.88,
+      "text": "quedaba."
+    },
+    {
+      "start": 34.067,
+      "end": 34.142,
+      "text": "Lo"
+    },
+    {
+      "start": 34.217,
+      "end": 34.742,
+      "text": "reconocería"
+    },
+    {
+      "start": 34.816,
+      "end": 34.891,
+      "text": "en"
+    },
+    {
+      "start": 34.966,
+      "end": 35.341,
+      "text": "cualquier"
+    },
+    {
+      "start": 35.416,
+      "end": 36.09,
+      "text": "parte."
+    },
+    {
+      "start": 36.165,
+      "end": 36.315,
+      "text": "Tenía"
+    },
+    {
+      "start": 36.39,
+      "end": 36.539,
+      "text": "una"
+    },
+    {
+      "start": 36.614,
+      "end": 36.989,
+      "text": "pequeña"
+    },
+    {
+      "start": 37.064,
+      "end": 37.363,
+      "text": "estrella"
+    },
+    {
+      "start": 37.401,
+      "end": 37.438,
+      "text": "en"
+    },
+    {
+      "start": 37.476,
+      "end": 37.513,
+      "text": "el"
+    },
+    {
+      "start": 37.588,
+      "end": 38.337,
+      "text": "vidrio."
+    },
+    {
+      "start": 38.553,
+      "end": 38.628,
+      "text": "Si"
+    },
+    {
+      "start": 38.703,
+      "end": 38.778,
+      "text": "lo"
+    },
+    {
+      "start": 38.89,
+      "end": 39.415,
+      "text": "perdemos,"
+    },
+    {
+      "start": 39.527,
+      "end": 39.827,
+      "text": "nadie"
+    },
+    {
+      "start": 39.864,
+      "end": 39.902,
+      "text": "va"
+    },
+    {
+      "start": 39.927,
+      "end": 39.951,
+      "text": "a"
+    },
+    {
+      "start": 39.977,
+      "end": 40.351,
+      "text": "encontrar"
+    },
+    {
+      "start": 40.426,
+      "end": 40.501,
+      "text": "el"
+    },
+    {
+      "start": 40.576,
+      "end": 40.801,
+      "text": "puente"
+    },
+    {
+      "start": 40.876,
+      "end": 40.95,
+      "text": "de"
+    },
+    {
+      "start": 41.025,
+      "end": 41.55,
+      "text": "noche."
+    },
+    {
+      "start": 41.779,
+      "end": 42.041,
+      "text": "Salió"
+    },
+    {
+      "start": 42.079,
+      "end": 42.116,
+      "text": "con"
+    },
+    {
+      "start": 42.191,
+      "end": 42.266,
+      "text": "el"
+    },
+    {
+      "start": 42.341,
+      "end": 42.566,
+      "text": "farol"
+    },
+    {
+      "start": 42.603,
+      "end": 42.64,
+      "text": "en"
+    },
+    {
+      "start": 42.715,
+      "end": 42.753,
+      "text": "la"
+    },
+    {
+      "start": 42.79,
+      "end": 43.39,
+      "text": "mano."
+    },
+    {
+      "start": 43.502,
+      "end": 43.614,
+      "text": "Entre"
+    },
+    {
+      "start": 43.689,
+      "end": 43.839,
+      "text": "los"
+    },
+    {
+      "start": 43.914,
+      "end": 44.438,
+      "text": "árboles"
+    },
+    {
+      "start": 44.513,
+      "end": 44.663,
+      "text": "vio"
+    },
+    {
+      "start": 44.775,
+      "end": 44.888,
+      "text": "algo"
+    },
+    {
+      "start": 44.963,
+      "end": 45.038,
+      "text": "que"
+    },
+    {
+      "start": 45.075,
+      "end": 45.113,
+      "text": "la"
+    },
+    {
+      "start": 45.187,
+      "end": 45.412,
+      "text": "hizo"
+    },
+    {
+      "start": 45.487,
+      "end": 46.161,
+      "text": "parar."
+    },
+    {
+      "start": 46.286,
+      "end": 46.311,
+      "text": "Una"
+    },
+    {
+      "start": 46.386,
+      "end": 47.21,
+      "text": "luz."
+    },
+    {
+      "start": 47.285,
+      "end": 47.585,
+      "text": "Después"
+    },
+    {
+      "start": 47.659,
+      "end": 48.259,
+      "text": "otra."
+    },
+    {
+      "start": 48.296,
+      "end": 48.334,
+      "text": "Y"
+    },
+    {
+      "start": 48.409,
+      "end": 48.633,
+      "text": "otra"
+    },
+    {
+      "start": 48.758,
+      "end": 49.382,
+      "text": "más."
+    },
+    {
+      "start": 49.42,
+      "end": 49.607,
+      "text": "Eran"
+    },
+    {
+      "start": 49.645,
+      "end": 49.682,
+      "text": "los"
+    },
+    {
+      "start": 49.757,
+      "end": 50.132,
+      "text": "faroles"
+    },
+    {
+      "start": 50.206,
+      "end": 51.03,
+      "text": "robados."
+    },
+    {
+      "start": 51.105,
+      "end": 51.18,
+      "text": "El"
+    },
+    {
+      "start": 51.255,
+      "end": 51.48,
+      "text": "zorro"
+    },
+    {
+      "start": 51.555,
+      "end": 51.63,
+      "text": "los"
+    },
+    {
+      "start": 51.705,
+      "end": 51.929,
+      "text": "había"
+    },
+    {
+      "start": 52.004,
+      "end": 52.229,
+      "text": "dejado"
+    },
+    {
+      "start": 52.341,
+      "end": 52.454,
+      "text": "en"
+    },
+    {
+      "start": 52.566,
+      "end": 52.978,
+      "text": "fila,"
+    },
+    {
+      "start": 53.053,
+      "end": 53.353,
+      "text": "justo"
+    },
+    {
+      "start": 53.465,
+      "end": 53.577,
+      "text": "en"
+    },
+    {
+      "start": 53.652,
+      "end": 53.802,
+      "text": "cada"
+    },
+    {
+      "start": 53.877,
+      "end": 54.102,
+      "text": "vuelta"
+    },
+    {
+      "start": 54.177,
+      "end": 54.252,
+      "text": "del"
+    },
+    {
+      "start": 54.327,
+      "end": 55.076,
+      "text": "sendero."
+    },
+    {
+      "start": 55.323,
+      "end": 55.372,
+      "text": "¿Para"
+    },
+    {
+      "start": 55.522,
+      "end": 55.672,
+      "text": "quién"
+    },
+    {
+      "start": 55.747,
+      "end": 55.972,
+      "text": "estás"
+    },
+    {
+      "start": 56.046,
+      "end": 56.346,
+      "text": "marcando"
+    },
+    {
+      "start": 56.384,
+      "end": 56.421,
+      "text": "el"
+    },
+    {
+      "start": 56.533,
+      "end": 56.983,
+      "text": "camino?"
+    },
+    {
+      "start": 57.236,
+      "end": 57.311,
+      "text": "Al"
+    },
+    {
+      "start": 57.361,
+      "end": 57.536,
+      "text": "llegar"
+    },
+    {
+      "start": 57.611,
+      "end": 57.686,
+      "text": "al"
+    },
+    {
+      "start": 57.723,
+      "end": 58.26,
+      "text": "puente,"
+    },
+    {
+      "start": 58.31,
+      "end": 58.634,
+      "text": "encontró"
+    },
+    {
+      "start": 58.685,
+      "end": 58.735,
+      "text": "al"
+    },
+    {
+      "start": 58.772,
+      "end": 59.034,
+      "text": "zorro"
+    },
+    {
+      "start": 59.109,
+      "end": 59.409,
+      "text": "mirando"
+    },
+    {
+      "start": 59.458,
+      "end": 59.559,
+      "text": "hacia"
+    },
+    {
+      "start": 59.634,
+      "end": 60.308,
+      "text": "abajo."
+    },
+    {
+      "start": 60.383,
+      "end": 60.458,
+      "text": "Del"
+    },
+    {
+      "start": 60.495,
+      "end": 60.682,
+      "text": "otro"
+    },
+    {
+      "start": 60.757,
+      "end": 60.907,
+      "text": "lado"
+    },
+    {
+      "start": 60.982,
+      "end": 61.057,
+      "text": "se"
+    },
+    {
+      "start": 61.132,
+      "end": 61.431,
+      "text": "veían"
+    },
+    {
+      "start": 61.469,
+      "end": 61.506,
+      "text": "las"
+    },
+    {
+      "start": 61.581,
+      "end": 61.956,
+      "text": "ventanas"
+    },
+    {
+      "start": 62.031,
+      "end": 62.63,
+      "text": "encendidas"
+    },
+    {
+      "start": 62.667,
+      "end": 62.705,
+      "text": "de"
+    },
+    {
+      "start": 62.742,
+      "end": 62.78,
+      "text": "la"
+    },
+    {
+      "start": 62.855,
+      "end": 63.079,
+      "text": "aldea"
+    },
+    {
+      "start": 63.192,
+      "end": 63.829,
+      "text": "vecina."
+    },
+    {
+      "start": 63.866,
+      "end": 64.053,
+      "text": "Pero"
+    },
+    {
+      "start": 64.203,
+      "end": 64.353,
+      "text": "él"
+    },
+    {
+      "start": 64.503,
+      "end": 64.578,
+      "text": "no"
+    },
+    {
+      "start": 64.653,
+      "end": 65.289,
+      "text": "cruzaba."
+    },
+    {
+      "start": 65.537,
+      "end": 65.552,
+      "text": "La"
+    },
+    {
+      "start": 65.626,
+      "end": 65.851,
+      "text": "lluvia"
+    },
+    {
+      "start": 65.889,
+      "end": 66.301,
+      "text": "golpeaba"
+    },
+    {
+      "start": 66.338,
+      "end": 66.376,
+      "text": "la"
+    },
+    {
+      "start": 66.45,
+      "end": 67.125,
+      "text": "madera."
+    },
+    {
+      "start": 67.2,
+      "end": 67.274,
+      "text": "Una"
+    },
+    {
+      "start": 67.349,
+      "end": 67.574,
+      "text": "tabla"
+    },
+    {
+      "start": 67.649,
+      "end": 67.724,
+      "text": "se"
+    },
+    {
+      "start": 67.799,
+      "end": 68.398,
+      "text": "soltó."
+    },
+    {
+      "start": 68.436,
+      "end": 68.473,
+      "text": "Y"
+    },
+    {
+      "start": 68.548,
+      "end": 68.773,
+      "text": "detrás"
+    },
+    {
+      "start": 68.848,
+      "end": 68.922,
+      "text": "de"
+    },
+    {
+      "start": 68.997,
+      "end": 69.222,
+      "text": "ella"
+    },
+    {
+      "start": 69.297,
+      "end": 69.597,
+      "text": "cayó"
+    },
+    {
+      "start": 69.634,
+      "end": 69.672,
+      "text": "el"
+    },
+    {
+      "start": 69.747,
+      "end": 70.046,
+      "text": "primer"
+    },
+    {
+      "start": 70.121,
+      "end": 70.795,
+      "text": "bloque."
+    },
+    {
+      "start": 71.049,
+      "end": 71.461,
+      "text": "¡Vení!"
+    },
+    {
+      "start": 71.573,
+      "end": 71.723,
+      "text": "¡Se"
+    },
+    {
+      "start": 71.798,
+      "end": 71.873,
+      "text": "cae"
+    },
+    {
+      "start": 71.948,
+      "end": 72.023,
+      "text": "el"
+    },
+    {
+      "start": 72.098,
+      "end": 72.659,
+      "text": "puente!"
+    },
+    {
+      "start": 72.922,
+      "end": 72.997,
+      "text": "El"
+    },
+    {
+      "start": 73.072,
+      "end": 73.372,
+      "text": "zorro"
+    },
+    {
+      "start": 73.447,
+      "end": 73.671,
+      "text": "corrió"
+    },
+    {
+      "start": 73.709,
+      "end": 73.896,
+      "text": "hacia"
+    },
+    {
+      "start": 73.971,
+      "end": 74.421,
+      "text": "Nara,"
+    },
+    {
+      "start": 74.458,
+      "end": 74.495,
+      "text": "le"
+    },
+    {
+      "start": 74.57,
+      "end": 74.77,
+      "text": "quitó"
+    },
+    {
+      "start": 74.82,
+      "end": 74.87,
+      "text": "el"
+    },
+    {
+      "start": 74.945,
+      "end": 75.095,
+      "text": "farol"
+    },
+    {
+      "start": 75.17,
+      "end": 75.207,
+      "text": "de"
+    },
+    {
+      "start": 75.245,
+      "end": 75.282,
+      "text": "la"
+    },
+    {
+      "start": 75.319,
+      "end": 75.694,
+      "text": "estrella"
+    },
+    {
+      "start": 75.769,
+      "end": 75.844,
+      "text": "y"
+    },
+    {
+      "start": 75.919,
+      "end": 76.181,
+      "text": "volvió"
+    },
+    {
+      "start": 76.218,
+      "end": 76.293,
+      "text": "al"
+    },
+    {
+      "start": 76.368,
+      "end": 76.967,
+      "text": "borde."
+    },
+    {
+      "start": 77.117,
+      "end": 77.267,
+      "text": "Esta"
+    },
+    {
+      "start": 77.417,
+      "end": 77.567,
+      "text": "vez"
+    },
+    {
+      "start": 77.642,
+      "end": 78.091,
+      "text": "levantó"
+    },
+    {
+      "start": 78.129,
+      "end": 78.166,
+      "text": "la"
+    },
+    {
+      "start": 78.241,
+      "end": 78.391,
+      "text": "luz"
+    },
+    {
+      "start": 78.428,
+      "end": 78.616,
+      "text": "sobre"
+    },
+    {
+      "start": 78.653,
+      "end": 78.69,
+      "text": "el"
+    },
+    {
+      "start": 78.803,
+      "end": 79.327,
+      "text": "vacío."
+    },
+    {
+      "start": 79.589,
+      "end": 79.814,
+      "text": "Nara"
+    },
+    {
+      "start": 79.852,
+      "end": 79.889,
+      "text": "se"
+    },
+    {
+      "start": 79.964,
+      "end": 80.563,
+      "text": "asomó."
+    },
+    {
+      "start": 80.788,
+      "end": 80.938,
+      "text": "Dos"
+    },
+    {
+      "start": 81.013,
+      "end": 81.387,
+      "text": "ojitos"
+    },
+    {
+      "start": 81.462,
+      "end": 81.537,
+      "text": "le"
+    },
+    {
+      "start": 81.612,
+      "end": 81.987,
+      "text": "devolvieron"
+    },
+    {
+      "start": 82.061,
+      "end": 82.099,
+      "text": "la"
+    },
+    {
+      "start": 82.136,
+      "end": 82.586,
+      "text": "mirada."
+    },
+    {
+      "start": 82.961,
+      "end": 83.017,
+      "text": "¡Hay"
+    },
+    {
+      "start": 83.092,
+      "end": 83.242,
+      "text": "otro"
+    },
+    {
+      "start": 83.504,
+      "end": 83.916,
+      "text": "abajo!"
+    },
+    {
+      "start": 84.263,
+      "end": 84.413,
+      "text": "Un"
+    },
+    {
+      "start": 84.488,
+      "end": 84.788,
+      "text": "cachorro"
+    },
+    {
+      "start": 84.863,
+      "end": 85.312,
+      "text": "temblaba"
+    },
+    {
+      "start": 85.387,
+      "end": 85.462,
+      "text": "en"
+    },
+    {
+      "start": 85.537,
+      "end": 85.612,
+      "text": "una"
+    },
+    {
+      "start": 85.724,
+      "end": 85.986,
+      "text": "repisa"
+    },
+    {
+      "start": 86.024,
+      "end": 86.061,
+      "text": "de"
+    },
+    {
+      "start": 86.136,
+      "end": 86.661,
+      "text": "piedra."
+    },
+    {
+      "start": 86.81,
+      "end": 87.11,
+      "text": "Estaba"
+    },
+    {
+      "start": 87.185,
+      "end": 87.709,
+      "text": "demasiado"
+    },
+    {
+      "start": 87.859,
+      "end": 88.009,
+      "text": "abajo"
+    },
+    {
+      "start": 88.084,
+      "end": 88.234,
+      "text": "para"
+    },
+    {
+      "start": 88.346,
+      "end": 88.908,
+      "text": "saltar."
+    },
+    {
+      "start": 89.133,
+      "end": 89.432,
+      "text": "Nara"
+    },
+    {
+      "start": 89.507,
+      "end": 89.732,
+      "text": "abrió"
+    },
+    {
+      "start": 89.807,
+      "end": 89.882,
+      "text": "su"
+    },
+    {
+      "start": 89.919,
+      "end": 90.631,
+      "text": "mochila."
+    },
+    {
+      "start": 90.743,
+      "end": 90.856,
+      "text": "Solo"
+    },
+    {
+      "start": 90.893,
+      "end": 90.93,
+      "text": "le"
+    },
+    {
+      "start": 91.005,
+      "end": 91.38,
+      "text": "quedaban"
+    },
+    {
+      "start": 91.455,
+      "end": 91.68,
+      "text": "tres"
+    },
+    {
+      "start": 91.754,
+      "end": 92.354,
+      "text": "bloques."
+    },
+    {
+      "start": 92.689,
+      "end": 93.213,
+      "text": "Uno."
+    },
+    {
+      "start": 93.438,
+      "end": 93.962,
+      "text": "Dos."
+    },
+    {
+      "start": 94.112,
+      "end": 94.187,
+      "text": "El"
+    },
+    {
+      "start": 94.262,
+      "end": 94.562,
+      "text": "último"
+    },
+    {
+      "start": 94.599,
+      "end": 94.636,
+      "text": "va"
+    },
+    {
+      "start": 94.711,
+      "end": 95.048,
+      "text": "acá."
+    },
+    {
+      "start": 95.161,
+      "end": 95.798,
+      "text": "¡Saltá!"
+    },
+    {
+      "start": 96.176,
+      "end": 96.201,
+      "text": "El"
+    },
+    {
+      "start": 96.276,
+      "end": 96.575,
+      "text": "pequeño"
+    },
+    {
+      "start": 96.688,
+      "end": 96.875,
+      "text": "subió"
+    },
+    {
+      "start": 96.95,
+      "end": 96.988,
+      "text": "la"
+    },
+    {
+      "start": 97.025,
+      "end": 97.587,
+      "text": "escalera."
+    },
+    {
+      "start": 97.699,
+      "end": 97.774,
+      "text": "Su"
+    },
+    {
+      "start": 97.849,
+      "end": 98.111,
+      "text": "hermano"
+    },
+    {
+      "start": 98.149,
+      "end": 98.373,
+      "text": "agarró"
+    },
+    {
+      "start": 98.411,
+      "end": 98.448,
+      "text": "el"
+    },
+    {
+      "start": 98.523,
+      "end": 98.823,
+      "text": "farol"
+    },
+    {
+      "start": 98.898,
+      "end": 98.973,
+      "text": "y"
+    },
+    {
+      "start": 99.085,
+      "end": 99.197,
+      "text": "los"
+    },
+    {
+      "start": 99.272,
+      "end": 99.497,
+      "text": "tres"
+    },
+    {
+      "start": 99.572,
+      "end": 100.171,
+      "text": "corrieron."
+    },
+    {
+      "start": 100.321,
+      "end": 100.396,
+      "text": "El"
+    },
+    {
+      "start": 100.471,
+      "end": 100.845,
+      "text": "puente"
+    },
+    {
+      "start": 100.92,
+      "end": 101.22,
+      "text": "cayó"
+    },
+    {
+      "start": 101.257,
+      "end": 101.295,
+      "text": "a"
+    },
+    {
+      "start": 101.37,
+      "end": 101.445,
+      "text": "sus"
+    },
+    {
+      "start": 101.52,
+      "end": 102.381,
+      "text": "espaldas."
+    },
+    {
+      "start": 102.643,
+      "end": 102.681,
+      "text": "A"
+    },
+    {
+      "start": 102.718,
+      "end": 102.793,
+      "text": "la"
+    },
+    {
+      "start": 102.831,
+      "end": 103.018,
+      "text": "noche"
+    },
+    {
+      "start": 103.093,
+      "end": 103.767,
+      "text": "siguiente,"
+    },
+    {
+      "start": 103.842,
+      "end": 104.141,
+      "text": "alguien"
+    },
+    {
+      "start": 104.179,
+      "end": 104.479,
+      "text": "rascó"
+    },
+    {
+      "start": 104.516,
+      "end": 104.591,
+      "text": "la"
+    },
+    {
+      "start": 104.666,
+      "end": 104.891,
+      "text": "puerta"
+    },
+    {
+      "start": 104.966,
+      "end": 105.04,
+      "text": "del"
+    },
+    {
+      "start": 105.115,
+      "end": 105.64,
+      "text": "taller."
+    },
+    {
+      "start": 105.984,
+      "end": 106.052,
+      "text": "Ahí"
+    },
+    {
+      "start": 106.089,
+      "end": 106.464,
+      "text": "estaban"
+    },
+    {
+      "start": 106.539,
+      "end": 106.614,
+      "text": "los"
+    },
+    {
+      "start": 106.688,
+      "end": 106.838,
+      "text": "dos"
+    },
+    {
+      "start": 106.876,
+      "end": 107.587,
+      "text": "zorros."
+    },
+    {
+      "start": 107.613,
+      "end": 107.637,
+      "text": "Y"
+    },
+    {
+      "start": 107.662,
+      "end": 107.887,
+      "text": "entre"
+    },
+    {
+      "start": 107.962,
+      "end": 108.486,
+      "text": "ellos,"
+    },
+    {
+      "start": 108.524,
+      "end": 108.561,
+      "text": "un"
+    },
+    {
+      "start": 108.636,
+      "end": 108.936,
+      "text": "farol"
+    },
+    {
+      "start": 109.011,
+      "end": 109.161,
+      "text": "con"
+    },
+    {
+      "start": 109.198,
+      "end": 109.235,
+      "text": "una"
+    },
+    {
+      "start": 109.31,
+      "end": 109.685,
+      "text": "estrella"
+    },
+    {
+      "start": 109.722,
+      "end": 109.76,
+      "text": "en"
+    },
+    {
+      "start": 109.797,
+      "end": 109.835,
+      "text": "el"
+    },
+    {
+      "start": 109.91,
+      "end": 110.584,
+      "text": "vidrio."
+    },
+    {
+      "start": 110.88,
+      "end": 111.13,
+      "text": "¿Saben"
+    },
+    {
+      "start": 111.205,
+      "end": 111.617,
+      "text": "qué?"
+    },
+    {
+      "start": 111.805,
+      "end": 112.029,
+      "text": "Este"
+    },
+    {
+      "start": 112.104,
+      "end": 112.179,
+      "text": "se"
+    },
+    {
+      "start": 112.254,
+      "end": 112.404,
+      "text": "queda"
+    },
+    {
+      "start": 112.479,
+      "end": 112.928,
+      "text": "afuera."
+    },
+    {
+      "start": 113.069,
+      "end": 113.182,
+      "text": "Desde"
+    },
+    {
+      "start": 113.257,
+      "end": 113.931,
+      "text": "entonces,"
+    },
+    {
+      "start": 113.968,
+      "end": 114.156,
+      "text": "cuando"
+    },
+    {
+      "start": 114.231,
+      "end": 114.755,
+      "text": "llueve,"
+    },
+    {
+      "start": 114.83,
+      "end": 114.905,
+      "text": "hay"
+    },
+    {
+      "start": 114.98,
+      "end": 115.055,
+      "text": "una"
+    },
+    {
+      "start": 115.13,
+      "end": 115.354,
+      "text": "luz"
+    },
+    {
+      "start": 115.429,
+      "end": 115.579,
+      "text": "en"
+    },
+    {
+      "start": 115.616,
+      "end": 115.804,
+      "text": "cada"
+    },
+    {
+      "start": 115.879,
+      "end": 116.478,
+      "text": "curva."
+    },
+    {
+      "start": 116.553,
+      "end": 116.628,
+      "text": "Y"
+    },
+    {
+      "start": 116.703,
+      "end": 116.778,
+      "text": "dos"
+    },
+    {
+      "start": 116.852,
+      "end": 117.077,
+      "text": "colas"
+    },
+    {
+      "start": 117.152,
+      "end": 117.527,
+      "text": "blancas"
+    },
+    {
+      "start": 117.602,
+      "end": 118.051,
+      "text": "durmiendo"
+    },
+    {
+      "start": 118.126,
+      "end": 118.276,
+      "text": "junto"
+    },
+    {
+      "start": 118.301,
+      "end": 118.325,
+      "text": "a"
+    },
+    {
+      "start": 118.351,
+      "end": 118.426,
+      "text": "la"
+    },
+    {
+      "start": 118.501,
+      "end": 118.95,
+      "text": "puerta."
+    }
+  ]
+}

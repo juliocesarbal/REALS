@@ -1,5 +1,7 @@
 # Minecraft IA · Reglas de trabajo
 
+Para los capítulos nuevos, apuntá a 120 segundos con música de procedencia registrada. Revisá [el formato vigente](guias/aventura-v2.md) y [los retoques disponibles](guias/retoques.md). Al corregir desde Telegram, usá la edición asociada al mensaje original y conservá sus otras versiones.
+
 Seguí las [reglas de REALS](../../AGENTS.md) y consultá los [pendientes](PENDIENTES.md) antes de modificar este agente. Trabajá en español.
 
 - Esta línea cuenta aventuras breves para pantalla vertical en mundos tridimensionales de bloques. Diseñá la geometría, las texturas, los personajes y el audio de cada episodio. Minecraft identifica la referencia visual que pidió Julio. Evitá extraer modelos, canciones o escenas de juegos y publicaciones de terceros.

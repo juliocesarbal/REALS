@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>REALS · Sala de revisión</title>
+<style>
+:root{--fondo:#121414;--tenue:#a8afac;--luz:#d2fc6e;--texto:#f4f4ee;--borde:#323735;--panel:#1c201e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:15px/1.46 "Segoe UI",sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0;text-align:left}
+a{text-decoration-color:#647066;text-underline-offset:4px}
+button:hover,a:hover{color:var(--luz)}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+[hidden]{display:none!important}
+header,footer,main{width:min(1270px,94vw);margin:auto}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--borde);padding:17px 0;margin-bottom:26px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-1.2px;font-size:23px}
+.logo svg{width:34px;height:30px;fill:var(--luz)}
+.logo span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--tenue);border-left:1px solid #4a4e4c;padding-left:16px;margin-left:7px}
+.mono,time,.n{font:12px/1.4 Consolas,monospace;font-variant-numeric:tabular-nums}
+.caps{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--tenue)}
+header .mono{color:var(--tenue)}
+main{display:grid;grid-template-columns:minmax(228px,.82fr) minmax(304px, min(46vh, 428px)) minmax(316px,1.2fr);gap:clamp(20px,3.1vw,54px);align-items:start}
+h1,h2,h3,p{margin:0}
+h1{font-weight:710;font-size:clamp(30px,2.8vw,44px);line-height:1.08;letter-spacing:-1.6px;text-wrap:balance;margin:9px 0 19px}
+h2{font-size:16px;font-weight:650;letter-spacing:-.25px}
+nav,article,#lista{min-width:0}
+#lista{position:relative}
+nav>.row{padding-bottom:14px;border-bottom:1px solid var(--borde)}
+.n{color:var(--tenue)}
+.item{display:flex;width:100%;align-items:center;gap:13px;padding:13px 8px;border-bottom:1px solid var(--borde);position:relative}
+.item[aria-pressed=true]{background:linear-gradient(100deg,#293125,#1a1d1a);box-shadow:inset 3px 0 var(--luz);color:var(--luz)}
+.item img{width:55px;height:76px;object-fit:cover;border-radius:5px;display:block;margin-left:4px}
+.item b{display:block;font-size:16px;line-height:1.26;letter-spacing:-.3px}
+.item small{display:block;color:var(--tenue);font-size:12px;margin-top:5px}
+.item .mono{margin-left:auto;color:var(--tenue);align-self:flex-start;font-size:11px}
+.item[aria-pressed=true] .mono{color:var(--luz)}
+.player{min-width:0}
+video{display:block;background:#070808;border-radius:12px;aspect-ratio:9/16;object-fit:contain;width:100%;box-shadow:0 12px 40px #0005;max-height:79vh}
+.modos{display:flex;justify-content:stretch;gap:3px;padding:4px;background:var(--panel);border:1px solid var(--borde);border-radius:9px;margin:12px 0}
+.modos button{flex:1 0 auto;text-align:center;font-size:13px;color:#c7ceca;padding:7px 4px;border-radius:6px}
+.modos button[aria-pressed=true]{background:var(--luz);color:#151b0d;font-weight:650}
+.modos button:hover{box-shadow:inset 0 0 0 1px var(--luz)}
+#faltan{font-size:14px;color:#f2c391}
+#categoria{color:var(--luz)}
+#version{color:var(--tenue)}
+.tarjeta{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+#onda{width:48px;height:48px;flex-shrink:0;color:var(--luz);background:#2b3223;border-radius:50%;padding:8px}
+#tema{line-height:1.28;display:block}
+#artista{font-size:13px;display:block;color:var(--tenue);margin-top:4px}
+.descarga{margin-left:auto;font-weight:650;border:1px solid #525d56;border-radius:7px;padding:7px 12px;font-size:13px;white-space:nowrap;text-decoration:none}
+p{color:#c3c9c5;text-wrap:pretty}
+.seccion{border-top:1px solid var(--borde);margin-top:20px;padding-top:17px}
+#hitos{margin:9px 0 -7px}
+.hito{display:flex;align-items:center;gap:16px;width:100%;font-size:14px;padding:7px 2px}
+time{color:#acb5ad;font-size:13px}
+.hito:after{content:"▶";font-size:11px;margin-left:auto;color:#7a827c;padding-right:5px}
+.hito.actual time,.hito.actual:after,.hito:hover time{color:var(--luz)}
+.perfil{color:var(--luz);font-weight:600;font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+#nota{margin-top:9px;font-size:14px}
+.pedido{margin-top:20px;background:#1d221f;border:1px solid #39423a;border-radius:12px;padding:14px 16px}
+.pedido h2{display:flex;align-items:center;gap:8px;color:var(--luz);font-size:14px}
+.pedido p{font-size:14px;color:var(--texto);margin:7px 0 10px}
+#ejemplo{font-weight:600}
+.acciones{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.acciones button,.acciones a{font-size:13px;font-weight:600;color:#dfe6e0;text-decoration:underline;text-decoration-color:#758074;text-underline-offset:4px}
+.acciones button:hover,.acciones a:hover{color:var(--luz)}
+dialog{width:min(94vw,820px);max-height:96dvh;overflow:auto;background:var(--fondo);color:var(--texto);border:1px solid #414942;border-radius:16px;padding:clamp(16px,2.5vw,24px)}
+dialog::backdrop{background:#070a09d9;backdrop-filter:blur(6px)}
+#cerrar{font-size:23px;line-height:1;border:1px solid var(--borde);padding:5px 10px;border-radius:6px}
+#comparar{display:flex;justify-content:center;gap:14px;margin:14px 0 18px}
+#comparar figure{flex:0 1 min(35vh,345px);min-width:0;margin:0}
+#comparar img{aspect-ratio:9/16;object-fit:contain;width:100%;border-radius:8px;background:#0c0e0c;display:block}
+#comparar figcaption{font-size:13px;margin:0 0 6px;color:var(--tenue)}
+#comparar figure:last-child figcaption{color:var(--luz)}
+#sugerencia{color:var(--texto);font-size:17px;font-weight:650;margin:10px 0}
+#ayuda{font-size:14px}
+#vista .acciones{margin-top:18px}
+#copiar{padding:9px 14px;background:var(--luz);color:#141809;text-decoration:none;border-radius:6px}
+body:has(dialog[open]){overflow:hidden}
+.links{display:flex;flex-wrap:wrap;gap:9px 20px;font-size:13px;margin-top:14px}
+footer{color:#949d97;font-size:12px;padding:15px 0 22px;margin-top:16px;border-top:1px solid var(--borde);flex-wrap:wrap}
+@media(max-width:988px){
+ main{grid-template-columns:minmax(265px,.92fr) 1.2fr;gap:22px}
+ nav{grid-column:span 2}
+ nav>.row{display:none}
+ #lista{display:flex;overflow:auto;scrollbar-width:thin;gap:6px}
+ .item{flex:1 0 186px;padding:7px 5px;gap:9px}
+ .item img{width:36px;height:53px}.item b{font-size:14px}.item .mono{display:none}
+ header{padding:12px 0;margin-bottom:14px}
+}
+@media(max-width:660px){
+ header,footer,main{width:91vw}
+ header .mono{display:none}
+ main{grid-template-columns:minmax(0,1fr);gap:15px}
+ nav{grid-column:1}
+ .player{width:min(91vw,max(278px,37vh));margin:auto}
+ h1{font-size:34px}
+ .modos{margin-bottom:4px}.modos button{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 4h10L2 16l9 12H1l9-12zM6 4h11l9 12-9 12H6l9-12Z"/><path d="M20 4h8l8 12-8 12h-8l9-12z"/></svg>REALS<span>Sala de revisión</span></div>
+ <span class="mono">31 DIC 2026 &nbsp; / &nbsp; 05 PIEZAS &nbsp; / &nbsp; 10 MIN</span>
+</header>
+<main>
+<nav aria-label="Episodios">
+ <div class="row"><h2>Episodios</h2><span class="n">9:16 &nbsp; 30 FPS</span></div>
+ <div id="lista"></div>
+</nav>
+<section class="player" aria-label="Reproducción">
+ <video controls playsinline preload="metadata" id="video"></video>
+ <div class="modos" role="group" aria-label="Seleccionar copia">
+  <button data-archivo="revision">Máster</button>
+  <button data-archivo="telegram">Telegram</button>
+  <button data-archivo="sin-musica" id="sin">Sin música</button>
+ </div>
+ <p id="faltan" hidden>Falta esta copia en la carpeta de resultados del equipo.</p>
+</section>
+<article>
+ <div class="row"><div class="caps" id="categoria"></div><div class="mono" id="version"></div></div>
+ <h1 id="titulo"></h1>
+ <div class="tarjeta">
+  <svg id="onda" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 16v4M8 11v14M13 5v26M18 13v10M23 8v20M28 12v12M33 16v4"/></svg>
+  <div><b id="tema"></b><span id="artista"></span></div><a id="mp3" class="descarga">MP3 ↓</a>
+ </div>
+ <p id="criterio"></p>
+ <section class="seccion">
+  <div class="row"><h2>Momentos clave</h2><span class="mono" id="reloj">00:00 / 02:00</span></div>
+  <div id="hitos"></div>
+ </section>
+ <section class="seccion">
+  <div class="row"><h2 id="epigrafe">Referencia</h2><a id="cuenta" class="perfil" target="_blank" rel="noopener"></a></div>
+  <p id="nota"></p>
+  <div class="links"><a id="planos">Ver planos</a><a id="estudio">Créditos musicales</a><a id="guion">Guion</a></div>
+ </section>
+ <section class="pedido">
+  <h2><span aria-hidden="true">↩</span> Responder en Telegram</h2>
+  <p id="ejemplo"></p>
+  <div class="acciones"><button id="mostrar" aria-haspopup="dialog">Ver antes y después</button><a id="retoques">Cambios posibles</a></div>
+ </section>
+</article>
+</main>
+<dialog id="vista" aria-labelledby="titulo-cambio">
+ <div class="row"><h2 id="titulo-cambio"></h2><button aria-label="Cerrar comparación" id="cerrar">×</button></div>
+ <div id="comparar">
+  <figure><figcaption>Original</figcaption><img id="antes" alt=""></figure>
+  <figure><figcaption>Prueba de edición</figcaption><img id="despues" alt=""></figure>
+ </div>
+ <p id="sinmuestras" hidden>Este equipo no tiene las muestras locales. El ejemplo de abajo se puede usar en Telegram.</p>
+ <p id="sugerencia"></p>
+ <p id="ayuda">Tocá ↩️ Responder en el video de tu chat privado y escribí el cambio o pedí /ayuda. Para sumar otro, respondé a la versión que recibas. Esta comparación es local y no envía nada.</p>
+ <div class="acciones"><button id="copiar" aria-live="polite">Copiar pedido</button><a href="https://t.me/reels_ia_pro_bot" rel="noopener" target="_blank">Abrir Telegram ↗</a><a href="correcciones.md">Guía de edición</a></div>
+</dialog>
+<footer><span>Revisión privada · Las copias conservan la posición al cambiar de pista.</span><span>1–5 &nbsp; Elegir episodio &nbsp; · &nbsp; M &nbsp; Comparar música en los relatos</span></footer>
+<script>
+"use strict";
+const episodios = [
+  {"a":"historias-ia","e":"el-tercer-golpe","v":"v02","t":"El tercer golpe","cat":"Boxeo","artist":"Ragnar Random","song":"Victory of the Swine","marks":[[0,"La cuenta regresiva"],[26.3,"El hombro lo delata"],[65.1,"Vera anticipa el golpe"],[96.1,"El amague y la derecha"]],"account":"losabias.oficial","note":"En dos finales, el último movimiento prepara el impacto del primer cuadro. Los ocho reels revisados figuran como audio original. El título de la música de fondo sigue sin identificar.","why":"La guitarra cede cuando Nico detiene el guante. La batería vuelve al entrar la derecha.","doc":"losabias"},
+  {"a":"historias-ia","e":"la-ultima-curva","v":"v01","t":"La última curva","cat":"Mountain bike","artist":"Grieg · Musopen Symphony","song":"La mañana","marks":[[0,"Tres veces la misma promesa"],[17.6,"La foto de mamá"],[77.1,"El reverso de la foto"],[98.9,"La represa aparece"]],"account":"losabias.oficial","note":"Adaptamos el relato deportivo a una subida. Lía pedalea desde Milluni y termina a pie, en grupo, en la plataforma de Zongo. La cumbre queda al fondo. Es una historia de ficción.","why":"La orquesta crece con el esfuerzo. Se escucha cómo el pedaleo deja paso a las pisadas.","doc":"mtb-huayna"},
+  {"a":"minecraft-ia","e":"el-ultimo-farol","v":"v02","t":"El último farol","cat":"Mundo de bloques","artist":"TEMPOREX · aporte de Julio","song":"Numbers","marks":[[0,"El último farol"],[34.2,"Una estrella en el vidrio"],[66.1,"El puente se desarma"],[92.5,"El salto sobre los bloques"]],"account":"finywar","note":"20 de 39 Shorts acreditan Numbers. Los seis reels dicen «audio original». La versión exacta quedó sin identificar. En el relato, la estrella permite reconocer el farol cuando regresa.","why":"El instrumental ya estaba en el proyecto. En esta revisión baja con la lluvia para dar lugar al diálogo.","doc":"finywar"},
+  {"a":"anime-tech-ia","e":"donde-quedo-mi-dibujo","v":"v02","t":"¿Dónde quedó mi dibujo?","cat":"Anime y tecnología","artist":"Ragnar Random","song":"Ultra Legend of the Mega Quest Alpha","marks":[[0,"Michi pulsa el botón"],[20.8,"Mei recupera el archivo"],[47.1,"La dirección de un dato"],[98.7,"Qué queda al cortar la luz"]],"account":"la_escuelita_de_rei","note":"Cinco de nueve publicaciones nombran el chiptune de la serie. Acá, cinco presentadoras originales de vóxeles usan un dibujo para distinguir la memoria de trabajo de un archivo guardado.","why":"El chiptune se atenúa al apagar la computadora. Cada voz de ElevenLabs tiene un color en los subtítulos.","doc":"escuelita"},
+  {"a":"ascii-ia","e":"el-tren-de-la-lluvia","v":"v01","t":"El tren de la lluvia","cat":"Apertura ASCII","artist":"Ragnar Random","song":"Plutonian Thrash","marks":[[0,"El pez en el reflejo"],[24,"Dos orillas"],[55.6,"El empalme musical"],[98,"La primera luz"]],"account":"lartechol","note":"Seis de siete reels indican canción e intérprete. En la secuencia del puerto se ven la imagen y el editor a la vez. En esta apertura, los caracteres rodean dos viajeros y un pez dorado.","why":"La grabación lleva el pulso de 36 planos. La consola inferior muestra el código real de la animación.","doc":"lartechol"}
+];
+const sugerencias = {
+  "el-tercer-golpe": "Cambiá los guantes de Nico a verde",
+  "la-ultima-curva": "Pintá el casco de Lía verde",
+  "el-ultimo-farol": "Cambiá la luz del farol a violeta",
+  "donde-quedo-mi-dibujo": "Poné el cabello de Nia rosa",
+  "el-tren-de-la-lluvia": "Poné la lluvia de código intensa"
+};
+const $ = id => document.getElementById(id);
+const video = $("video");
+const modos = Array.from(document.querySelectorAll("[data-archivo]"));
+const dos = n => String(n).padStart(2, "0");
+const reloj = t => dos(Math.floor(t/60))+":"+dos(Math.floor(t%60));
+const raiz = p => "../agentes/"+p.a+"/";
+const ruta = p => raiz(p)+"resultados/"+p.e+"/"+p.v+"/";
+let actual, archivo, secuencia=0, posicion=0;
+function cambiar(modo, reinicio=false) {
+  if (!reinicio && archivo===modo) return;
+  const n=++secuencia;
+  const t = reinicio ? 0 : video.readyState ? video.currentTime : posicion;
+  const antes = !reinicio && !video.paused && !video.ended;
+  posicion=t;
+  video.pause();
+  archivo=modo;
+  $("faltan").hidden=true;
+  video.onloadedmetadata=()=>{
+    if(n!==secuencia) return;
+    video.currentTime=Math.min(posicion,video.duration);
+    if(antes) video.play().catch(()=>{});
+    pintarTiempo();
+  };
+  video.onerror=()=>{ if(n===secuencia) $("faltan").hidden=false; };
+  video.src=ruta(actual)+modo+".mp4";
+  video.load();
+  modos.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.archivo===archivo)));
+}
+function pintarTiempo(){
+  const t=video.currentTime || 0;
+  $("reloj").textContent=reloj(t)+" / 02:00";
+  Array.from($("hitos").children).forEach((b,i)=>{
+    b.classList.toggle("actual",t>=actual.marks[i][0] && (i+1===actual.marks.length || t<actual.marks[i+1][0]));
+  });
+}
+function elegir(p, fijar=true) {
+  if(actual===p) return;
+  actual=p;
+  if(fijar) location.hash=p.e;
+  const mtb=p.doc==="mtb-huayna";
+  const intro=p.doc==="lartechol";
+  const base=raiz(p)+"investigacion/";
+  Array.from($("lista").children).forEach((b,i)=>{
+    b.setAttribute("aria-pressed",String(episodios[i]===p));
+    if (episodios[i]===p) $("lista").scrollLeft=b.offsetLeft;
+  });
+  $("titulo").textContent=p.t;
+  $("ejemplo").textContent="«"+sugerencias[p.e]+"»";
+  $("retoques").href=raiz(p)+"guias/retoques.md";
+  $("categoria").textContent=p.cat;
+  $("version").textContent=p.v.toUpperCase()+"   /   02:00";
+  $("tema").textContent=p.song;
+  $("artista").textContent=p.artist;
+  $("criterio").textContent=p.why;
+  $("mp3").href=ruta(p)+p.e+".mp3";
+  $("mp3").download=p.e+".mp3";
+  $("mp3").setAttribute("aria-label","Descargar corte de "+p.song+" en MP3");
+  $("nota").textContent=p.note;
+  $("cuenta").href="https://www.instagram.com/"+p.account+"/";
+  $("cuenta").textContent="@"+p.account+" ↗";
+  $("epigrafe").textContent=mtb?"Relato deportivo":"Referencia";
+  $("planos").href=base+(mtb?p.doc:p.doc+"-planos")+".md";
+  $("planos").textContent=mtb?"Recorrido y fuentes":"Ver planos";
+  $("estudio").href=base+(mtb?"deportes-ia":p.doc+(p.doc==="escuelita"?"-sonido":"-musica"))+".md";
+  $("estudio").textContent=mtb?"Deportes y música":"Créditos musicales";
+  $("guion").href=raiz(p)+"produccion/"+p.e+"/"+(p.v==="v01"?"":p.v+"/")+"guion.md";
+  $("sin").hidden=intro;
+  $("hitos").replaceChildren();
+  p.marks.forEach(([t,nombre])=>{
+    const b=document.createElement("button");
+    b.className="hito";
+    const tiempo=document.createElement("time");
+    tiempo.textContent=reloj(t);
+    b.append(tiempo,nombre);
+    b.onclick=()=>{
+      posicion=t;
+      if(video.readyState) video.currentTime=t;
+      video.play().catch(()=>{});
+    };
+    $("hitos").append(b);
+  });
+  video.poster=ruta(p)+"portada.jpg";
+  video.setAttribute("aria-label",p.t);
+  cambiar(archivo==="telegram"?"telegram":"revision",true);
+}
+episodios.forEach((p,i)=>{
+  const b=document.createElement("button");
+  b.className="item";
+  const img=document.createElement("img");
+  img.alt="";
+  img.src=ruta(p)+"portada.jpg";
+  const info=document.createElement("span");
+  const titulo=document.createElement("b");
+  titulo.textContent=p.t;
+  const cat=document.createElement("small");
+  cat.textContent=p.cat;
+  const n=document.createElement("span");
+  n.className="mono";
+  n.textContent=dos(i+1);
+  info.append(titulo,cat);
+  b.append(img,info,n);
+  b.onclick=()=>elegir(p);
+  $("lista").append(b);
+});
+function cargar(){elegir(episodios.find(p=>p.e===location.hash.slice(1))||episodios[0],false)}
+window.addEventListener("hashchange",()=>{
+  if($("vista").open) $("vista").close();
+  cargar();
+});
+window.addEventListener("resize",()=>{
+  const seleccionado=$("lista").querySelector('[aria-pressed="true"]');
+  if(seleccionado) $("lista").scrollLeft=seleccionado.offsetLeft;
+});
+$("mostrar").onclick=()=>{
+  video.pause();
+  $("titulo-cambio").textContent=actual.t+" · "+actual.v.toUpperCase();
+  $("sugerencia").textContent=sugerencias[actual.e];
+  $("copiar").textContent="Copiar pedido";
+  $("sinmuestras").hidden=true;
+  $("comparar").hidden=false;
+  for(const id of ["antes","despues"]){
+    const im=$(id);
+    im.alt=(id==="antes"?"Fotograma original de ":"Resultado de la prueba en ")+actual.t;
+    im.onerror=()=>{$("comparar").hidden=true; $("sinmuestras").hidden=false};
+    im.src=ruta(actual)+"control/ejemplo-responder/"+id+".jpg";
+  }
+  $("vista").showModal();
+  $("vista").scrollTop=0;
+};
+$("cerrar").onclick=()=>$("vista").close();
+$("copiar").onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($("sugerencia").textContent);
+    $("copiar").textContent="Pedido copiado";
+  }catch{
+    const r=document.createRange();
+    r.selectNodeContents($("sugerencia"));
+    const sel=window.getSelection();
+    sel.removeAllRanges(); sel.addRange(r);
+    $("copiar").textContent="Texto seleccionado · Ctrl+C";
+  }
+};
+video.addEventListener("timeupdate",pintarTiempo);
+modos.forEach(b=>b.onclick=()=>cambiar(b.dataset.archivo));
+window.addEventListener("keydown",ev=>{
+  if($("vista").open||ev.ctrlKey||ev.metaKey||ev.altKey||ev.repeat) return;
+  if(/^[1-5]$/.test(ev.key)) elegir(episodios[Number(ev.key)-1]);
+  if(ev.key.toLowerCase()==="m" && !$("sin").hidden){
+    ev.preventDefault();
+    cambiar(archivo==="sin-musica"?"revision":"sin-musica");
+  }
+});
+cargar();
+</script>
+</body>
+</html>

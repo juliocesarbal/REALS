@@ -1,4 +1,12 @@
-# Cómo cuenta una historia Captail
+# Minecraft IA · Estudio de referencias
+
+## Ampliación del 31 de diciembre de 2026
+
+[Planos de FinyWAR](finywar-planos.md) · [Créditos de seis reels y 39 Shorts](finywar-musica.md) · [Cámaras](planos-largos.md) · [Alternativas orquestales](musica-aventura.md)
+
+[Comparación de las cuatro cuentas](../../../guias/referencias.md) · [Decisiones del episodio largo](../guias/aventura-v2.md)
+
+## Referencias del piloto
 
 [Diez cortos comparables](comparables.md) · [Guion de El último farol](../produccion/el-ultimo-farol/texto.json) · [Flujo del agente](../guias/flujo.md)
 

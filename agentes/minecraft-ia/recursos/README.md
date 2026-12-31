@@ -1,4 +1,16 @@
-# Inventario de El último farol
+# Recursos de Minecraft IA
+
+## Grabaciones de la edición de 120 segundos
+
+### El último farol · V2
+
+*Numbers* · TEMPOREX · aporte de Julio · [Aporte para el piloto de Roblox](../../roblox-ia/produccion/la-ultima-letra/README.md). Copia instrumental aportada por Julio para el montaje privado. El [estudio de FinyWAR](../investigacion/finywar-musica.md) distingue el crédito de YouTube de las versiones sin identificar en Instagram. Conservar la copia sin música para elegir el audio al publicar.
+
+El comienzo reserva espacio para la primera frase. Se atenúan lluvia y acompañamiento. Los dos zorros comparten el plano del regreso. Brian CM narra y Antonia interpreta a Nara. Las tomas son de ElevenLabs v4. Los perfiles permanecen en el archivo privado de la edición.
+
+Original de trabajo en `privados/el-ultimo-farol/v02/numbers.mp3`. SHA-256 `1b2755a0eab5a993cd72b4c6b9d317586fcc1c9b136100af72587f6a67e17861`. Se conserva también la conversión a MP3 en la carpeta privada y el [corte musical de 120 s](../resultados/el-ultimo-farol/v02/el-ultimo-farol.mp3) en resultados.
+
+## Recursos del piloto corto
 
 [Producción](../produccion/README.md) · [Reproducción y controles](../guias/flujo.md)
 

@@ -29,6 +29,11 @@ def todo(texto):
     return bool(_TODO.search(texto) and not restringido(texto))
 
 
+def sin_alcance_global(texto):
+    """Aparta solo las expresiones que el intérprete ya reconoce como globales."""
+    return re.sub(r"(?:\b(?:en|durante|para) )?" + _TODO.pattern, " ", texto) if todo(texto) else texto
+
+
 def restringido(texto):
     texto = re.sub(_EXTREMOS, " ", normalizar(texto))
     return bool(_PARCIAL.search(texto) or _EXCEPCION.search(texto))
@@ -111,22 +116,29 @@ def directo(indicaciones, catalogo):
 
 def aplicadas(acciones, ajustes, intervalo, fps):
     """Comprueba el último valor por elemento y por tramo, incluidas restauraciones parciales."""
-    def cuadros(a, b):
+    def bordes(a, b, volumen):
+        if volumen:
+            # La mezcla trabaja en muestras. Dos tramos del mismo cuadro pueden no solaparse.
+            if b == a + 1:
+                cuadro = a * fps // 1000
+                return cuadro * 1000, (cuadro + 1) * 1000
+            return a * fps, b * fps
         inicio, fin = (a * fps + 999) // 1000, (b * fps + 999) // 1000
         if b == a + 1 or inicio >= fin:
             inicio = a * fps // 1000
             fin = inicio + 1
         return inicio, fin
 
-    inicio, fin = cuadros(*intervalo)
     for accion in acciones:
+        volumen = accion["objetivo"].endswith(".volumen")
+        inicio, fin = bordes(*intervalo, volumen)
         tramos = []
         cortes = {inicio}
         for ajuste in ajustes:
             for previo in ajuste.get("aspecto", ()):
                 if previo["objetivo"] != accion["objetivo"]:
                     continue
-                a, b = cuadros(ajuste["desde_ms"], ajuste["hasta_ms"])
+                a, b = bordes(ajuste["desde_ms"], ajuste["hasta_ms"], volumen)
                 if a < fin and b > inicio:
                     tramos.append((a, b, previo["valor"]))
                     cortes.update(c for c in (a, b) if inicio < c < fin)
@@ -135,6 +147,48 @@ def aplicadas(acciones, ajustes, intervalo, fps):
             if actual != accion["valor"]:
                 return False
     return True
+
+
+def _detalle(objetivo, valor):
+    """Nombres editoriales para los ajustes de catálogo de las series."""
+    sujeto, _, atributo = objetivo.partition(".")
+    valor = {"castano": "castaño", "marron": "marrón", "ambar": "ámbar"}.get(valor, valor)
+    if atributo == "volumen":
+        pista = {"musica": "la música", "voz": "la voz", "efectos": "los efectos"}[sujeto]
+        return {"original": "restaurar el volumen original de ", "alto": "subir el volumen de ",
+                "suave": "bajar un poco el volumen de ", "bajo": "bajar mucho el volumen de ",
+                "silencio": "silenciar "}[valor] + pista
+    if sujeto == "subtitulos":
+        campo = {"color": "el color", "posicion": "la posición", "tamano": "el tamaño",
+                 "visibilidad": "la visibilidad"}[atributo]
+        if valor == "original":
+            return f"restaurar {campo} original de los subtítulos"
+        if atributo == "visibilidad":
+            return "ocultar los subtítulos"
+        if atributo == "posicion":
+            return "poner los subtítulos " + ("en el centro" if valor == "centro" else valor)
+        if atributo == "tamano":
+            return f"poner los subtítulos en tamaño {valor}"
+        return f"resaltar en {valor} la palabra activa de los subtítulos"
+    nombre = {"lia": "Lía", "dario": "Darío", "ring": "el ring",
+              "cria": "la cría", "zorro": "el zorro", "farol": "el farol",
+              "pez": "el pez", "ascii": "el arte ASCII", "lluvia": "la lluvia",
+              "codigo": "el código"}.get(sujeto, sujeto.capitalize())
+    articulo = {"guantes": "los", "ojos": "los", "auriculares": "los", "flechas": "las",
+                "consola": "la", "lluvia": "la", "luz": "la", "ropa": "la", "bufanda": "la",
+                "camiseta": "la", "bicicleta": "la"}.get(atributo, "el")
+    elemento = f"{articulo} {atributo} de {nombre}".replace(" de el ", " del ")
+    if atributo == "color":
+        elemento = nombre
+    if objetivo == "lluvia.intensidad":
+        elemento = "la lluvia"
+    if valor == "original":
+        return f"restaurar el aspecto original de {elemento}".replace(" de el ", " del ")
+    if valor in ("oculta", "ocultar", "ninguna"):
+        return "ocultar " + elemento
+    if objetivo in ("codigo.lluvia", "lluvia.intensidad"):
+        return f"dejar la lluvia {valor}"
+    return f"cambiar el color de {elemento} a {valor}".replace(" de el ", " del ")
 
 
 def explicacion(acciones, desde, hasta, duracion, cuadro=None):
@@ -156,8 +210,11 @@ def explicacion(acciones, desde, hasta, duracion, cuadro=None):
                            if valor == "horneadas" else "restaurar las salteñas originales")
         elif objetivo.endswith(".pelo"):
             nombre = objetivo.split(".")[0].capitalize()
+            valor = {"castano": "castaño", "marron": "marrón"}.get(valor, valor)
             cambios.append(f"ponerle el pelo {valor} a {nombre}" if valor != "original"
                            else f"restaurar el pelo original de {nombre}")
+        elif "." in objetivo:
+            cambios.append(_detalle(objetivo, valor))
         else:
             cambios.append(f"ajustar {objetivo} a {valor}")
     return periodo + ", " + " y ".join(cambios) + ". Conservar el resto de la escena."

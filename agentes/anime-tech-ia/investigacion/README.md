@@ -1,4 +1,12 @@
-# Anime Tech IA · Cómo explicar la RAM con un dibujo
+# Anime Tech IA · Estudio de referencias
+
+## Ampliación del 31 de diciembre de 2026
+
+[Planos de La escuelita de Rei](escuelita-planos.md) · [Música y voces](escuelita-sonido.md) · [Estética 3D](estetica-3d.md) · [Fuentes técnicas de RAM](ram-v2.md)
+
+[Comparación de las cuatro cuentas](../../../guias/referencias.md) · [Decisiones del episodio largo](../guias/aula.md)
+
+## Referencias del piloto
 
 [Flujo del agente](../guias/flujo.md) · [Otras cuentas y formatos](comparables.md) · [Guion de ¿Dónde quedó mi dibujo?](../produccion/donde-quedo-mi-dibujo/texto.json)
 

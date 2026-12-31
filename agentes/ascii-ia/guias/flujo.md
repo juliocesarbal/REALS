@@ -1,5 +1,11 @@
 # Cómo producir una intro ASCII
 
+## Formato vigente de dos minutos
+
+Consultá la [guía de montaje](opening.md) y el [catálogo para corregir desde Telegram](retoques.md). Los episodios nuevos usan grabaciones musicales existentes de procedencia comprobada. La animación se analiza sobre el audio ya editado. [Compará las ediciones](../../../guias/revision.html#el-tren-de-la-lluvia) antes de cerrar la revisión.
+
+## Método del piloto corto
+
 [Agente](../README.md) · [Guion gráfico](../produccion/flor-de-senal/guion.md) · [Flujo compartido](../../../guias/flujo.md)
 
 ## Del estudio a la animación

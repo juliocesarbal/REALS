@@ -1,0 +1,1851 @@
+{
+  "duracion": 120,
+  "frases": [
+    {
+      "inicio": 0.228,
+      "fin": 2.498,
+      "texto": "¡Michi! ¿Qué hiciste con mis bigotes?",
+      "voz": "nia"
+    },
+    {
+      "inicio": 2.655,
+      "fin": 9.543,
+      "texto": "A ver. Este es el dibujo que estaba haciendo. Esta es la pata de mi gato. Y este es el botón que apagó la compu.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 9.582,
+      "fin": 14.083,
+      "texto": "Cuando la prendí de nuevo, ahí estaba la cara. ¿Y los bigotes? Ni uno.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 14.217,
+      "fin": 18.858,
+      "texto": "Para resolver el misterio les pedí ayuda a las chicas del taller. Vamos a entrar a la computadora.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 18.936,
+      "fin": 20.737,
+      "texto": "Mei, abrí el archivo de Michi.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 20.861,
+      "fin": 25.401,
+      "texto": "Lo encontré en el disco. Acá sigue guardado aunque se corte la luz.",
+      "voz": "mei"
+    },
+    {
+      "inicio": 25.525,
+      "fin": 31.944,
+      "texto": "Ahora mirá lo que pasa al abrirlo. El programa lee el archivo y prepara los datos que necesita para trabajar en la RAM.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 32.055,
+      "fin": 33.666,
+      "texto": "¿Por qué hacer todo ese viaje?",
+      "voz": "nia"
+    },
+    {
+      "inicio": 33.744,
+      "fin": 40.085,
+      "texto": "Imaginá que dibujás en una biblioteca. El disco son los estantes. La RAM es la mesa donde abrís tus cosas.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 40.152,
+      "fin": 42.824,
+      "texto": "Luz, acercá la lupa. Mucho más.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 42.949,
+      "fin": 46.941,
+      "texto": "¡Cada cuadradito es un píxel! Voy a pintar uno de negro.",
+      "voz": "luz"
+    },
+    {
+      "inicio": 47.065,
+      "fin": 52.857,
+      "texto": "Para cambiarlo, el procesador trabaja con datos que tienen una dirección. Algo así como el número de un casillero.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 52.909,
+      "fin": 59.119,
+      "texto": "Puede ir directo al que busca, sin leer primero todos los anteriores. Por eso se llama memoria de acceso aleatorio.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 59.146,
+      "fin": 66.556,
+      "texto": "Y tiene otra ayudita. Una memoria todavía más chiquita y rápida, la caché, mantiene cerca datos que puede volver a necesitar.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 66.634,
+      "fin": 68.748,
+      "texto": "Sol, ¿cuántas cosas abriste?",
+      "voz": "nia"
+    },
+    {
+      "inicio": 68.872,
+      "fin": 75.134,
+      "texto": "Un juego, el editor, la música y… treinta pestañas. ¿Eso es mucho?",
+      "voz": "sol"
+    },
+    {
+      "inicio": 75.258,
+      "fin": 81.155,
+      "texto": "Depende de cuánto ocupe cada cosa. Si falta espacio, el sistema puede mover partes que usa poco al disco.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 81.181,
+      "fin": 87.156,
+      "texto": "Cuando las necesita otra vez, traerlas tarda más. Por eso a veces cambiás de ventana y la compu se queda pensando.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 87.268,
+      "fin": 91.54,
+      "texto": "Pero ese traslado no guarda tu dibujo. Iris, mostranos la diferencia.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 91.644,
+      "fin": 98.454,
+      "texto": "Guardamos la cara. Después dibujamos los bigotes, pero esta vez dejamos el archivo sin guardar.",
+      "voz": "iris"
+    },
+    {
+      "inicio": 98.559,
+      "fin": 104.704,
+      "texto": "La RAM necesita energía. Si se corta, pierde su contenido. El disco conserva la versión que guardaste.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 104.782,
+      "fin": 109.087,
+      "texto": "Y como mi programa tenía desactivado el autoguardado, perdí los últimos trazos.",
+      "voz": "nia"
+    },
+    {
+      "inicio": 109.165,
+      "fin": 115.975,
+      "texto": "Ahora sí. Un bigote, guardo. Otro bigote, guardo. Cerramos, abrimos… ¡Ahí están!",
+      "voz": "nia"
+    },
+    {
+      "inicio": 116.354,
+      "fin": 118.95,
+      "texto": "Y a vos, Michi, te conseguí tu propio teclado.",
+      "voz": "nia"
+    }
+  ],
+  "palabras": [
+    {
+      "start": 0.228,
+      "end": 0.894,
+      "text": "¡Michi!"
+    },
+    {
+      "start": 1.011,
+      "end": 1.089,
+      "text": "¿Qué"
+    },
+    {
+      "start": 1.168,
+      "end": 1.481,
+      "text": "hiciste"
+    },
+    {
+      "start": 1.559,
+      "end": 1.637,
+      "text": "con"
+    },
+    {
+      "start": 1.676,
+      "end": 1.716,
+      "text": "mis"
+    },
+    {
+      "start": 1.794,
+      "end": 2.498,
+      "text": "bigotes?"
+    },
+    {
+      "start": 2.655,
+      "end": 2.694,
+      "text": "A"
+    },
+    {
+      "start": 2.733,
+      "end": 3.242,
+      "text": "ver."
+    },
+    {
+      "start": 3.516,
+      "end": 3.672,
+      "text": "Este"
+    },
+    {
+      "start": 3.712,
+      "end": 3.751,
+      "text": "es"
+    },
+    {
+      "start": 3.829,
+      "end": 3.907,
+      "text": "el"
+    },
+    {
+      "start": 3.959,
+      "end": 4.22,
+      "text": "dibujo"
+    },
+    {
+      "start": 4.26,
+      "end": 4.299,
+      "text": "que"
+    },
+    {
+      "start": 4.377,
+      "end": 4.534,
+      "text": "estaba"
+    },
+    {
+      "start": 4.612,
+      "end": 5.395,
+      "text": "haciendo."
+    },
+    {
+      "start": 5.473,
+      "end": 5.864,
+      "text": "Esta"
+    },
+    {
+      "start": 5.903,
+      "end": 5.942,
+      "text": "es"
+    },
+    {
+      "start": 6.021,
+      "end": 6.099,
+      "text": "la"
+    },
+    {
+      "start": 6.138,
+      "end": 6.334,
+      "text": "pata"
+    },
+    {
+      "start": 6.373,
+      "end": 6.412,
+      "text": "de"
+    },
+    {
+      "start": 6.49,
+      "end": 6.569,
+      "text": "mi"
+    },
+    {
+      "start": 6.608,
+      "end": 7.273,
+      "text": "gato."
+    },
+    {
+      "start": 7.351,
+      "end": 7.43,
+      "text": "Y"
+    },
+    {
+      "start": 7.508,
+      "end": 7.899,
+      "text": "este"
+    },
+    {
+      "start": 7.939,
+      "end": 7.978,
+      "text": "es"
+    },
+    {
+      "start": 8.056,
+      "end": 8.134,
+      "text": "el"
+    },
+    {
+      "start": 8.213,
+      "end": 8.369,
+      "text": "botón"
+    },
+    {
+      "start": 8.408,
+      "end": 8.447,
+      "text": "que"
+    },
+    {
+      "start": 8.487,
+      "end": 8.721,
+      "text": "apagó"
+    },
+    {
+      "start": 8.76,
+      "end": 8.839,
+      "text": "la"
+    },
+    {
+      "start": 8.917,
+      "end": 9.543,
+      "text": "compu."
+    },
+    {
+      "start": 9.582,
+      "end": 9.7,
+      "text": "Cuando"
+    },
+    {
+      "start": 9.778,
+      "end": 9.856,
+      "text": "la"
+    },
+    {
+      "start": 9.974,
+      "end": 10.169,
+      "text": "prendí"
+    },
+    {
+      "start": 10.209,
+      "end": 10.248,
+      "text": "de"
+    },
+    {
+      "start": 10.326,
+      "end": 10.796,
+      "text": "nuevo,"
+    },
+    {
+      "start": 10.874,
+      "end": 11.031,
+      "text": "ahí"
+    },
+    {
+      "start": 11.148,
+      "end": 11.344,
+      "text": "estaba"
+    },
+    {
+      "start": 11.422,
+      "end": 11.5,
+      "text": "la"
+    },
+    {
+      "start": 11.539,
+      "end": 12.126,
+      "text": "cara."
+    },
+    {
+      "start": 12.146,
+      "end": 12.185,
+      "text": "¿Y"
+    },
+    {
+      "start": 12.205,
+      "end": 12.283,
+      "text": "los"
+    },
+    {
+      "start": 12.361,
+      "end": 13.222,
+      "text": "bigotes?"
+    },
+    {
+      "start": 13.301,
+      "end": 13.379,
+      "text": "Ni"
+    },
+    {
+      "start": 13.457,
+      "end": 14.083,
+      "text": "uno."
+    },
+    {
+      "start": 14.217,
+      "end": 14.24,
+      "text": "Para"
+    },
+    {
+      "start": 14.436,
+      "end": 14.631,
+      "text": "resolver"
+    },
+    {
+      "start": 14.67,
+      "end": 14.71,
+      "text": "el"
+    },
+    {
+      "start": 14.788,
+      "end": 15.179,
+      "text": "misterio"
+    },
+    {
+      "start": 15.257,
+      "end": 15.336,
+      "text": "les"
+    },
+    {
+      "start": 15.414,
+      "end": 15.571,
+      "text": "pedí"
+    },
+    {
+      "start": 15.649,
+      "end": 15.805,
+      "text": "ayuda"
+    },
+    {
+      "start": 15.845,
+      "end": 15.884,
+      "text": "a"
+    },
+    {
+      "start": 15.962,
+      "end": 16.04,
+      "text": "las"
+    },
+    {
+      "start": 16.079,
+      "end": 16.275,
+      "text": "chicas"
+    },
+    {
+      "start": 16.353,
+      "end": 16.432,
+      "text": "del"
+    },
+    {
+      "start": 16.471,
+      "end": 17.136,
+      "text": "taller."
+    },
+    {
+      "start": 17.214,
+      "end": 17.371,
+      "text": "Vamos"
+    },
+    {
+      "start": 17.41,
+      "end": 17.449,
+      "text": "a"
+    },
+    {
+      "start": 17.488,
+      "end": 17.606,
+      "text": "entrar"
+    },
+    {
+      "start": 17.645,
+      "end": 17.684,
+      "text": "a"
+    },
+    {
+      "start": 17.723,
+      "end": 17.762,
+      "text": "la"
+    },
+    {
+      "start": 17.919,
+      "end": 18.858,
+      "text": "computadora."
+    },
+    {
+      "start": 18.936,
+      "end": 19.328,
+      "text": "Mei,"
+    },
+    {
+      "start": 19.406,
+      "end": 19.563,
+      "text": "abrí"
+    },
+    {
+      "start": 19.602,
+      "end": 19.641,
+      "text": "el"
+    },
+    {
+      "start": 19.798,
+      "end": 19.954,
+      "text": "archivo"
+    },
+    {
+      "start": 19.993,
+      "end": 20.032,
+      "text": "de"
+    },
+    {
+      "start": 20.111,
+      "end": 20.737,
+      "text": "Michi."
+    },
+    {
+      "start": 20.861,
+      "end": 21.018,
+      "text": "Lo"
+    },
+    {
+      "start": 21.096,
+      "end": 21.461,
+      "text": "encontré"
+    },
+    {
+      "start": 21.514,
+      "end": 21.565,
+      "text": "en"
+    },
+    {
+      "start": 21.605,
+      "end": 21.644,
+      "text": "el"
+    },
+    {
+      "start": 21.722,
+      "end": 22.505,
+      "text": "disco."
+    },
+    {
+      "start": 22.622,
+      "end": 22.779,
+      "text": "Acá"
+    },
+    {
+      "start": 22.818,
+      "end": 23.053,
+      "text": "sigue"
+    },
+    {
+      "start": 23.131,
+      "end": 23.601,
+      "text": "guardado"
+    },
+    {
+      "start": 23.757,
+      "end": 24.07,
+      "text": "aunque"
+    },
+    {
+      "start": 24.188,
+      "end": 24.305,
+      "text": "se"
+    },
+    {
+      "start": 24.344,
+      "end": 24.618,
+      "text": "corte"
+    },
+    {
+      "start": 24.697,
+      "end": 24.775,
+      "text": "la"
+    },
+    {
+      "start": 24.853,
+      "end": 25.401,
+      "text": "luz."
+    },
+    {
+      "start": 25.525,
+      "end": 25.76,
+      "text": "Ahora"
+    },
+    {
+      "start": 25.917,
+      "end": 26.151,
+      "text": "mirá"
+    },
+    {
+      "start": 26.191,
+      "end": 26.23,
+      "text": "lo"
+    },
+    {
+      "start": 26.308,
+      "end": 26.386,
+      "text": "que"
+    },
+    {
+      "start": 26.438,
+      "end": 26.543,
+      "text": "pasa"
+    },
+    {
+      "start": 26.621,
+      "end": 26.699,
+      "text": "al"
+    },
+    {
+      "start": 26.738,
+      "end": 27.482,
+      "text": "abrirlo."
+    },
+    {
+      "start": 27.521,
+      "end": 27.56,
+      "text": "El"
+    },
+    {
+      "start": 27.639,
+      "end": 28.108,
+      "text": "programa"
+    },
+    {
+      "start": 28.187,
+      "end": 28.343,
+      "text": "lee"
+    },
+    {
+      "start": 28.382,
+      "end": 28.421,
+      "text": "el"
+    },
+    {
+      "start": 28.5,
+      "end": 28.969,
+      "text": "archivo"
+    },
+    {
+      "start": 29.048,
+      "end": 29.126,
+      "text": "y"
+    },
+    {
+      "start": 29.204,
+      "end": 29.517,
+      "text": "prepara"
+    },
+    {
+      "start": 29.556,
+      "end": 29.596,
+      "text": "los"
+    },
+    {
+      "start": 29.674,
+      "end": 29.909,
+      "text": "datos"
+    },
+    {
+      "start": 29.948,
+      "end": 29.987,
+      "text": "que"
+    },
+    {
+      "start": 30.065,
+      "end": 30.535,
+      "text": "necesita"
+    },
+    {
+      "start": 30.613,
+      "end": 30.691,
+      "text": "para"
+    },
+    {
+      "start": 30.77,
+      "end": 31.083,
+      "text": "trabajar"
+    },
+    {
+      "start": 31.161,
+      "end": 31.239,
+      "text": "en"
+    },
+    {
+      "start": 31.279,
+      "end": 31.318,
+      "text": "la"
+    },
+    {
+      "start": 31.396,
+      "end": 31.944,
+      "text": "RAM."
+    },
+    {
+      "start": 32.055,
+      "end": 32.1,
+      "text": "¿Por"
+    },
+    {
+      "start": 32.179,
+      "end": 32.257,
+      "text": "qué"
+    },
+    {
+      "start": 32.335,
+      "end": 32.492,
+      "text": "hacer"
+    },
+    {
+      "start": 32.57,
+      "end": 32.727,
+      "text": "todo"
+    },
+    {
+      "start": 32.805,
+      "end": 32.883,
+      "text": "ese"
+    },
+    {
+      "start": 32.962,
+      "end": 33.666,
+      "text": "viaje?"
+    },
+    {
+      "start": 33.744,
+      "end": 34.057,
+      "text": "Imaginá"
+    },
+    {
+      "start": 34.097,
+      "end": 34.136,
+      "text": "que"
+    },
+    {
+      "start": 34.214,
+      "end": 34.527,
+      "text": "dibujás"
+    },
+    {
+      "start": 34.605,
+      "end": 34.684,
+      "text": "en"
+    },
+    {
+      "start": 34.762,
+      "end": 34.84,
+      "text": "una"
+    },
+    {
+      "start": 34.918,
+      "end": 35.779,
+      "text": "biblioteca."
+    },
+    {
+      "start": 35.819,
+      "end": 35.858,
+      "text": "El"
+    },
+    {
+      "start": 35.936,
+      "end": 36.406,
+      "text": "disco"
+    },
+    {
+      "start": 36.484,
+      "end": 36.562,
+      "text": "son"
+    },
+    {
+      "start": 36.641,
+      "end": 36.719,
+      "text": "los"
+    },
+    {
+      "start": 36.797,
+      "end": 37.658,
+      "text": "estantes."
+    },
+    {
+      "start": 37.697,
+      "end": 37.736,
+      "text": "La"
+    },
+    {
+      "start": 37.815,
+      "end": 38.206,
+      "text": "RAM"
+    },
+    {
+      "start": 38.245,
+      "end": 38.284,
+      "text": "es"
+    },
+    {
+      "start": 38.363,
+      "end": 38.441,
+      "text": "la"
+    },
+    {
+      "start": 38.519,
+      "end": 38.715,
+      "text": "mesa"
+    },
+    {
+      "start": 38.754,
+      "end": 38.911,
+      "text": "donde"
+    },
+    {
+      "start": 38.989,
+      "end": 39.145,
+      "text": "abrís"
+    },
+    {
+      "start": 39.185,
+      "end": 39.302,
+      "text": "tus"
+    },
+    {
+      "start": 39.38,
+      "end": 40.085,
+      "text": "cosas."
+    },
+    {
+      "start": 40.152,
+      "end": 40.554,
+      "text": "Luz,"
+    },
+    {
+      "start": 40.633,
+      "end": 40.867,
+      "text": "acercá"
+    },
+    {
+      "start": 40.946,
+      "end": 41.024,
+      "text": "la"
+    },
+    {
+      "start": 41.129,
+      "end": 41.729,
+      "text": "lupa."
+    },
+    {
+      "start": 41.807,
+      "end": 42.12,
+      "text": "Mucho"
+    },
+    {
+      "start": 42.198,
+      "end": 42.824,
+      "text": "más."
+    },
+    {
+      "start": 42.949,
+      "end": 43.183,
+      "text": "¡Cada"
+    },
+    {
+      "start": 43.262,
+      "end": 43.888,
+      "text": "cuadradito"
+    },
+    {
+      "start": 43.966,
+      "end": 44.044,
+      "text": "es"
+    },
+    {
+      "start": 44.084,
+      "end": 44.123,
+      "text": "un"
+    },
+    {
+      "start": 44.279,
+      "end": 44.905,
+      "text": "píxel!"
+    },
+    {
+      "start": 45.297,
+      "end": 45.375,
+      "text": "Voy"
+    },
+    {
+      "start": 45.453,
+      "end": 45.493,
+      "text": "a"
+    },
+    {
+      "start": 45.532,
+      "end": 46.001,
+      "text": "pintar"
+    },
+    {
+      "start": 46.08,
+      "end": 46.236,
+      "text": "uno"
+    },
+    {
+      "start": 46.314,
+      "end": 46.393,
+      "text": "de"
+    },
+    {
+      "start": 46.471,
+      "end": 46.941,
+      "text": "negro."
+    },
+    {
+      "start": 47.065,
+      "end": 47.143,
+      "text": "Para"
+    },
+    {
+      "start": 47.221,
+      "end": 47.848,
+      "text": "cambiarlo,"
+    },
+    {
+      "start": 47.887,
+      "end": 47.926,
+      "text": "el"
+    },
+    {
+      "start": 48.004,
+      "end": 48.474,
+      "text": "procesador"
+    },
+    {
+      "start": 48.513,
+      "end": 48.865,
+      "text": "trabaja"
+    },
+    {
+      "start": 48.943,
+      "end": 49.022,
+      "text": "con"
+    },
+    {
+      "start": 49.178,
+      "end": 49.335,
+      "text": "datos"
+    },
+    {
+      "start": 49.374,
+      "end": 49.413,
+      "text": "que"
+    },
+    {
+      "start": 49.491,
+      "end": 49.726,
+      "text": "tienen"
+    },
+    {
+      "start": 49.805,
+      "end": 49.883,
+      "text": "una"
+    },
+    {
+      "start": 50,
+      "end": 50.822,
+      "text": "dirección."
+    },
+    {
+      "start": 50.861,
+      "end": 50.979,
+      "text": "Algo"
+    },
+    {
+      "start": 51.057,
+      "end": 51.213,
+      "text": "así"
+    },
+    {
+      "start": 51.292,
+      "end": 51.448,
+      "text": "como"
+    },
+    {
+      "start": 51.487,
+      "end": 51.527,
+      "text": "el"
+    },
+    {
+      "start": 51.605,
+      "end": 51.84,
+      "text": "número"
+    },
+    {
+      "start": 51.879,
+      "end": 51.918,
+      "text": "de"
+    },
+    {
+      "start": 51.957,
+      "end": 51.996,
+      "text": "un"
+    },
+    {
+      "start": 52.075,
+      "end": 52.857,
+      "text": "casillero."
+    },
+    {
+      "start": 52.909,
+      "end": 53.014,
+      "text": "Puede"
+    },
+    {
+      "start": 53.092,
+      "end": 53.17,
+      "text": "ir"
+    },
+    {
+      "start": 53.249,
+      "end": 53.667,
+      "text": "directo"
+    },
+    {
+      "start": 53.692,
+      "end": 53.718,
+      "text": "al"
+    },
+    {
+      "start": 53.797,
+      "end": 53.875,
+      "text": "que"
+    },
+    {
+      "start": 53.992,
+      "end": 54.423,
+      "text": "busca,"
+    },
+    {
+      "start": 54.501,
+      "end": 54.579,
+      "text": "sin"
+    },
+    {
+      "start": 54.658,
+      "end": 54.893,
+      "text": "leer"
+    },
+    {
+      "start": 55.01,
+      "end": 55.206,
+      "text": "primero"
+    },
+    {
+      "start": 55.362,
+      "end": 55.597,
+      "text": "todos"
+    },
+    {
+      "start": 55.675,
+      "end": 55.754,
+      "text": "los"
+    },
+    {
+      "start": 55.91,
+      "end": 56.615,
+      "text": "anteriores."
+    },
+    {
+      "start": 56.654,
+      "end": 56.693,
+      "text": "Por"
+    },
+    {
+      "start": 56.771,
+      "end": 57.006,
+      "text": "eso"
+    },
+    {
+      "start": 57.084,
+      "end": 57.163,
+      "text": "se"
+    },
+    {
+      "start": 57.202,
+      "end": 57.397,
+      "text": "llama"
+    },
+    {
+      "start": 57.476,
+      "end": 57.867,
+      "text": "memoria"
+    },
+    {
+      "start": 57.945,
+      "end": 57.997,
+      "text": "de"
+    },
+    {
+      "start": 58.05,
+      "end": 58.258,
+      "text": "acceso"
+    },
+    {
+      "start": 58.337,
+      "end": 59.119,
+      "text": "aleatorio."
+    },
+    {
+      "start": 59.146,
+      "end": 59.171,
+      "text": "Y"
+    },
+    {
+      "start": 59.198,
+      "end": 59.511,
+      "text": "tiene"
+    },
+    {
+      "start": 59.589,
+      "end": 59.785,
+      "text": "otra"
+    },
+    {
+      "start": 59.824,
+      "end": 60.607,
+      "text": "ayudita."
+    },
+    {
+      "start": 60.685,
+      "end": 60.763,
+      "text": "Una"
+    },
+    {
+      "start": 60.842,
+      "end": 61.155,
+      "text": "memoria"
+    },
+    {
+      "start": 61.233,
+      "end": 61.703,
+      "text": "todavía"
+    },
+    {
+      "start": 61.742,
+      "end": 61.859,
+      "text": "más"
+    },
+    {
+      "start": 61.937,
+      "end": 62.251,
+      "text": "chiquita"
+    },
+    {
+      "start": 62.329,
+      "end": 62.368,
+      "text": "y"
+    },
+    {
+      "start": 62.407,
+      "end": 63.033,
+      "text": "rápida,"
+    },
+    {
+      "start": 63.072,
+      "end": 63.112,
+      "text": "la"
+    },
+    {
+      "start": 63.19,
+      "end": 63.738,
+      "text": "caché,"
+    },
+    {
+      "start": 63.816,
+      "end": 64.129,
+      "text": "mantiene"
+    },
+    {
+      "start": 64.207,
+      "end": 64.521,
+      "text": "cerca"
+    },
+    {
+      "start": 64.677,
+      "end": 64.834,
+      "text": "datos"
+    },
+    {
+      "start": 64.912,
+      "end": 64.99,
+      "text": "que"
+    },
+    {
+      "start": 65.029,
+      "end": 65.225,
+      "text": "puede"
+    },
+    {
+      "start": 65.33,
+      "end": 65.538,
+      "text": "volver"
+    },
+    {
+      "start": 65.577,
+      "end": 65.616,
+      "text": "a"
+    },
+    {
+      "start": 65.656,
+      "end": 66.556,
+      "text": "necesitar."
+    },
+    {
+      "start": 66.634,
+      "end": 67.104,
+      "text": "Sol,"
+    },
+    {
+      "start": 67.13,
+      "end": 67.417,
+      "text": "¿cuántas"
+    },
+    {
+      "start": 67.495,
+      "end": 67.73,
+      "text": "cosas"
+    },
+    {
+      "start": 67.808,
+      "end": 68.748,
+      "text": "abriste?"
+    },
+    {
+      "start": 68.872,
+      "end": 69.107,
+      "text": "Un"
+    },
+    {
+      "start": 69.146,
+      "end": 69.811,
+      "text": "juego,"
+    },
+    {
+      "start": 69.889,
+      "end": 69.968,
+      "text": "el"
+    },
+    {
+      "start": 70.281,
+      "end": 70.829,
+      "text": "editor,"
+    },
+    {
+      "start": 70.868,
+      "end": 70.907,
+      "text": "la"
+    },
+    {
+      "start": 71.063,
+      "end": 71.768,
+      "text": "música"
+    },
+    {
+      "start": 71.846,
+      "end": 72.551,
+      "text": "y…"
+    },
+    {
+      "start": 72.629,
+      "end": 72.942,
+      "text": "treinta"
+    },
+    {
+      "start": 73.02,
+      "end": 73.921,
+      "text": "pestañas."
+    },
+    {
+      "start": 74.116,
+      "end": 74.351,
+      "text": "¿Eso"
+    },
+    {
+      "start": 74.39,
+      "end": 74.429,
+      "text": "es"
+    },
+    {
+      "start": 74.508,
+      "end": 75.134,
+      "text": "mucho?"
+    },
+    {
+      "start": 75.258,
+      "end": 75.571,
+      "text": "Depende"
+    },
+    {
+      "start": 75.649,
+      "end": 75.728,
+      "text": "de"
+    },
+    {
+      "start": 75.767,
+      "end": 76.041,
+      "text": "cuánto"
+    },
+    {
+      "start": 76.119,
+      "end": 76.354,
+      "text": "ocupe"
+    },
+    {
+      "start": 76.432,
+      "end": 76.589,
+      "text": "cada"
+    },
+    {
+      "start": 76.667,
+      "end": 77.293,
+      "text": "cosa."
+    },
+    {
+      "start": 77.332,
+      "end": 77.371,
+      "text": "Si"
+    },
+    {
+      "start": 77.45,
+      "end": 77.606,
+      "text": "falta"
+    },
+    {
+      "start": 77.724,
+      "end": 78.233,
+      "text": "espacio,"
+    },
+    {
+      "start": 78.311,
+      "end": 78.389,
+      "text": "el"
+    },
+    {
+      "start": 78.428,
+      "end": 78.78,
+      "text": "sistema"
+    },
+    {
+      "start": 78.859,
+      "end": 79.015,
+      "text": "puede"
+    },
+    {
+      "start": 79.094,
+      "end": 79.328,
+      "text": "mover"
+    },
+    {
+      "start": 79.407,
+      "end": 79.641,
+      "text": "partes"
+    },
+    {
+      "start": 79.72,
+      "end": 79.798,
+      "text": "que"
+    },
+    {
+      "start": 79.876,
+      "end": 80.111,
+      "text": "usa"
+    },
+    {
+      "start": 80.15,
+      "end": 80.346,
+      "text": "poco"
+    },
+    {
+      "start": 80.424,
+      "end": 80.503,
+      "text": "al"
+    },
+    {
+      "start": 80.62,
+      "end": 81.155,
+      "text": "disco."
+    },
+    {
+      "start": 81.181,
+      "end": 81.285,
+      "text": "Cuando"
+    },
+    {
+      "start": 81.364,
+      "end": 81.442,
+      "text": "las"
+    },
+    {
+      "start": 81.481,
+      "end": 81.912,
+      "text": "necesita"
+    },
+    {
+      "start": 81.951,
+      "end": 82.146,
+      "text": "otra"
+    },
+    {
+      "start": 82.264,
+      "end": 82.538,
+      "text": "vez,"
+    },
+    {
+      "start": 82.616,
+      "end": 83.007,
+      "text": "traerlas"
+    },
+    {
+      "start": 83.112,
+      "end": 83.321,
+      "text": "tarda"
+    },
+    {
+      "start": 83.36,
+      "end": 83.79,
+      "text": "más."
+    },
+    {
+      "start": 83.829,
+      "end": 83.868,
+      "text": "Por"
+    },
+    {
+      "start": 83.947,
+      "end": 84.103,
+      "text": "eso"
+    },
+    {
+      "start": 84.13,
+      "end": 84.155,
+      "text": "a"
+    },
+    {
+      "start": 84.182,
+      "end": 84.416,
+      "text": "veces"
+    },
+    {
+      "start": 84.495,
+      "end": 84.73,
+      "text": "cambiás"
+    },
+    {
+      "start": 84.769,
+      "end": 84.808,
+      "text": "de"
+    },
+    {
+      "start": 84.964,
+      "end": 85.356,
+      "text": "ventana"
+    },
+    {
+      "start": 85.395,
+      "end": 85.434,
+      "text": "y"
+    },
+    {
+      "start": 85.512,
+      "end": 85.591,
+      "text": "la"
+    },
+    {
+      "start": 85.669,
+      "end": 85.825,
+      "text": "compu"
+    },
+    {
+      "start": 85.904,
+      "end": 85.982,
+      "text": "se"
+    },
+    {
+      "start": 86.06,
+      "end": 86.217,
+      "text": "queda"
+    },
+    {
+      "start": 86.256,
+      "end": 87.156,
+      "text": "pensando."
+    },
+    {
+      "start": 87.268,
+      "end": 87.313,
+      "text": "Pero"
+    },
+    {
+      "start": 87.391,
+      "end": 87.469,
+      "text": "ese"
+    },
+    {
+      "start": 87.547,
+      "end": 88.095,
+      "text": "traslado"
+    },
+    {
+      "start": 88.174,
+      "end": 88.33,
+      "text": "no"
+    },
+    {
+      "start": 88.448,
+      "end": 88.643,
+      "text": "guarda"
+    },
+    {
+      "start": 88.722,
+      "end": 88.8,
+      "text": "tu"
+    },
+    {
+      "start": 88.878,
+      "end": 89.583,
+      "text": "dibujo."
+    },
+    {
+      "start": 89.622,
+      "end": 90.052,
+      "text": "Iris,"
+    },
+    {
+      "start": 90.091,
+      "end": 90.444,
+      "text": "mostranos"
+    },
+    {
+      "start": 90.483,
+      "end": 90.522,
+      "text": "la"
+    },
+    {
+      "start": 90.561,
+      "end": 91.54,
+      "text": "diferencia."
+    },
+    {
+      "start": 91.644,
+      "end": 92.114,
+      "text": "Guardamos"
+    },
+    {
+      "start": 92.192,
+      "end": 92.27,
+      "text": "la"
+    },
+    {
+      "start": 92.349,
+      "end": 92.897,
+      "text": "cara."
+    },
+    {
+      "start": 93.131,
+      "end": 93.679,
+      "text": "Después"
+    },
+    {
+      "start": 93.758,
+      "end": 94.227,
+      "text": "dibujamos"
+    },
+    {
+      "start": 94.306,
+      "end": 94.384,
+      "text": "los"
+    },
+    {
+      "start": 94.462,
+      "end": 95.323,
+      "text": "bigotes,"
+    },
+    {
+      "start": 95.401,
+      "end": 95.715,
+      "text": "pero"
+    },
+    {
+      "start": 95.871,
+      "end": 96.028,
+      "text": "esta"
+    },
+    {
+      "start": 96.106,
+      "end": 96.497,
+      "text": "vez"
+    },
+    {
+      "start": 96.576,
+      "end": 96.889,
+      "text": "dejamos"
+    },
+    {
+      "start": 96.967,
+      "end": 97.045,
+      "text": "el"
+    },
+    {
+      "start": 97.28,
+      "end": 97.515,
+      "text": "archivo"
+    },
+    {
+      "start": 97.593,
+      "end": 97.828,
+      "text": "sin"
+    },
+    {
+      "start": 97.906,
+      "end": 98.454,
+      "text": "guardar."
+    },
+    {
+      "start": 98.559,
+      "end": 98.598,
+      "text": "La"
+    },
+    {
+      "start": 98.676,
+      "end": 99.068,
+      "text": "RAM"
+    },
+    {
+      "start": 99.107,
+      "end": 99.459,
+      "text": "necesita"
+    },
+    {
+      "start": 99.537,
+      "end": 100.32,
+      "text": "energía."
+    },
+    {
+      "start": 100.359,
+      "end": 100.398,
+      "text": "Si"
+    },
+    {
+      "start": 100.477,
+      "end": 100.555,
+      "text": "se"
+    },
+    {
+      "start": 100.633,
+      "end": 101.103,
+      "text": "corta,"
+    },
+    {
+      "start": 101.142,
+      "end": 101.416,
+      "text": "pierde"
+    },
+    {
+      "start": 101.455,
+      "end": 101.494,
+      "text": "su"
+    },
+    {
+      "start": 101.573,
+      "end": 102.355,
+      "text": "contenido."
+    },
+    {
+      "start": 102.434,
+      "end": 102.512,
+      "text": "El"
+    },
+    {
+      "start": 102.629,
+      "end": 102.903,
+      "text": "disco"
+    },
+    {
+      "start": 102.981,
+      "end": 103.373,
+      "text": "conserva"
+    },
+    {
+      "start": 103.451,
+      "end": 103.529,
+      "text": "la"
+    },
+    {
+      "start": 103.608,
+      "end": 103.843,
+      "text": "versión"
+    },
+    {
+      "start": 103.882,
+      "end": 103.921,
+      "text": "que"
+    },
+    {
+      "start": 103.999,
+      "end": 104.704,
+      "text": "guardaste."
+    },
+    {
+      "start": 104.782,
+      "end": 104.86,
+      "text": "Y"
+    },
+    {
+      "start": 104.938,
+      "end": 105.017,
+      "text": "como"
+    },
+    {
+      "start": 105.095,
+      "end": 105.173,
+      "text": "mi"
+    },
+    {
+      "start": 105.369,
+      "end": 105.604,
+      "text": "programa"
+    },
+    {
+      "start": 105.643,
+      "end": 105.878,
+      "text": "tenía"
+    },
+    {
+      "start": 105.956,
+      "end": 106.504,
+      "text": "desactivado"
+    },
+    {
+      "start": 106.543,
+      "end": 106.582,
+      "text": "el"
+    },
+    {
+      "start": 106.661,
+      "end": 107.522,
+      "text": "autoguardado,"
+    },
+    {
+      "start": 107.6,
+      "end": 107.756,
+      "text": "perdí"
+    },
+    {
+      "start": 107.835,
+      "end": 107.913,
+      "text": "los"
+    },
+    {
+      "start": 107.991,
+      "end": 108.304,
+      "text": "últimos"
+    },
+    {
+      "start": 108.343,
+      "end": 109.087,
+      "text": "trazos."
+    },
+    {
+      "start": 109.165,
+      "end": 109.478,
+      "text": "Ahora"
+    },
+    {
+      "start": 109.557,
+      "end": 110.026,
+      "text": "sí."
+    },
+    {
+      "start": 110.105,
+      "end": 110.183,
+      "text": "Un"
+    },
+    {
+      "start": 110.261,
+      "end": 110.887,
+      "text": "bigote,"
+    },
+    {
+      "start": 110.966,
+      "end": 111.67,
+      "text": "guardo."
+    },
+    {
+      "start": 111.709,
+      "end": 111.905,
+      "text": "Otro"
+    },
+    {
+      "start": 111.983,
+      "end": 112.61,
+      "text": "bigote,"
+    },
+    {
+      "start": 112.688,
+      "end": 113.392,
+      "text": "guardo."
+    },
+    {
+      "start": 113.431,
+      "end": 114.253,
+      "text": "Cerramos,"
+    },
+    {
+      "start": 114.371,
+      "end": 115.271,
+      "text": "abrimos…"
+    },
+    {
+      "start": 115.323,
+      "end": 115.467,
+      "text": "¡Ahí"
+    },
+    {
+      "start": 115.506,
+      "end": 115.975,
+      "text": "están!"
+    },
+    {
+      "start": 116.354,
+      "end": 116.367,
+      "text": "Y"
+    },
+    {
+      "start": 116.406,
+      "end": 116.445,
+      "text": "a"
+    },
+    {
+      "start": 116.523,
+      "end": 116.68,
+      "text": "vos,"
+    },
+    {
+      "start": 116.797,
+      "end": 117.15,
+      "text": "Michi,"
+    },
+    {
+      "start": 117.228,
+      "end": 117.306,
+      "text": "te"
+    },
+    {
+      "start": 117.384,
+      "end": 117.698,
+      "text": "conseguí"
+    },
+    {
+      "start": 117.737,
+      "end": 117.776,
+      "text": "tu"
+    },
+    {
+      "start": 117.932,
+      "end": 118.167,
+      "text": "propio"
+    },
+    {
+      "start": 118.246,
+      "end": 118.95,
+      "text": "teclado."
+    }
+  ]
+}

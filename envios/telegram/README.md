@@ -26,7 +26,7 @@ El bot reserva una tarjeta privada, guarda su identificador y coloca el video so
 
 ## Responder con una corrección
 
-El titular puede responder al MP4 para ajustar una escena, el guion o la interpretación. En el modo `atender --asistente`, las dudas se resuelven en el chat antes de pasar el pedido a Codex. Las tomas nuevas usan el MCP de ElevenLabs conectado a Codex. La [guía de correcciones](../../guias/correcciones.md) explica cómo configurar y activar el receptor único, qué versiones admite y cómo evitar repeticiones.
+El titular puede responder al MP4 para ajustar una escena, el guion o la interpretación. Al responder con `/ayuda` recibe los controles y un ejemplo de su versión, sin invocar modelos ni dejar un pedido en cola. En el modo `atender --asistente`, las dudas se resuelven en el chat antes de pasar el pedido a Codex. Las tomas nuevas usan el MCP de ElevenLabs conectado a Codex. La [guía de correcciones](../../guias/correcciones.md) explica cómo configurar y activar el receptor único, qué versiones admite y cómo evitar repeticiones.
 
 El [alcance](alcance.py) sale de los mensajes del titular. «Todo el video» abarca la duración de la revisión respondida. Para cambios de aspecto, el agente publica su catálogo y Codex devuelve los objetos y valores solicitados. Una contradicción se resuelve en la misma conversación. La simulación incluye las salteñas y el pelo de Julio, tanto por separado como en un solo pedido.
 
@@ -36,11 +36,21 @@ Las recuperaciones de pedidos anteriores a una ampliación del motor son locales
 python -B -m envios.telegram atender --asistente --simular
 ```
 
-### Copia con botón Responder
+### Botón Responder en el mismo video
 
-Las nuevas correcciones incluyen **↩️ Responder** debajo de las decisiones del titular. El invitado recibe únicamente los botones de opinión.
+Las revisiones con una huella registrada y sus correcciones incluyen **↩️ Responder** debajo de las decisiones del titular. Al cerrar la decisión queda el botón para pedir otra versión. El invitado conserva únicamente los botones de opinión.
 
-Cuando el titular pide otra copia de un video ya recibido, `python -B -m envios.telegram reenviar HUELLA_COMPLETA` permite enviarle una tarjeta de corrección privada con **↩️ Responder**. Usá la huella del MP4 de Telegram de la revisión confirmada. Para comprobar una de las dos versiones originales sin enviar nada, añadí `--simular`. El botón requiere un receptor actualizado con `atender --asistente`.
+Para añadir el botón sobre un original confirmado, comprobá primero la huella de la copia entregada. Este comando de prueba valida sus bytes en el equipo.
+
+```powershell
+python -B -m envios.telegram habilitar-respuesta HUELLA_COMPLETA --simular
+```
+
+Con autorización y tras revisar el estado local, el mismo comando sin `--simular` usa [editMessageReplyMarkup](https://core.telegram.org/bots/api#editmessagereplymarkup) sobre el mensaje del titular. Comprueba bot, chat, tarjeta y acuse. Se mantienen pie, video, estado y opinión. El modo real también admite revisiones derivadas mediante su registro privado. Ante un resultado incierto, verificá el mensaje antes de repetir. [Las simulaciones de los ejemplos](simulacion.py) usan las nueve versiones de las cuatro series y los dos originales de Roblox sin abrir la base de entregas.
+
+### Copia adicional solicitada
+
+Cuando el titular pide otra copia de un video ya recibido, `python -B -m envios.telegram reenviar HUELLA_COMPLETA` permite enviarle una tarjeta de corrección privada con **↩️ Responder**. Usá la huella del MP4 de Telegram de la revisión confirmada. Para comprobar una versión original registrada sin enviar nada, añadí `--simular`. El botón requiere un receptor actualizado con `atender --asistente`.
 
 [responder.py](responder.py) vincula la copia y la pregunta con la revisión original. Conserva su decisión y su menú. No vuelve a mandar el video al invitado. Se admite una tarjeta por revisión y destinatario. Si falta el acuse, verificá el chat antes de volver a intentarlo.
 

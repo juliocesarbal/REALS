@@ -1,5 +1,14 @@
 # Resultados locales de Historias IA
 
+## Entregas de dos minutos
+
+- [El tercer golpe · V2](el-tercer-golpe/v02/revision.mp4) · [Telegram](el-tercer-golpe/v02/telegram.mp4) · [MP3](el-tercer-golpe/v02/el-tercer-golpe.mp3) · [Voz y efectos](el-tercer-golpe/v02/sin-musica.mp4) · −14,4 LUFS · −2,0 dBTP.
+- [La última curva · V1](la-ultima-curva/v01/revision.mp4) · [Telegram](la-ultima-curva/v01/telegram.mp4) · [MP3](la-ultima-curva/v01/la-ultima-curva.mp3) · [Voz y efectos](la-ultima-curva/v01/sin-musica.mp4) · −14,0 LUFS · −2,9 dBTP.
+
+[Ver en paralelo con las anotaciones](../../../guias/revision.html#el-tercer-golpe). La tarjeta de revisión y la de opinión se entregaron por separado. Los controles se conservan en `control/exportacion.json` dentro de cada versión.
+
+## Piloto corto
+
 El directorio `el-tercer-golpe/v01/` reúne los archivos de la primera revisión. Los enlaces a medios solo funcionan en el equipo que tenga la versión completa.
 
 | Archivo | Contenido |

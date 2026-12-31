@@ -1,5 +1,13 @@
 # Resultados locales
 
+## Entregas de dos minutos
+
+- [El último farol · V2](el-ultimo-farol/v02/revision.mp4) · [Telegram](el-ultimo-farol/v02/telegram.mp4) · [MP3](el-ultimo-farol/v02/el-ultimo-farol.mp3) · [Voz y efectos](el-ultimo-farol/v02/sin-musica.mp4) · −14,0 LUFS · −2,2 dBTP.
+
+[Ver en paralelo con las anotaciones](../../../guias/revision.html#el-ultimo-farol). La tarjeta de revisión y la de opinión se entregaron por separado. Los controles se conservan en `control/exportacion.json` dentro de cada versión.
+
+## Piloto corto
+
 [El último farol · Producción](../produccion/el-ultimo-farol/guion.md) · [Controles](../guias/flujo.md)
 
 El piloto usa la carpeta `el-ultimo-farol/v01/`. Estos archivos aparecen en el equipo de producción a medida que se ejecutan las etapas.

@@ -1,8 +1,30 @@
-# Historias IA · Duelos explicados
+# Historias IA · Boxeo y ciclismo de montaña
 
-[Ver V1](resultados/el-tercer-golpe/v01/revision.mp4) · [Revisar fotogramas](resultados/el-tercer-golpe/v01/revision.jpg) · [Generar otra versión](../../guias/flujo.md#producción-local-por-versión)
+[Reproducir en el visor](../../guias/revision.html#el-tercer-golpe) · [Cómo editar desde Telegram](../../guias/correcciones.md) · [Controles del diseño](guias/retoques.md)
 
-Desde esta carpeta, `python -B producir.py 1 --comprobar` verifica la V1 sin enviarla. Para reconstruir el episodio tras editarlo, consultá los pasos con `python -B producir.py 2 --plan` y usá `python -B producir.py 2` si esa versión sigue libre. [El programa](producir.py) reutiliza las voces y la música locales. Si cambiaste el texto, actualizá antes las tomas de voz y los tiempos.
+En la revancha de Nico, una manopla y un movimiento de hombro explican la finta. Lía intenta repetir una foto en las faldas del Huayna Potosí. Ambas historias usan personajes de ficción, viñetas animadas y efectos sincronizados con la voz.
+
+| Revisión de dos minutos | Archivos locales | Montaje |
+|---|---|---|
+| [El tercer golpe · V2](resultados/el-tercer-golpe/v02/revision.mp4) | [Copia móvil](resultados/el-tercer-golpe/v02/telegram.mp4) · [MP3](resultados/el-tercer-golpe/v02/el-tercer-golpe.mp3) · [Sin música](resultados/el-tercer-golpe/v02/sin-musica.mp4) | [Guion](produccion/el-tercer-golpe/v02/guion.md) · [Guía](guias/deportes.md) |
+| [La última curva · V1](resultados/la-ultima-curva/v01/revision.mp4) | [Copia móvil](resultados/la-ultima-curva/v01/telegram.mp4) · [MP3](resultados/la-ultima-curva/v01/la-ultima-curva.mp3) · [Sin música](resultados/la-ultima-curva/v01/sin-musica.mp4) | [Guion](produccion/la-ultima-curva/guion.md) · [Guía](guias/deportes.md) |
+
+[Ocho reels de Losabias](investigacion/losabias-planos.md) · [Atribución musical](investigacion/losabias-musica.md) · [36 ejemplos deportivos](investigacion/deportes-ia.md) · [Milluni y Zongo](investigacion/mtb-huayna.md)
+
+### Producción local
+
+Desde esta carpeta, [producir.py](producir.py) reutiliza los recursos de la edición elegida. Las órdenes siguientes verifican las copias existentes y muestran el plan para la siguiente versión. Al quitar `--plan` se genera una versión en una carpeta libre. La última operación es una simulación de Telegram.
+
+```powershell
+python -B producir.py 2 --episodio boxeo --comprobar
+python -B producir.py 3 --episodio boxeo --plan
+python -B producir.py 1 --episodio mtb --comprobar
+python -B producir.py 2 --episodio mtb --plan
+```
+
+### Piloto corto conservado
+
+Para comprobarlo usá `python -B producir.py 1 --episodio piloto --comprobar`. [Ver el piloto](resultados/el-tercer-golpe/v01/revision.mp4).
 
 **[El tercer golpe](produccion/el-tercer-golpe/guion.md)** cuenta cómo Nico consigue que Darío bloquee un golpe imaginario. El relato pone a prueba una idea sencilla. Si el público reconoce el movimiento del hombro al tercer intento, puede anticipar la trampa antes de que la cuente el narrador.
 

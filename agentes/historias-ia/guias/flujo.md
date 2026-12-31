@@ -1,5 +1,11 @@
 # De la pista visual al corte de revisión
 
+## Formato vigente de dos minutos
+
+Consultá la [guía de montaje](deportes.md) y el [catálogo para corregir desde Telegram](retoques.md). Los episodios nuevos usan grabaciones musicales existentes de procedencia comprobada. La locución de ElevenLabs marca los cortes de imagen y los subtítulos. Guardá las pistas separadas y la versión sin música. [Compará las ediciones](../../../guias/revision.html#el-tercer-golpe) antes de cerrar la revisión.
+
+## Método del piloto corto
+
 [Historias IA](../README.md) · [Método compartido](../../../guias/flujo.md) · [Guion del piloto](../produccion/el-tercer-golpe/guion.md)
 
 1. **Elegí la pregunta del relato.** Compará las [referencias](../investigacion/README.md) con las [piezas adicionales](../investigacion/comparables.md). Anotá qué se pudo observar de cada una y qué queda como hipótesis de montaje.

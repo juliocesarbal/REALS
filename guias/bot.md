@@ -26,9 +26,10 @@ flowchart LR
 
 | Acción | Resultado |
 |---|---|
-| ✅ Aprobar | Guarda la aceptación del archivo y retira los botones de esa versión. |
+| ✅ Aprobar | Guarda la aceptación y retira las decisiones. Responder sigue disponible si hay un motor asociado. |
 | ⏸ En espera | Conserva los botones. Se puede decidir más tarde. |
 | ❌ Denegar | Cierra la versión. Si se prepara una corrección, se revisa el nuevo archivo por separado. |
+| ↩️ Responder | Abre una pregunta vinculada al video. Solo el titular puede pedir una edición en el modo con asistente. |
 
 ## La copia para Cova
 
@@ -44,7 +45,7 @@ La marca de tiempo del registro está en UTC. Los dos estados finales son defini
 
 ## Pedidos de edición
 
-Por defecto, `atender` ignora conversaciones y adjuntos. [El modo con asistente](correcciones.md) acepta indicaciones del titular al responder a una revisión o a una aclaración. Las dudas y el progreso quedan en su chat. La nueva versión pasa por el mismo circuito de dos chats, con sus propias decisiones. El invitado conserva únicamente su menú de opinión.
+Las cinco líneas operativas admiten correcciones de los originales registrados y de las versiones resultantes. El botón se mantiene al cambiar una decisión o recibir una opinión. Por defecto, `atender` ignora conversaciones y adjuntos. [El modo con asistente](correcciones.md) acepta indicaciones del titular al responder a una revisión o a una aclaración. Las dudas y el progreso quedan en su chat. La nueva versión pasa por el mismo circuito de dos chats, con sus propias decisiones. El invitado conserva únicamente su menú de opinión.
 
 ## Uso en Windows
 

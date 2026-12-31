@@ -1,5 +1,13 @@
 # Producción de Anime Tech IA
 
+## Versiones de 120 segundos
+
+- [¿Dónde quedó mi dibujo? · V2](donde-quedo-mi-dibujo/v02/guion.md) · Ultra Legend of the Mega Quest Alpha · [Flujo](../guias/aula.md) · [Mezcla y subtítulos](donde-quedo-mi-dibujo/v02/montaje.json)
+
+El [catálogo de edición](../guias/retoques.md) conserva la referencia temporal del material que recibió el titular.
+
+## Piloto original
+
 | Episodio | Pregunta para la revisión | Archivos |
 |---|---|---|
 | ¿Dónde quedó mi dibujo? | ¿Qué conserva el equipo tras perder la alimentación y cuándo importa guardar? | [Guion y planos](donde-quedo-mi-dibujo/guion.md) · [V01 local](../resultados/donde-quedo-mi-dibujo/v01/revision.mp4) |

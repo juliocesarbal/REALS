@@ -1,5 +1,13 @@
 # ¿Dónde quedó mi dibujo? · Resultados locales
 
+## Entregas de dos minutos
+
+- [¿Dónde quedó mi dibujo? · V2](donde-quedo-mi-dibujo/v02/revision.mp4) · [Telegram](donde-quedo-mi-dibujo/v02/telegram.mp4) · [MP3](donde-quedo-mi-dibujo/v02/donde-quedo-mi-dibujo.mp3) · [Voz y efectos](donde-quedo-mi-dibujo/v02/sin-musica.mp4) · −14,3 LUFS · −2,6 dBTP.
+
+[Ver en paralelo con las anotaciones](../../../guias/revision.html#donde-quedo-mi-dibujo). La tarjeta de revisión y la de opinión se entregaron por separado. Los controles se conservan en `control/exportacion.json` dentro de cada versión.
+
+## Piloto corto
+
 [Ver la revisión V01](donde-quedo-mi-dibujo/v01/revision.mp4) · [Guion](../produccion/donde-quedo-mi-dibujo/guion.md) · [Guía de montaje](../guias/flujo.md)
 
 En el equipo de producción, la carpeta `donde-quedo-mi-dibujo/v01/` reúne estos archivos.

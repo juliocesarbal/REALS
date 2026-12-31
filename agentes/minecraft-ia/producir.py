@@ -3,11 +3,18 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from reals.produccion import ejecutar
+from reals.produccion import Receta, serie
 
 
 if __name__ == "__main__":
-    ejecutar(__file__, "el-ultimo-farol", "El último farol", [
-        ("reals/render.py", "--version", "{n}"),
-        ("reals/efectos.py", "--version", "{n}"),
-    ])
+    serie(
+        __file__,
+        farol=Receta("el-ultimo-farol", "El último farol", (
+            ("reals/farol_v2/render.py", "--version", "{n}"),
+            ("reals/sonido_v2.py", "--version", "{n}"),
+        ), edicion="v02"),
+        piloto=Receta("el-ultimo-farol", "El último farol", (
+            ("reals/render.py", "--version", "{n}"),
+            ("reals/efectos.py", "--version", "{n}"),
+        )),
+    )

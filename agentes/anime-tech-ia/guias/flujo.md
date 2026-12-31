@@ -1,5 +1,11 @@
 # De una duda cotidiana a una explicación en píxeles
 
+## Formato vigente de dos minutos
+
+Consultá la [guía de montaje](aula.md) y el [catálogo para corregir desde Telegram](retoques.md). Los episodios nuevos usan grabaciones musicales existentes de procedencia comprobada. La locución de ElevenLabs marca los cortes de imagen y los subtítulos. Guardá las pistas separadas y la versión sin música. [Compará las ediciones](../../../guias/revision.html#donde-quedo-mi-dibujo) antes de cerrar la revisión.
+
+## Método del piloto corto
+
 [Volver al agente](../README.md) · [Etapas compartidas](../../../guias/flujo.md)
 
 ## Diseñar el episodio

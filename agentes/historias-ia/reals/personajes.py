@@ -176,6 +176,8 @@ def _rostro(t, c, cierre, impacto, angulo):
 
 def _guante(t, c, cercano):
     """Manopla en eje muñeca-nudillos. El pulgar queda del lado interior."""
+    from .retoques import cuero
+    c = cuero(c)
     p, l = t.p, t.l
     p(MARFIL, "-66 -16 -44 -21 -43 20 -63 17", 3)
     p("#95869B", "-64 -3 -57 6 -44 5 -46 19 -62 15")

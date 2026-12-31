@@ -1,5 +1,11 @@
 # Del misterio al rescate
 
+## Formato vigente de dos minutos
+
+Consultá la [guía de montaje](aventura-v2.md) y el [catálogo para corregir desde Telegram](retoques.md). Los episodios nuevos usan grabaciones musicales existentes de procedencia comprobada. La locución de ElevenLabs marca los cortes de imagen y los subtítulos. Guardá las pistas separadas y la versión sin música. [Compará las ediciones](../../../guias/revision.html#el-ultimo-farol) antes de cerrar la revisión.
+
+## Método del piloto corto
+
 [Agente](../README.md) · [Reglas compartidas](../../../guias/flujo.md) · [Guion del piloto](../produccion/el-ultimo-farol/guion.md)
 
 ## Preparar una escena

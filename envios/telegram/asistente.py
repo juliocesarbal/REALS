@@ -7,7 +7,7 @@ import time
 
 from reals import correcciones
 from reals.correcciones import codex
-from . import cambios, despacho, modelo, pedido, telegram
+from . import cambios, despacho, modelo, pedido, responder, telegram
 
 
 def _mensaje(api, fila, texto, *, preguntar=False):
@@ -55,6 +55,11 @@ def _dialogo(db, api, fila, config):
     if estado != "nuevo":
         if estado == "consulta":
             texto = cambios.resumen(db, fila["bot"], fila["chat"], fila["revision"]) or "No hay pedidos recientes."
+        elif estado == "ayuda" and fila["revision"]:
+            try:
+                texto = responder.ayuda(_origen(db, fila))
+            except (correcciones.NoDisponible, KeyError, TypeError, ValueError, OSError):
+                texto = cambios.AVISOS[estado]
         else:
             texto = cambios.AVISOS[estado]
         cambios.guardar(db, fila, "avisado" if _mensaje(api, fila, texto) else "sin confirmar")
@@ -64,11 +69,11 @@ def _dialogo(db, api, fila, config):
                             cambios.privados(api.cfg, config), modelo.interpretar)
     if orden is None:
         if cambios.guardar(db, fila, "descartado"):
-            _mensaje(api, fila, "Dejé el video sin cambios. Solo puedo corregir la imagen, el guion o la voz.")
+            _mensaje(api, fila, "Dejé el video sin cambios. Podés pedir ajustes disponibles para esta versión.")
         return
     copia = " y al chat de opinión" if fila["invitado"] else ""
     aviso = (f"Pedido {fila['id']} · {version.titulo} V{version.version}\n{orden['texto']}\n"
-             f"Voy a pasarlo a Codex. Si supera los controles envío una versión nueva a tu chat{copia}.")
+             f"Voy a preparar la edición. Si supera los controles envío una versión nueva a tu chat{copia}.")
     if cambios.guardar(db, fila, "preparando"):
         mensaje = _mensaje(api, fila, aviso)
         cambios.guardar(db, fila, "en cola", orden=json.dumps(orden),
@@ -135,12 +140,37 @@ def recuperar_envio(db, api, bot):
     return True
 
 
+def _plan(version, ficha, orden, privados):
+    # Las instrucciones literales de catálogo no requieren delegar una segunda
+    # interpretación. Se vuelven a reconocer desde las palabras del titular.
+    if (version.edicion and orden["campos_imagen"] in (["aspecto"], ["zoom"], ["luz"])
+            and orden["tipos"] == ["imagen"]):
+        class RequiereModelo(Exception):
+            pass
+
+        def desconocida(*args):
+            raise RequiereModelo()
+
+        try:
+            local = pedido.analizar(None, version, ficha["conversacion"], privados, desconocida)
+        except RequiereModelo:
+            local = None
+        if local == orden:
+            if orden["campos_imagen"] == ["aspecto"]:
+                return version.motor.plan_local(ficha["ventana_ms"], orden["aspecto"])
+            turnos = [t["texto"] for t in ficha["conversacion"] if t["rol"] == "titular"]
+            camara = pedido.camara_local(turnos)
+            if camara and [camara[0]] == orden["campos_imagen"]:
+                return version.motor.plan_local(ficha["ventana_ms"], [], camara=camara)
+    return codex.ejecutar(version.motor, ficha, orden)
+
+
 def _editar(db, api, fila, config):
     version = _origen(db, fila)
     orden = json.loads(fila["orden"])
     ficha = pedido.para_codex(version, orden)
     ficha["conversacion"] = json.loads(fila["historial"])
-    plan = codex.ejecutar(version.motor, ficha, orden)
+    plan = _plan(version, ficha, orden, cambios.privados(api.cfg, config))
     correcciones.validar_plan(version, ficha, orden, plan)
     if plan["pregunta"]:
         raise pedido.Pregunta(plan["pregunta"])

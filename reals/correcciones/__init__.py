@@ -13,7 +13,19 @@ from . import codex
 
 AGENTES = Path(__file__).resolve().parents[2] / "agentes"
 # Solo módulos instalados y revisados localmente. Un texto nunca selecciona código.
-MOTORES = {"roblox-ia": "agentes.roblox-ia.reals.edicion"}
+MOTORES = {nombre: f"agentes.{nombre}.reals.edicion" for nombre in (
+    "roblox-ia", "historias-ia", "minecraft-ia", "anime-tech-ia", "ascii-ia",
+)}
+
+
+def originales():
+    for modulo in MOTORES.values():
+        yield from import_module(modulo).ORIGINALES
+
+
+def es_original(sha):
+    """Solo se muestra el botón para huellas inscritas en los motores locales."""
+    return any(v.sha == sha for v in originales())
 
 
 class NoDisponible(Exception):
@@ -36,6 +48,8 @@ class Version:
     fps: int
     visuales: list = field(default_factory=list)
     dialogos: list = field(default_factory=list)
+    # Edición del material fuente. Permanece igual al ramificar una revisión.
+    edicion: str = ""
 
     @property
     def fin(self):
@@ -43,7 +57,25 @@ class Version:
 
     @property
     def motor(self):
-        return import_module(MOTORES[self.agente])
+        if self.agente not in MOTORES:
+            raise NoDisponible("No hay motor para esa serie.")
+        modulo = import_module(MOTORES[self.agente])
+        return modulo.para_version(self) if hasattr(modulo, "para_version") else modulo
+
+    def _texto_local(self, tabla):
+        if not self.edicion or self.agente not in MOTORES:
+            return ""
+        textos = getattr(import_module(MOTORES[self.agente]), tabla, {})
+        return textos.get((self.episodio, self.edicion), "")
+
+    @property
+    def ejemplo(self):
+        """La sugerencia sigue al diseño fuente aunque se edite otra versión."""
+        return self._texto_local("EJEMPLOS")
+
+    @property
+    def opciones(self):
+        return self._texto_local("OPCIONES")
 
     @property
     def raiz(self):
@@ -81,15 +113,15 @@ def identificar(huella, anterior=None):
     """Vincula los envíos históricos y las correcciones sucesivas por sus bytes exactos."""
     if anterior:
         revision = Version(**json.loads(anterior))
-        originales = revision.motor.ORIGINALES
+        bases = revision.motor.ORIGINALES
         if (revision.sha != huella or revision.archivo != f"{revision.episodio}/v{revision.version:02}/telegram.mp4"
                 or not any(o.episodio == revision.episodio and o.version < revision.version
                            and o.agente == revision.agente and o.fps == revision.fps
-                           and o.fotogramas == revision.fotogramas for o in originales)):
+                           and o.fotogramas == revision.fotogramas and o.edicion == revision.edicion
+                           for o in bases)):
             raise NoDisponible("La versión guardada no coincide con el video.")
     else:
-        candidatas = [v for modulo in MOTORES.values() for v in import_module(modulo).ORIGINALES
-                      if v.sha == huella]
+        candidatas = [v for v in originales() if v.sha == huella]
         if len(candidatas) != 1:
             raise NoDisponible("Esta versión todavía no tiene un motor de correcciones asociado.")
         revision = candidatas[0]
@@ -229,8 +261,10 @@ def producir(version, pedido, plan):
             env[k] = os.environ[k]
     if os.getenv("REALS_RENDERER") == "cpu":
         env["REALS_RENDERER"] = "cpu"
+    modulo, trabajo = ("reals.correcciones.editar_serie", AGENTES.parent) if version.edicion else (
+        "reals.edicion", version.raiz.parent)
     proc = subprocess.run(
-        [sys.executable, "-B", "-m", "reals.edicion"], cwd=version.raiz.parent,
+        [sys.executable, "-B", "-m", modulo], cwd=trabajo,
         input=json.dumps(datos, ensure_ascii=False, allow_nan=False).encode(), env=env,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=14400, shell=False)
     if proc.returncode == 3:

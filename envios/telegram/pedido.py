@@ -1,7 +1,7 @@
 """El LLM interpreta el mensaje. El programa fija versión, tiempo y alcance permitido."""
 import re
 
-from . import alcance, modelo
+from . import alcance, modelo, pedido_series
 from reals.correcciones import ventana
 
 
@@ -21,6 +21,7 @@ EN_SEGUNDOS = re.compile(r"(?:^|\ba los\s+|\ben\s+|\bdel?\s+|\bal?\s+)"
 CUADRO = re.compile(r"\b(?:fotograma|cuadro|frame)\s*#?\s*(\d{1,8})\b(?!:)", re.I)
 PUNTUAL = re.compile(r"\b(?:s[oó]lo|únicamente|exclusivamente)\s+(?:(?:en|por)\s+)?"
                      r"(?:(?:el|ese|un|este)\s+)?(?:fotograma|cuadro|frame)\b", re.I)
+_MARCAS_SERIES = (MINUTO_RELOJ, RELOJ, MINUTO, UNIDADES, SEGUNDO, EN_SEGUNDOS, CUADRO)
 PLANO_ENTERO = re.compile(r"\b(?:todo (?:el|ese|este) plano|plano (?:entero|completo))\b", re.I)
 CITA = re.compile(r'''«[^»]+»|“[^”]+”|"[^"]+"|(?<!\w)'[^']+'(?!\w)''')
 SECRETO = re.compile(r"(?i)(?:\bsk[-_][a-z0-9_-]{8,}|\b\d{6,15}:[a-z0-9_-]{25,}|"
@@ -37,6 +38,8 @@ def limpio(texto, privados=(), maximo=1800):
 def referencias(texto, version):
     # Una hora o duración pronunciada por un personaje no indica dónde hacer el corte.
     texto = CITA.sub(" ", texto)
+    if getattr(version, "agente", "") in pedido_series.AGENTES:
+        texto = pedido_series.completar_segundos(texto)
 
     # Solo con la indicación «minuto» el punto separa minutos de segundos.
     # Una marca incompleta no debe caer en MINUTO y perder los segundos.
@@ -105,13 +108,19 @@ def validar(p, version, ficha, marcas, privados, indicaciones=()):
                        "podés decirlo sin indicar un minuto.")
     caras = p["caras"]
     cambios = p["aspecto"]
+    if ficha.get("agente") in pedido_series.AGENTES:
+        if not ficha["intervenciones"] and (ids or "voz" in tipos or "guion" in tipos):
+            raise Pregunta("Esta versión es instrumental. ¿Querés ajustar la música o la imagen?")
+        if "unas" in campos or "expresion" in campos:
+            raise Pregunta("Ese gesto no está disponible en esta serie. ¿Qué otro detalle querés ajustar?")
     if not isinstance(cambios, list) or bool(cambios) != ("aspecto" in campos):
         raise Pregunta("¿Qué objeto o personaje querés modificar y qué aspecto querés que tenga?")
     if cambios:
         catalogo = ficha.get("catalogo_aspecto", {})
         vistos = set()
         nombres = {k.split(".")[0] for k in catalogo if k.endswith(".pelo")}
-        mencionados = nombres & set(re.findall(r"\w+", alcance.normalizar(" ".join(indicaciones))))
+        palabras = set(re.findall(r"\w+", alcance.normalizar(" ".join(indicaciones))))
+        mencionados = nombres & palabras
         for cambio in cambios:
             if (not isinstance(cambio, dict) or set(cambio) != {"objetivo", "valor"}
                     or not isinstance(cambio["objetivo"], str) or not isinstance(cambio["valor"], str)
@@ -121,6 +130,9 @@ def validar(p, version, ficha, marcas, privados, indicaciones=()):
             if (cambio["objetivo"].endswith(".pelo") and mencionados
                     and cambio["objetivo"].split(".")[0] not in mencionados):
                 raise Pregunta("¿A qué personaje querés cambiarle el color del pelo?")
+            if (ficha.get("agente") in pedido_series.AGENTES
+                    and pedido_series.otro_personaje(cambio["objetivo"], catalogo, palabras)):
+                raise Pregunta("¿A qué personaje querés aplicar ese cambio?")
             vistos.add(cambio["objetivo"])
     if "unas" in campos:
         if not ficha.get("manicura"):
@@ -148,6 +160,10 @@ def validar(p, version, ficha, marcas, privados, indicaciones=()):
                     raise Pregunta("¿Querés cambiar un solo fotograma o un tramo completo?")
                 p["solo_cuadro"] = True
                 break
+            if ficha.get("agente") in pedido_series.AGENTES and referencias(texto, version):
+                if (CUADRO.search(texto) or pedido_series.CUADRO_RELOJ.search(texto)) and len(marcas) == 1:
+                    p["solo_cuadro"] = True
+                break
     inicio, fin = p["desde_ms"], p["hasta_ms"]
     if (inicio is not None and (type(inicio) is not int or not 0 <= inicio < version.fin)
             or fin is not None and (type(fin) is not int or inicio is None or not inicio < fin <= version.fin)
@@ -174,6 +190,10 @@ def validar(p, version, ficha, marcas, privados, indicaciones=()):
                     or lineas[i]["desde_ms"] >= (fin or inicio + 1) for i in ids))):
             raise Pregunta("¿Qué personaje y qué frase querés modificar? Podés indicar el intervalo o citar la frase.")
     return True
+
+
+def camara_local(indicaciones):
+    return pedido_series.camara(indicaciones, _MARCAS_SERIES)
 
 
 def analizar(config, version, historial, privados, interpretar=modelo.interpretar):
@@ -204,11 +224,27 @@ def analizar(config, version, historial, privados, interpretar=modelo.interpreta
     ficha = version.ficha()
     contexto = {"revision": ficha, "dialogo": historial, "referencias_ms": marcas,
                 "alcance_global": completo and not marcas}
-    aspecto = alcance.directo(indicaciones, ficha["catalogo_aspecto"])
+    camara = None
+    if ficha.get("agente") in pedido_series.AGENTES:
+        # Una cita literal puede ser parte del guion. Nunca borrarla para obtener una orden local.
+        if len(marcas) == 1 and pedido_series.intervalo_explicito(indicaciones[-1], _MARCAS_SERIES):
+            raise Pregunta("El inicio y el final coinciden. ¿Qué intervalo querés modificar?")
+        if len(marcas) == 2 and pedido_series.tiempos_separados(indicaciones[-1], _MARCAS_SERIES):
+            raise Pregunta("Veo dos instantes distintos. ¿Qué ajuste y qué intervalo querés aplicar primero?")
+        aspecto = None if turnos != indicaciones else pedido_series.directo(
+            indicaciones, ficha["catalogo_aspecto"], _MARCAS_SERIES)
+        if not aspecto and turnos == indicaciones:
+            camara = camara_local(indicaciones)
+    else:
+        aspecto = alcance.directo(indicaciones, ficha["catalogo_aspecto"])
     directa = modelo.manicura_directa(indicaciones) if ficha.get("manicura") else None
     if directa == "preguntar":
         raise Pregunta("¿Qué forma querés para las uñas de Sheyla en ese plano?")
-    if aspecto:
+    if camara:
+        p = dict(accion="editar", texto="Ajustar la imagen.", tipos=["imagen"],
+                 desde_ms=marcas[0] if marcas else None, hasta_ms=marcas[1] if len(marcas) == 2 else None,
+                 solo_cuadro=False, lineas=[], campos_imagen=[camara[0]], aspecto=[], caras=[], tono="")
+    elif aspecto:
         p = dict(accion="editar", texto="Ajustar el aspecto de la escena.", tipos=["imagen"],
                  desde_ms=marcas[0] if marcas else None, hasta_ms=marcas[1] if len(marcas) == 2 else None,
                  solo_cuadro=False, lineas=[], campos_imagen=["aspecto"], aspecto=aspecto, caras=[], tono="")
@@ -239,8 +275,21 @@ def analizar(config, version, historial, privados, interpretar=modelo.interpreta
             p["desde_ms"], p["hasta_ms"] = 0, version.fin
     if not validar(p, version, ficha, marcas, privados, indicaciones):
         return None
+    if camara:
+        campo, factor = camara
+        if campo == "zoom":
+            accion = "acercar la cámara" if factor > 1 else "alejar la cámara"
+        else:
+            accion = "subir la luz" if factor > 1 else "bajar la luz"
+        a, b = ventana(version, p)
+        tramo = (f"Solo en el fotograma {a * version.fps // 1000}" if p["solo_cuadro"] else
+                 "En todo el video" if [a, b] == [0, version.fin] else
+                 f"De {a//60000:02}:{a%60000/1000:06.3f} a {b//60000:02}:{b%60000/1000:06.3f}")
+        p["texto"] = f"{tramo}, {accion} un {round(abs(factor - 1) * 100)} %."
     if p["campos_imagen"] == ["aspecto"] and p["tipos"] == ["imagen"]:
         if alcance.aplicadas(p["aspecto"], version.visuales, ventana(version, p), version.fps):
+            if ficha.get("agente") in pedido_series.AGENTES:
+                raise Pregunta("Ese ajuste ya está aplicado en esta versión. ¿Qué querés cambiar ahora?")
             raise Pregunta("Ese aspecto ya está aplicado en esta versión. ¿Qué detalle querés cambiar ahora?")
         cuadro = p["desde_ms"] * version.fps // 1000 if p["solo_cuadro"] else None
         p["texto"] = alcance.explicacion(p["aspecto"], p["desde_ms"], p["hasta_ms"], version.fin, cuadro)

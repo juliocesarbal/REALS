@@ -43,8 +43,8 @@ class ProduccionLocal(unittest.TestCase):
 class MontajeLocal(unittest.TestCase):
     def test_todos_los_guiones_con_locucion(self):
         from reals.montaje import leer, validar, subtitulos
-        configuraciones = list(BASE.glob("*/produccion/*/montaje.json"))
-        self.assertGreaterEqual(len(configuraciones), 3)
+        configuraciones = list(BASE.glob("*/produccion/**/montaje.json"))
+        self.assertGreaterEqual(len(configuraciones), 7)
         for archivo in configuraciones:
             with self.subTest(archivo=archivo):
                 cfg = leer(archivo)
@@ -60,7 +60,7 @@ class MontajeLocal(unittest.TestCase):
                 for c in cortes:
                     self.assertGreaterEqual(c["inicio"] + 1e-6, fin)
                     self.assertGreater(c["hasta"], c["desde"])
-                    fin = c["inicio"] + c["hasta"] - c["desde"]
+                    fin = c["inicio"] + (c["hasta"] - c["desde"]) / c.get("velocidad", 1)
                 self.assertLessEqual(fin, d["duracion"])
 
     def test_no_acepta_acotaciones_ni_desajustes(self):

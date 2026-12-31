@@ -1,0 +1,58 @@
+"""Ejercicio reproducible de las validaciones editoriales sin operaciones externas."""
+from importlib import import_module
+
+from reals import correcciones
+from . import pedido
+
+
+def demostrar():
+    print("Simulación local · respuestas de ejemplo · sin claves, red, render ni envíos.")
+    motor = import_module(correcciones.MOTORES["roblox-ia"])
+    comedia, aula = motor.ORIGINALES
+    texto = "En el minuto 1, segundo 15 no me gustó esa parte."
+    pregunta = "¿Querés modificar el encuadre, la expresión de Sheyla o la frase que dice?"
+    historial = [{"rol": "titular", "texto": texto}]
+    vacio = dict(accion="preguntar", texto=pregunta, tipos=[], desde_ms=None, hasta_ms=None,
+                 solo_cuadro=False, lineas=[], campos_imagen=[], caras=[], tono="")
+    print("Titular ·", texto)
+    try:
+        pedido.analizar(None, comedia, historial, (), lambda *_: vacio)
+    except pedido.Pregunta as duda:
+        print("Asistente ·", duda)
+        historial.append({"rol": "asistente", "texto": str(duda)})
+    else:
+        raise ValueError("Faltó aclarar el alcance.")
+
+    instruccion = "Acercá la cámara un 8 % solo en ese plano de Sheyla."
+    historial.append({"rol": "titular", "texto": instruccion})
+    decision = dict(vacio, accion="editar", texto=instruccion, tipos=["imagen"], desde_ms=75000,
+                    campos_imagen=["zoom"])
+    orden = pedido.analizar(None, comedia, historial, (), lambda *_: decision)
+    ficha = pedido.para_codex(comedia, orden)
+    desde, hasta = ficha["ventana_ms"]
+    visual = dict(desde_ms=desde, hasta_ms=hasta, zoom=1.08, x=0, y=0, luz=1,
+                  personaje="ninguno", expresion="original", transicion_ms=180)
+    correcciones.validar_plan(comedia, ficha, orden, dict(pregunta="", visuales=[visual], dialogos=[]))
+    print("Titular ·", instruccion)
+    print(f"Plan válido · {comedia.titulo} V1 · cuadro {ficha['cuadro_indice_cero']} · plano {desde}–{hasta} ms.")
+
+    frase = next(x for x in ficha["intervenciones"] if x["id"] == 18)
+    casos = [("voz", "En 01:15, que Sheyla hable más tranquila.", frase["texto"], "tranquilo"),
+             ("guion", "En 01:15, que Sheyla diga «Ya casi termino, me quedan unos detalles».",
+              "Ya casi termino, me quedan unos detalles.", "original")]
+    for tipo, instruccion, linea, tono in casos:
+        decision = dict(decision, texto=instruccion, tipos=[tipo], lineas=[18], campos_imagen=[],
+                        tono=tono if tipo == "voz" else "")
+        historia = [{"rol": "titular", "texto": instruccion}]
+        orden = pedido.analizar(None, comedia, historia, (), lambda *_: decision)
+        ajuste = dict(id=18, texto=linea, tono=tono)
+        plan = dict(pregunta="", visuales=[], dialogos=[ajuste])
+        correcciones.validar_plan(comedia, ficha, orden, plan)
+        print(f"Plan de {tipo} válido · {frase['personaje']} · intervención 18 · {linea}")
+        print(f"  Codex → MCP de ElevenLabs · tono {tono} · toma simulada.")
+    try:
+        pedido.analizar(None, aula, historial[:1], (), lambda *_: vacio)
+    except pedido.Pregunta as duda:
+        print("Otra revisión ·", duda)
+    else:
+        raise ValueError("No se detectó la marca fuera de tiempo.")

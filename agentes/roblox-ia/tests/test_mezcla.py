@@ -122,6 +122,20 @@ class MontajeTest(unittest.TestCase):
                     mezcla.origen(dict(self.ficha, fuente=nombre), "fuente", "sha256")
                 huella.assert_not_called()
 
+    def test_pcm_opcional_se_valida_y_sustituye_el_audio_del_video(self):
+        pcm = self.out / "voces.wav"
+        pcm.write_bytes(b"audio")
+        ficha = dict(self.ficha, audio_pcm=pcm.name, sha256_pcm="0" * 64)
+        with self.assertRaisesRegex(ValueError, "audio_pcm"):
+            mezcla.mezclar(ficha)
+        self.pista.assert_not_called()
+        ficha["sha256_pcm"] = mezcla.huella(pcm)
+        self.pista.side_effect = RuntimeError("pista seleccionada")
+        with self.assertRaisesRegex(RuntimeError, "pista seleccionada"):
+            mezcla.mezclar(ficha)
+        self.pista.assert_called_once_with(pcm, 1000)
+        self.ff.assert_not_called()
+
     def test_rechaza_duracion_y_destino_antes_de_leer_pistas(self):
         self.pista.side_effect = AssertionError("Se intentó abrir una pista con datos de montaje inválidos")
         for cambio in (dict(fps=0), dict(fps=-10, fotogramas=-10), dict(fps=np.inf), dict(fps=np.nan),

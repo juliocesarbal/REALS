@@ -1,8 +1,22 @@
-# Roblox IA · Tareas de contenido en pausa
+# Roblox IA · Dos episodios entregados e investigación en pausa
 
 [Estado general](../../PENDIENTES.md) · [Guía del repositorio](../../guias/repositorio.md)
 
 **Cierre solicitado por Julio · 31 de diciembre de 2026 UTC.** Los tres equipos que estaban investigando se detuvieron. Este documento conserva sus consignas y el punto de reanudación. No quedan subagentes trabajando ni tareas de investigación programadas. El receptor local del bot permanece disponible para las decisiones de los dos chats.
+
+## Historia nueva
+
+Julio aprobó el [guion de Hablar con un humano](produccion/hablar-con-un-humano/guion.md) con el cierre «El que ya no responde es Julio». La [V1 terminada](produccion/hablar-con-un-humano/README.md) dura dos minutos. Los siete vendedores se reúnen frente al escritorio de Julio y la manicura de Sheyla se revela al minuto 1:20.
+
+- [x] Guardar 31 intervenciones con cinco voces, animar las diez escenas y comprobar las tres exportaciones. La [mezcla de Numbers](produccion/musica/hablar-con-un-humano-v1.md) conserva la pista de imagen del máster.
+- [x] Telegram confirmó los dos envíos privados de la V1 el 31 de diciembre de 2026 a las 05:26 UTC. El archivo enviado empieza por la huella `78ecc171e662`. Evitar duplicados.
+- [ ] En la primera consulta del historial, la decisión de Julio y la opinión de Cova figuraban pendientes. Consultar `python -B -m envios.telegram estado` desde la raíz para conocer el estado vigente. Los botones solo afectan la revisión.
+
+## Correcciones por Telegram · implementación local
+
+- [x] Conectar [el motor de correcciones](reals/edicion.py) con las dos copias entregadas y sus versiones posteriores. Validar los 5.389 cuadros y los 95 planos. La marca 01:15 de la comedia cae en la intervención 18 de Sheyla. La V4 termina antes de esa marca.
+- [x] Verificar desde Codex la conexión OAuth del MCP de ElevenLabs y recuperar en memoria una toma anterior de Sheyla. Coinciden la huella del MP3 original y las 33 palabras habladas. Las indicaciones de actuación se excluyen de los subtítulos.
+- [ ] Al activar el [asistente de correcciones](../../guias/correcciones.md) con la clave de OpenAI, comprobar el primer pedido real del titular. Revisar imagen, texto en pantalla, interpretación, sincronía, mezcla y acuses por separado. Las pruebas actuales simulan el pedido, la síntesis y la entrega. Se mantienen intactas las versiones enviadas.
 
 ## Entregas confirmadas
 
@@ -41,6 +55,6 @@ El conjunto principal tiene desarrollo en 46 de 50 TikToks, 50 de 50 Shorts y 50
 
 ## Decisiones que no requieren acción ahora
 
-La publicación automática, el funcionamiento nocturno y la conexión al VPS siguen aplazados. Las dos vías de TikTok se conservan como documentación. No hay autorización para que una aprobación o una opinión publique el reel. No se encargó producir otro episodio durante la pausa.
+La publicación automática, el funcionamiento nocturno y la conexión al VPS siguen aplazados. Las dos vías de TikTok se conservan como documentación. El encargo de la comedia de oficina dejó en pausa la investigación y cualquier publicación en redes.
 
 [Portada](README.md) · [Índice de guías](guias/README.md) · [Reglas del proyecto](AGENTS.md)

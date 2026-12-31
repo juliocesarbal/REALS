@@ -113,7 +113,10 @@ def mezclar(config,resultado=None):
     if not .3<duracion<=180:
         raise ValueError("Duración fuera del espacio de trabajo de reels.")
     n = round(duracion*RATE)
-    voz = pista(origen_mp4,n)
+    # Conserva los cortes anteriores y evita recodificar el AAC cuando se guarda
+    # el montaje PCM original del episodio junto con una huella independiente.
+    dialogo = origen(config,"audio_pcm","sha256_pcm") if "audio_pcm" in config else origen_mp4
+    voz = pista(dialogo,n)
     musica = pista(audio,n,"highpass=f=54,equalizer=f=230:t=q:w=1:g=-1.4,equalizer=f=2200:t=q:w=0.85:g=-2.5")
     env = niveles(n,config["envolvente_db"],config["silencios_s"])
     for t in config.get("golpes_s",[]):

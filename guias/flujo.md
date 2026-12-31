@@ -27,6 +27,8 @@ Cada línea define sus recursos. La elección de música, voces, personajes, mot
 
 Guardar un MP4 en `resultados/` no envía nada. Cuando la revisión esté autorizada y supere los controles de su agente, marcarla como `FINALIZADA` mediante `finalizar` inicia el envío automático. [El módulo común de Telegram](../envios/telegram/README.md) entrega la revisión al titular y copia el mensaje al segundo chat. Julio decide y el invitado puede opinar por separado.
 
+Para [corregir por Telegram](correcciones.md) una versión asociada a un motor, el titular responde al video en el chat privado. Cuando se resuelven las dudas se prepara una versión nueva. El motor genera y valida los archivos y el asistente conecta el resultado con `finalizar` una sola vez. Se mantienen las versiones y decisiones anteriores.
+
 Para comprobar el flujo desde la raíz sin usar la red, usá `--simular`. Este ejemplo necesita la copia local del piloto y no vuelve a enviar la V4.
 
 ```powershell

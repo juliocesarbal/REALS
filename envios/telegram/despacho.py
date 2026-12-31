@@ -39,7 +39,7 @@ def estado(huella):
         return _estado(db, cfg, huella)
 
 
-def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False):
+def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, destino_esperado=None):
     """Valida una versión final y la entrega a los chats configurados, una sola vez."""
     ruta = _archivo(agente, archivo)
     if not isinstance(titulo, str) or not titulo.strip():
@@ -60,6 +60,9 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False):
         return (f"Simulación local · {agente} · {campos['width']} × {campos['height']} · "
                 f"{campos['duration']} s · SHA-256 {huella} · sin envío.")
     cfg = bot.cargar()
+    if destino_esperado is not None and destino_esperado != (
+            int(cfg["token"].split(":", 1)[0]), cfg["chat"], cfg.get("invitado", {}).get("chat")):
+        raise ValueError("Cambió la configuración de destinatarios durante la edición.")
     privados = [cfg["token"], str(cfg["chat"])]
     if cfg.get("invitado"):
         privados.append(str(cfg["invitado"]["chat"]))
@@ -73,5 +76,7 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False):
             return f"Sin duplicar el envío · {huella[:12]} · {actual}."
         api = bot.API(cfg)
         identidad = api.comprobar()
+        if destino_esperado is not None and identidad != destino_esperado[0]:
+            raise ValueError("El bot de entrega no es el del pedido.")
         # enviar vuelve a verificar la huella y reserva la entrega en una transacción.
         return bot.enviar(db, api, identidad, ruta, encabezado, sha_esperado=huella)

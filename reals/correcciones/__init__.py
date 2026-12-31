@@ -1,0 +1,209 @@
+"""Contrato local entre conversación, Codex y motores. No conoce el bot ni sus chats."""
+from dataclasses import asdict, dataclass, field, replace
+from hashlib import file_digest
+from importlib import import_module
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+from . import codex
+
+AGENTES = Path(__file__).resolve().parents[2] / "agentes"
+# Solo módulos instalados y revisados localmente. Un texto nunca selecciona código.
+MOTORES = {"roblox-ia": "agentes.roblox-ia.reals.edicion"}
+
+
+class NoDisponible(Exception):
+    """Mensaje controlado, apto para enviar al titular."""
+
+
+@dataclass(frozen=True)
+class Version:
+    agente: str
+    episodio: str
+    titulo: str
+    version: int
+    sha: str
+    archivo: str
+    fotogramas: int
+    fps: int
+    visuales: list = field(default_factory=list)
+    dialogos: list = field(default_factory=list)
+
+    @property
+    def fin(self):
+        return (self.fotogramas * 1000 + self.fps - 1) // self.fps
+
+    @property
+    def motor(self):
+        return import_module(MOTORES[self.agente])
+
+    @property
+    def raiz(self):
+        return AGENTES / self.agente / "resultados"
+
+    def verificar(self):
+        ruta = self.raiz / self.archivo
+        if (not ruta.is_relative_to(self.raiz) or ".." in ruta.parts or ruta.suffix != ".mp4"
+                or ruta.resolve() != ruta or not ruta.is_file() or not 0 < ruta.stat().st_size <= 50_000_000):
+            raise NoDisponible("No encuentro la copia local de esa revisión. Comprobá sus archivos.")
+        with ruta.open("rb") as f:
+            if file_digest(f, "sha256").hexdigest() != self.sha:
+                raise NoDisponible("El video local cambió desde la entrega. Revisá la copia original.")
+        return ruta
+
+    def ficha(self):
+        intervenciones = self.motor.interpretacion.catalogo(self.episodio, self.dialogos)
+        tonos = {f["id"]: f["tono"] for f in self.dialogos}
+        for linea in intervenciones:
+            linea["tono"] = tonos.get(linea["id"], "original")
+        return {"agente": self.agente, "episodio": self.titulo, "version": self.version,
+                "duracion_ms": self.fin, "fps": self.fps, "fotogramas": self.fotogramas,
+                "intervenciones": intervenciones,
+                "personajes_visuales": list(self.motor.reencuadre.PERSONAJES[self.episodio]),
+                "expresiones": [x for x in self.motor.reencuadre.ESQUEMA["properties"]["expresion"]["enum"]
+                                if x != "original"],
+                "tonos_admitidos": list(self.motor.interpretacion.TONOS),
+                "capacidades": self.motor.CAPACIDADES}
+
+
+def identificar(huella, anterior=None):
+    """Vincula los envíos históricos y las correcciones sucesivas por sus bytes exactos."""
+    if anterior:
+        revision = Version(**json.loads(anterior))
+        originales = revision.motor.ORIGINALES
+        if (revision.sha != huella or revision.archivo != f"{revision.episodio}/v{revision.version:02}/telegram.mp4"
+                or not any(o.episodio == revision.episodio and o.version < revision.version
+                           and o.agente == revision.agente and o.fps == revision.fps
+                           and o.fotogramas == revision.fotogramas for o in originales)):
+            raise NoDisponible("La versión guardada no coincide con el video.")
+    else:
+        candidatas = [v for modulo in MOTORES.values() for v in import_module(modulo).ORIGINALES
+                      if v.sha == huella]
+        if len(candidatas) != 1:
+            raise NoDisponible("Esta versión todavía no tiene un motor de correcciones asociado.")
+        revision = candidatas[0]
+    revision.verificar()
+    return revision
+
+
+def ventana(version, pedido):
+    """El tiempo de Telegram está redondeado. Se usa el reloj del render y cuadros desde cero."""
+    inicio, fin = pedido["desde_ms"], pedido["hasta_ms"]
+    if inicio is None or "imagen" not in pedido["tipos"]:
+        return None
+    cuadro = inicio * version.fps // 1000
+    if pedido["solo_cuadro"]:
+        primero = (cuadro * 1000 + version.fps - 1) // version.fps
+        return [primero, primero + 1]
+    if fin is not None:
+        return [inicio, fin]
+    # El corte del guion puede caer entre cuadros. Respetar la imagen que sigue en pantalla.
+    return version.motor.plano(version.episodio, cuadro * 1000 // version.fps)
+
+
+def validar_plan(version, ficha, pedido, plan):
+    """Nunca aceptar rutas, código, destinatarios o cambios fuera del alcance interpretado."""
+    if not isinstance(plan, dict) or set(plan) != {"pregunta", "visuales", "dialogos"}:
+        raise ValueError("Formato de edición incorrecto.")
+    ajustes, lineas = plan["visuales"], plan["dialogos"]
+    if not isinstance(ajustes, list) or not isinstance(lineas, list) or not isinstance(plan["pregunta"], str):
+        raise ValueError("Plan incompleto.")
+    if plan["pregunta"]:
+        if ajustes or lineas or len(plan["pregunta"]) > 500:
+            raise ValueError("Pregunta con efectos.")
+        return
+    if (len(ajustes) > 8 or bool(ajustes) != ("imagen" in pedido["tipos"])
+            or not (lineas or ajustes) or len(lineas) != len(pedido["lineas"])):
+        raise ValueError("Se modificaron elementos inesperados.")
+    motor = version.motor
+    motor.reencuadre.validar(version.episodio, ajustes, version.fotogramas)
+    motor.interpretacion.validar(version.episodio, lineas)
+    cambios = set()
+    for ajuste in ajustes:
+        if [ajuste["desde_ms"], ajuste["hasta_ms"]] != ventana(version, pedido):
+            raise ValueError("El plano no coincide con la solicitud.")
+        for k, neutro in (("zoom", 1), ("x", 0), ("y", 0), ("luz", 1), ("expresion", "original")):
+            if ajuste[k] != neutro:
+                cambios.add(k)
+    if cambios != set(pedido["campos_imagen"]):
+        raise ValueError("El cambio visual no coincide con el alcance acordado.")
+    caras = [(a["personaje"], a["expresion"]) for a in ajustes if a["personaje"] != "ninguno"]
+    if sorted(caras) != sorted((c["personaje"], c["expresion"]) for c in pedido["caras"]):
+        raise ValueError("La expresión o el personaje no coincide con el pedido.")
+    textos = {fila["id"]: fila["texto"] for fila in ficha["intervenciones"]}
+    if {fila["id"] for fila in lineas} != set(pedido["lineas"]):
+        raise ValueError("Se alteraron otras intervenciones.")
+    if "guion" not in pedido["tipos"] and any(f["texto"] != textos[f["id"]] for f in lineas):
+        raise ValueError("El cambio de voz alteraría el guion.")
+    tonos = {fila["id"]: fila["tono"] for fila in version.dialogos}
+    if "voz" in pedido["tipos"] and any(f["tono"] != pedido["tono"] for f in lineas):
+        raise ValueError("La interpretación no coincide con el tono pedido.")
+    if "voz" not in pedido["tipos"] and any(f["tono"] != tonos.get(f["id"], "original") for f in lineas):
+        raise ValueError("El cambio de guion alteraría la interpretación.")
+    if lineas and any(f["texto"] == textos[f["id"]] and f["tono"] == tonos.get(f["id"], "original")
+                      for f in lineas):
+        raise ValueError("Una de las intervenciones no cambió.")
+
+
+def _reservar(version):
+    carpeta = version.raiz / version.episodio
+    if carpeta.resolve() != carpeta or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", version.episodio):
+        raise ValueError("Destino inválido.")
+    carpeta.mkdir(exist_ok=True)
+    usadas = [int(p.name[1:]) for p in carpeta.iterdir() if re.fullmatch(r"v[0-9]{2,8}", p.name)]
+    numero = max(version.version, *usadas) + 1 if usadas else version.version + 1
+    destino = carpeta / f"v{numero:02}"
+    destino.mkdir(mode=0o700)  # La reserva sobrevive incluso si se corta un render.
+    return numero, destino
+
+
+def producir(version, pedido, plan):
+    """El motor solo recibe el plan validado. La autenticación MCP pertenece a Codex."""
+    version.verificar()
+    validar_plan(version, version.ficha(), pedido, plan)
+    if plan["pregunta"]:
+        raise ValueError("Falta una aclaración.")
+    lineas = {f["id"]: f for f in version.dialogos + plan["dialogos"]}
+    ids = {f["id"] for f in plan["dialogos"]}
+    try:
+        version.motor.interpretacion.verificar_tomas(
+            version.episodio, list(lineas.values()), sintetizables=ids)
+    except ValueError:
+        raise NoDisponible("Hay una toma previa ausente o sin confirmar. Revisá el almacén de voces.") from None
+    numero, destino = _reservar(version)
+    nueva = replace(version, version=numero, visuales=version.visuales + plan["visuales"],
+                    dialogos=list(lineas.values()), sha="",
+                    archivo=f"{version.episodio}/v{numero:02}/telegram.mp4")
+    datos = {"version": asdict(nueva), "sintetizables": sorted(ids)}
+    env = codex.entorno()
+    for k in ("REALS_FFMPEG", "REALS_BROWSER", "CODEX_HOME"):
+        if os.getenv(k):
+            env[k] = os.environ[k]
+    if os.getenv("REALS_RENDERER") == "cpu":
+        env["REALS_RENDERER"] = "cpu"
+    proc = subprocess.run(
+        [sys.executable, "-B", "-m", "reals.edicion"], cwd=version.raiz.parent,
+        input=json.dumps(datos, ensure_ascii=False, allow_nan=False).encode(), env=env,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=14400, shell=False)
+    if proc.returncode == 3:
+        raise NoDisponible("La locución se detuvo. Revisá el MCP de ElevenLabs en Codex y las tomas reservadas "
+                           "antes de repetir.")
+    if proc.returncode == 4:
+        raise NoDisponible("Faltan recursos de la escena, el render o la mezcla. No solicité tomas nuevas.")
+    if proc.returncode != 0:
+        raise NoDisponible(f"No se completó la edición de V{numero}. Revisá el control local antes de repetir.")
+    control = destino / "control" / "exportacion.json"
+    if control.resolve() != control or control.stat().st_size > 65536:
+        raise ValueError("Control inválido.")
+    filas = json.loads(control.read_text("utf-8"))
+    huellas = [f["sha256"] for f in filas if f["archivo"] == "telegram.mp4"]
+    if len(huellas) != 1 or huellas[0] == version.sha:
+        raise NoDisponible("La corrección no produjo una nueva copia comprobada.")
+    nueva = replace(nueva, sha=huellas[0])
+    nueva.verificar()
+    version.verificar()
+    return nueva

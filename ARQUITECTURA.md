@@ -29,6 +29,28 @@ flowchart TD
 
 Las líneas discontinuas indican motores en diseño. El recorrido termina en la revisión privada. Una aprobación se vincula al contenido de esa versión y nunca activa una publicación en redes.
 
+## Del mensaje a la siguiente versión
+
+El [modo local de correcciones](guias/correcciones.md) se activa en el mismo receptor de Telegram. Los botones y sus permisos se conservan. La modalidad normal de `atender` sigue disponible. El titular inicia una edición con una respuesta al video.
+
+```mermaid
+flowchart TD
+    T["Telegram · respuesta del titular"] --> B["Receptor único · mensaje y huella de la revisión"]
+    B --> D["API de OpenAI · interpretar el cambio"]
+    D -->|Faltan datos| P["Pregunta privada"]
+    P -->|Aclaración del titular| B
+    D -->|Pedido claro| C["Codex CLI · plan de edición"]
+    C -->|Duda del editor| P
+    C --> V["Validar alcance, tiempo y versión"]
+    V -->|Necesita una toma nueva| M["Codex App Server · MCP de ElevenLabs"]
+    M --> E["Motor del episodio · nueva versión local"]
+    V -->|Imagen o tomas existentes| E
+    E --> Q["Control de imagen, sonido, tamaño y huella"]
+    Q -->|Superado| F["finalizar · revisión privada en Telegram"]
+```
+
+[envios/telegram](envios/telegram/README.md) conoce los chats y mantiene la conversación. [reals/correcciones](reals/correcciones/__init__.py) vincula la huella con un motor instalado, solicita el plan y valida sus límites. Cada agente implementa sus escenas, locución y exportación. Para incorporar otra línea, registrar el módulo local y sus versiones comprobadas, preparar su catálogo de intervenciones y planos y probar su contrato. El texto enviado al bot no elige módulos, rutas, programas ni destinatarios.
+
 ## Qué va en cada carpeta
 
 ```text

@@ -18,6 +18,10 @@ finalizar(agente, archivo, titulo)
 
 Guardar un archivo no activa la entrega. Para leer las respuestas a los botones, ejecutá `python -m envios.telegram atender` desde la raíz. Consultá el [procedimiento del bot](../guias/bot.md) para verificar los estados.
 
+## Correcciones desde Telegram
+
+[correcciones](correcciones/__init__.py) localiza la revisión por huella, calcula el cuadro visible, valida el plan de [Codex](correcciones/codex.py) y reserva una versión nueva. El motor de cada agente recibe únicamente sus datos de edición. Para la voz se utiliza el [MCP de ElevenLabs](correcciones/mcp_voz.py) mediante [Codex App Server](correcciones/servidor.py). Consultá la [guía de activación y recuperación](../guias/correcciones.md).
+
 ## Compatibilidad
 
 Desde la raíz siguen disponibles los comandos históricos de Telegram como `python -m reals.telegram` y `python -m reals.clave_telegram`, además del simulador `python -m reals.aprobacion`. También se conserva el acceso a los comandos de producción del [paquete de Roblox IA](../agentes/roblox-ia/reals/). Las líneas nuevas mantienen su propia entrada, sus dependencias y su directorio de ejecución.
@@ -28,6 +32,7 @@ Desde la raíz, ejecutar las pruebas comunes. Los ejemplos de generación, las d
 
 ```powershell
 python -B -m unittest discover -s reals/tests
+python -B -m envios.telegram atender --asistente --simular
 Push-Location -LiteralPath agentes/roblox-ia
 try {
     python -B -m unittest discover -s tests

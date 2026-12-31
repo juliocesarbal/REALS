@@ -1,0 +1,461 @@
+"""Del update al MP4 y de vuelta. Todo el transporte, la IA y la producción son locales simulados."""
+from contextlib import closing, redirect_stdout
+from dataclasses import replace
+from hashlib import sha256
+from importlib import import_module
+from io import StringIO
+import json
+from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
+import threading
+import unittest
+from unittest.mock import Mock, patch
+
+from envios.telegram import asistente, cambios, despacho, modelo, pedido, telegram
+from reals import correcciones
+from reals.correcciones import codex
+from reals.tests.test_telegram import BOT, CHAT, configuracion, mp4_con_metadatos
+
+MOTOR = import_module(correcciones.MOTORES["roblox-ia"])
+
+
+def orden(**kw):
+    return dict({"accion": "editar", "texto": "Aumentar el zoom en el plano de Sheyla un 8 %.",
+                 "tipos": ["imagen"], "desde_ms": 75000, "hasta_ms": None,
+                 "solo_cuadro": False, "lineas": [], "campos_imagen": ["zoom"], "caras": [], "tono": ""}, **kw)
+
+
+def ajuste(**kw):
+    return dict({"desde_ms": 72721, "hasta_ms": 76780, "zoom": 1.08, "x": 0, "y": 0, "luz": 1,
+                 "personaje": "ninguno", "expresion": "original", "transicion_ms": 120}, **kw)
+
+
+def plan():
+    return {"pregunta": "", "visuales": [ajuste()], "dialogos": []}
+
+
+def origen(id_mensaje):
+    return {"message_id": id_mensaje, "from": {"id": BOT, "is_bot": True},
+            "chat": {"id": CHAT, "type": "private"}}
+
+
+def evento(n=1, texto="A las 01:15 acercá la cámara un 8 %", respuesta=7):
+    mensaje = {"message_id": 100 + n, "from": {"id": CHAT, "is_bot": False},
+               "chat": {"id": CHAT, "type": "private"}, "text": texto}
+    if respuesta:
+        mensaje["reply_to_message"] = origen(respuesta)
+    return {"update_id": n, "message": mensaje}
+
+
+class Asistente(unittest.TestCase):
+    def setUp(self):
+        self.base = Path(self.enterContext(TemporaryDirectory())).resolve()
+        self.enterContext(patch.object(telegram, "directorio", return_value=self.base))
+        self.enterContext(patch.object(despacho, "AGENTES", self.base))
+        self.enterContext(patch.object(correcciones, "AGENTES", self.base))
+        self.enterContext(patch.object(MOTOR.interpretacion.eleven, "SALIDA", self.base / "voces"))
+        self.db = self.enterContext(closing(telegram.abrir()))
+        cambios.instalar(self.db)
+        self.cfg = configuracion()
+        self.cfg["invitado"] = dict(chat=CHAT+1, nombre="Luz", alias="Lu", autor="Fede")
+        self.config = modelo.Configuracion("privada-para-esta-prueba")
+        self.api = Mock(cfg=self.cfg, side_effect=self.transporte)
+        self.api.comprobar.return_value = BOT
+        self.enterContext(patch.object(telegram, "cargar", return_value=self.cfg))
+        self.enterContext(patch.object(telegram, "API", return_value=self.api))
+        self.analisis = self.enterContext(patch.object(modelo, "interpretar", return_value=orden()))
+        self.codex = self.enterContext(patch.object(codex, "ejecutar", return_value=plan()))
+        self.render = self.enterContext(patch.object(correcciones.subprocess, "run", side_effect=self.producir))
+        self.resultado, self.mensajes, self.llamadas = 500, [], []
+        self.falla = None
+        versiones = []
+        for i, v in enumerate(MOTOR.ORIGINALES):
+            p = v.raiz / v.archivo
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(mp4_con_metadatos(i))
+            version = replace(v, sha=sha256(p.read_bytes()).hexdigest())
+            versiones.append(version)
+            with self.db:
+                self.db.execute("""INSERT INTO entregas(llave,bot,chat,sha,titulo,mensaje,estado)
+                                VALUES(?,?,?,?,?,?,?)""", (str(i), BOT, CHAT, version.sha,
+                                "Nombre arbitrario\nNota privada", 7 + i, "aprobada" if i else "en espera"))
+        self.enterContext(patch.object(MOTOR, "ORIGINALES", tuple(versiones)))
+        self.v = versiones[0]
+
+    def transporte(self, metodo, datos, video=None):
+        self.llamadas.append(metodo)
+        if self.falla == metodo:
+            raise telegram.TelegramError("Sin respuesta")
+        if metodo == "getUpdates":
+            return self.novedades
+        if metodo == "sendMessage":
+            self.assertEqual(datos["chat_id"], CHAT)
+            self.assertTrue(datos["protect_content"])
+            self.mensajes.append(datos)
+            return origen(200 + len(self.mensajes))
+        if metodo == "getChat":
+            return {"id": CHAT+1, "type": "private"}
+        if metodo == "sendVideo":
+            self.resultado += 1
+            return dict(origen(self.resultado), video={"duration": 120}, reply_markup=datos["reply_markup"])
+        if metodo == "copyMessage":
+            self.assertEqual(datos["chat_id"], CHAT+1)
+            self.assertNotIn("Sheyla", datos["caption"])
+            return {"message_id": self.resultado+2000}
+        raise AssertionError(metodo)
+
+    def producir(self, args, **kwargs):
+        self.assertFalse(kwargs["shell"])
+        self.assertEqual(kwargs["cwd"], self.v.raiz.parent)
+        self.assertEqual(args[1:], ["-B", "-m", "reals.edicion"])
+        self.assertFalse(set(kwargs["env"]) & {"OPENAI_API_KEY", "REALS_TELEGRAM_TOKEN", "ELEVENLABS_API_KEY"})
+        datos = json.loads(kwargs["input"])
+        self.assertNotIn(self.config.clave, str(datos))
+        v = datos["version"]
+        ruta = self.v.raiz / v["archivo"]
+        self.assertFalse(ruta.exists())
+        ruta.write_bytes(mp4_con_metadatos(0) + bytes(v["version"]))
+        control = ruta.parent / "control" / "exportacion.json"
+        control.parent.mkdir()
+        control.write_text(json.dumps([{"archivo": ruta.name, "sha256": sha256(ruta.read_bytes()).hexdigest()}]))
+        return Mock(returncode=0)
+
+    def recibir(self, *eventos):
+        self.novedades = eventos
+        return telegram.consultar(self.db, self.api, BOT, asistente=self.config)
+
+    def procesar(self, edicion=False):
+        return asistente.procesar(self.db, self.api, BOT, self.config, edicion=edicion)
+
+    def ultimo(self):
+        return self.db.execute("SELECT * FROM cambios ORDER BY id DESC LIMIT 1").fetchone()
+
+    def test_aclarar_y_regenerar_sin_cambiar_decision_ni_opinion(self):
+        self.analisis.side_effect = [orden(accion="preguntar", texto="¿Qué cambio de cámara?", tipos=[]),
+                                     orden()]
+        self.recibir(evento(texto="En 01:15 hay que corregir la cámara."))
+        self.assertTrue(self.procesar())
+        self.assertEqual(self.ultimo()["estado"], "pregunta")
+        self.assertTrue(self.mensajes[0]["reply_markup"]["force_reply"])
+        self.assertFalse(self.procesar(True))
+        self.codex.assert_not_called()
+        self.recibir(evento(2, "Acercala un 8 %", respuesta=201))
+        self.procesar()
+        self.assertEqual(self.ultimo()["estado"], "en cola")
+        contexto = self.analisis.call_args.args[1]
+        self.assertEqual(len(contexto["dialogo"]), 3)
+        self.assertEqual(contexto["referencias_ms"], [75000])
+        for privado in (self.cfg["token"], str(CHAT), "Nota privada", "voz_id", self.config.clave):
+            self.assertNotIn(privado, str(contexto))
+        self.procesar(True)
+        self.assertEqual(self.ultimo()["estado"], "entregada")
+        self.assertEqual(self.codex.call_args.args[1]["cuadro_indice_cero"], 2250)
+        self.assertEqual(self.codex.call_args.args[1]["ventana_ms"], [72721, 76780])
+        self.assertEqual(self.llamadas.count("sendVideo"), 1)
+        self.assertEqual(self.llamadas.count("copyMessage"), 1)
+        self.assertEqual([x[0] for x in self.db.execute("SELECT estado FROM entregas ORDER BY mensaje")],
+                         ["en espera", "aprobada", "pendiente"])
+        self.assertEqual(self.db.execute("SELECT count(*) FROM decisiones").fetchone()[0], 0)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM votos").fetchone()[0], 0)
+        self.assertIsNone(self.ultimo()["historial"])
+        self.recibir(evento(3, "Otra respuesta vieja", 201))
+        self.procesar()
+        self.assertEqual(self.analisis.call_count, 2)
+
+    def test_siguiente_version_conserva_ajustes(self):
+        self.recibir(evento())
+        self.procesar()
+        self.procesar(True)
+        self.recibir(evento(2, "En 01:15 agregá luz", 501))
+        self.analisis.return_value = orden(texto="Agregá luz en el plano de 01:15", campos_imagen=["luz"])
+        self.codex.return_value = dict(plan(), visuales=[ajuste(luz=1.1, zoom=1)])
+        self.procesar()
+        self.procesar(True)
+        final = json.loads(self.ultimo()["resultado"])
+        self.assertEqual(final["version"], 3)
+        self.assertEqual(final["visuales"], [ajuste(), ajuste(luz=1.1, zoom=1)])
+        self.assertEqual(self.llamadas.count("copyMessage"), 2)
+        self.assertTrue((self.v.raiz / "hablar-con-un-humano/v02/telegram.mp4").is_file())
+        self.v.verificar()
+
+    def test_solo_el_titular_y_una_respuesta_autentica(self):
+        for n, cambio in enumerate((
+            {"from": {"id": CHAT+1, "is_bot": False}}, {"from": {"id": CHAT, "is_bot": True}},
+            {"chat": {"type": "group", "id": CHAT}}, {"chat": {"type": "private", "id": CHAT+1}},
+            {"forward_origin": {}}, {"via_bot": {}}, {"sender_chat": {}}, {"forward_date": 1},
+            {"reply_to_message": dict(origen(7), **{"from": {"id": BOT-1, "is_bot": True}})},
+            {"reply_to_message": dict(origen(7), chat={"id": CHAT+1, "type": "private"})},
+            {"reply_to_message": dict(origen(7), forward_origin={})}, {"text": None}), 1):
+            e = evento(n)
+            e["message"].update(cambio)
+            self.recibir(e)
+        self.assertIsNone(self.ultimo())
+        self.recibir(evento(15, respuesta=999), evento(16, respuesta=None))
+        while self.procesar():
+            pass
+        self.analisis.assert_not_called()
+        self.assertEqual(len(self.mensajes), 2)
+        self.assertTrue(all("Responder" in m["text"] for m in self.mensajes))
+
+    def test_cambios_deshabilitados_no_guardan_conversaciones(self):
+        self.novedades = [evento()]
+        telegram.consultar(self.db, self.api, BOT)
+        self.assertIsNone(self.ultimo())
+        self.assertEqual(self.llamadas, ["getUpdates"])
+
+    def test_mensaje_y_cursor_se_guardan_juntos(self):
+        self.db.execute("""CREATE TRIGGER fallo BEFORE INSERT ON cursor_bot BEGIN
+                        SELECT RAISE(ABORT,'prueba'); END""")
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.recibir(evento())
+        self.assertIsNone(self.ultimo())
+        self.db.execute("DROP TRIGGER fallo")
+        self.recibir(evento(), evento(), dict(evento(), update_id=3))
+        self.recibir(evento())
+        self.assertEqual(self.db.execute("SELECT desde FROM cursor_bot").fetchone()[0], 4)
+        self.assertTrue(self.procesar())
+        self.assertFalse(self.procesar())
+        self.procesar(True)
+        self.assertFalse(self.procesar(True))
+        self.assertEqual(self.render.call_count, 1)
+
+    def test_no_se_reenvia_si_falta_acuse_de_video_o_copia(self):
+        for n, (falla, esperado) in enumerate((("sendVideo", "sin confirmar"), ("copyMessage", "revisar copia")), 1):
+            with self.subTest(metodo=falla):
+                self.falla = falla
+                self.recibir(evento(n))
+                self.procesar()
+                self.procesar(True)
+                self.assertEqual(self.ultimo()["estado"], esperado)
+                cambios.recuperar(self.db, BOT, CHAT)
+                self.assertFalse(self.procesar(True))
+                self.assertEqual(self.llamadas.count("sendVideo"), n)
+        self.assertEqual(self.llamadas.count("copyMessage"), 1)
+
+    def test_marca_fuera_de_la_v4_y_ajuste_solo_del_cuadro(self):
+        self.recibir(evento(respuesta=8))
+        self.procesar()
+        self.assertEqual(self.ultimo()["estado"], "pregunta")
+        self.assertIn("59.633", self.mensajes[0]["text"])
+        self.analisis.assert_not_called()
+        self.recibir(evento(2, "Solo el fotograma de 00:34", 201))
+        self.analisis.return_value = orden(desde_ms=34000, solo_cuadro=True)
+        self.codex.return_value = dict(plan(), visuales=[ajuste(desde_ms=34000, hasta_ms=34001, transicion_ms=0)])
+        self.procesar()
+        self.procesar(True)
+        nueva = json.loads(self.ultimo()["resultado"])
+        self.assertEqual((nueva["version"], nueva["episodio"]), (5, "la-ultima-letra"))
+
+    def test_no_filtra_tokens_ni_enlaces_del_chat(self):
+        for n, texto in enumerate((self.config.clave, self.cfg["token"], str(CHAT), "sk-ejemplo-de-prueba",
+                                   "https://ejemplo.invalid", "x"*1801), 1):
+            self.recibir(evento(n, texto))
+            self.assertIsNone(self.ultimo()["historial"])
+            self.procesar()
+            self.assertNotIn(texto, self.mensajes[-1]["text"])
+        self.analisis.assert_not_called()
+
+    def test_codex_pregunta_y_no_genera(self):
+        self.codex.return_value = {"pregunta": "¿Qué encuadre?", "visuales": [], "dialogos": []}
+        self.recibir(evento())
+        self.procesar()
+        self.procesar(True)
+        self.assertEqual(self.ultimo()["estado"], "pregunta")
+        self.assertFalse(self.render.called)
+        self.recibir(evento(2, "/cancelar", 202))
+        self.procesar()
+        self.assertIn("Cancelé", self.mensajes[-1]["text"])
+        self.assertEqual(self.db.execute("SELECT estado FROM cambios WHERE id=1").fetchone()[0], "cancelado")
+
+    def test_cancelar_cola_antes_de_editar(self):
+        self.recibir(evento())
+        self.procesar()
+        self.recibir(evento(2, "/cancelar"))
+        self.procesar()
+        self.assertFalse(self.procesar(True))
+        self.codex.assert_not_called()
+
+    def test_cancelar_respondiendo_al_aviso_no_alcanza_un_pedido_posterior(self):
+        self.recibir(evento())
+        self.procesar()
+        self.recibir(evento(2, "/cancelar", 201))
+        self.procesar()
+        self.assertIn("Cancelé", self.mensajes[-1]["text"])
+        self.assertFalse(self.procesar(True))
+        self.codex.assert_not_called()
+        self.recibir(evento(3))
+        self.procesar()
+        self.recibir(evento(4, "/cancelar", 201))
+        self.procesar()
+        self.assertIn("No hay un pedido", self.mensajes[-1]["text"])
+        self.recibir(evento(5, "/estado", 203))
+        self.procesar()
+        self.assertIn("en cola", self.mensajes[-1]["text"])
+        self.assertTrue(self.procesar(True))
+        self.render.assert_called_once()
+
+    def test_cancelar_durante_analisis_no_resucita_el_pedido(self):
+        def cancelar(*args):
+            self.recibir(evento(2, "/cancelar"))
+            return orden()
+
+        self.analisis.side_effect = cancelar
+        self.recibir(evento())
+        self.procesar()
+        self.procesar()
+        self.assertFalse(self.procesar(True))
+        self.assertEqual(len(self.mensajes), 1)
+        self.assertEqual(self.db.execute("SELECT estado FROM cambios WHERE id=1").fetchone()[0], "cancelado")
+
+    def test_cancelar_mientras_se_recibe_el_acuse_del_bot(self):
+        def cancelar(metodo, datos, video=None):
+            if metodo == "sendMessage" and "reply_markup" in datos:
+                self.recibir(evento(2, "/cancelar"))
+            return self.transporte(metodo, datos, video)
+
+        self.api.side_effect = cancelar
+        self.analisis.return_value = orden(accion="preguntar", texto="¿Qué encuadre?")
+        self.recibir(evento())
+        self.procesar()
+        self.procesar()
+        self.assertIn("Cancelé", self.mensajes[-1]["text"])
+        self.assertEqual(self.db.execute("SELECT estado FROM cambios WHERE id=1").fetchone()[0], "cancelado")
+        self.recibir(evento(3))
+        self.assertEqual(self.ultimo()["estado"], "nuevo")
+
+    def test_reiniciar_con_otro_invitado_no_reutiliza_la_aclaracion(self):
+        self.analisis.return_value = orden(accion="preguntar", texto="¿Qué encuadre?")
+        self.recibir(evento())
+        self.procesar()
+        self.cfg["invitado"]["chat"] += 1
+        self.recibir(evento(2, "Más cerca", 201))
+        self.procesar()
+        self.assertEqual(self.ultimo()["estado"], "error")
+        self.assertIn("configuración", self.mensajes[-1]["text"])
+        self.analisis.assert_called_once()
+        self.assertFalse(self.procesar(True))
+
+    def test_consulta_de_estado_no_figura_como_pedido(self):
+        self.recibir(evento(1, "/estado"))
+        self.procesar()
+        self.assertEqual(self.mensajes[-1]["text"], "No hay pedidos recientes.")
+
+    def test_una_orden_vencida_no_arranca_el_render(self):
+        self.recibir(evento())
+        self.procesar()
+        with self.db:
+            self.db.execute("UPDATE cambios SET fecha=datetime('now','-2 days')")
+        self.assertFalse(self.procesar(True))
+        self.assertEqual(self.ultimo()["estado"], "vencido")
+
+    def test_dos_hilos_mantienen_operativa_la_conversacion(self):
+        trabajando, seguir, consulta, concluido = (threading.Event() for _ in range(4))
+
+        def montaje(*args, **kw):
+            trabajando.set()
+            seguir.wait(8)
+            return self.producir(*args, **kw)
+
+        def responder(metodo, datos, video=None):
+            respuesta = self.transporte(metodo, datos, video)
+            if metodo == "sendMessage" and "editando" in datos["text"]:
+                consulta.set()
+            if metodo == "copyMessage":
+                concluido.set()
+            return respuesta
+
+        self.render.side_effect = montaje
+        self.api.side_effect = responder
+        self.recibir(evento())
+        with asistente.trabajadores(self.db, self.api, BOT, self.config) as fallo:
+            try:
+                self.assertTrue(trabajando.wait(5))
+                self.recibir(evento(2, "/estado"))
+                self.assertTrue(consulta.wait(5))
+            finally:
+                seguir.set()
+            self.assertTrue(concluido.wait(5))
+            self.assertFalse(fallo.is_set())
+        self.assertEqual(self.db.execute("SELECT estado FROM cambios WHERE id=1").fetchone()[0], "entregada")
+
+    def test_voz_por_mcp_sin_clave_solo_ids_autorizados(self):
+        frase = self.v.ficha()["intervenciones"][18]["texto"]
+        instruccion = "En 01:15 que Sheyla hable más tranquila."
+        self.analisis.return_value = orden(tipos=["voz"], texto=instruccion, lineas=[18],
+                                           tono="tranquilo", campos_imagen=[])
+        self.codex.return_value = dict(plan(), visuales=[], dialogos=[dict(id=18, texto=frase, tono="tranquilo")])
+        self.recibir(evento(1, instruccion))
+        self.procesar()
+        self.procesar(True)
+        datos = json.loads(self.render.call_args.kwargs["input"])
+        self.assertEqual(datos["sintetizables"], [18])
+        self.assertEqual(set(datos), {"version", "sintetizables"})
+        self.assertEqual(self.ultimo()["estado"], "entregada")
+        # El render simulado no guardó la toma. Un cambio visual no puede volver a cobrarla.
+        self.analisis.return_value = orden()
+        self.codex.return_value = plan()
+        self.recibir(evento(3, respuesta=501))
+        self.procesar()
+        self.procesar(True)
+        self.assertEqual(self.ultimo()["estado"], "error")
+        self.render.assert_called_once()
+        self.assertIn("toma previa", self.mensajes[-1]["text"])
+
+    def test_reescritura_de_guion_sin_tiempo_con_frase_identificada(self):
+        frase = "Ya casi termino. Solo faltan un par de detalles."
+        texto = "Reemplazá la frase de Sheyla sobre limar los detalles por «" + frase + "»."
+        self.analisis.return_value = orden(tipos=["guion"], texto=texto, lineas=[18],
+                                           desde_ms=None, campos_imagen=[])
+        self.codex.return_value = dict(plan(), visuales=[], dialogos=[dict(id=18, texto=frase, tono="original")])
+        self.recibir(evento(1, texto))
+        self.procesar()
+        self.procesar(True)
+        self.assertEqual(self.ultimo()["estado"], "entregada")
+        self.assertEqual(json.loads(self.ultimo()["resultado"])["dialogos"][0]["texto"], frase)
+
+    def test_error_de_api_no_finaliza_receptor_ni_duplica(self):
+        self.analisis.side_effect = modelo.FalloModelo("No se pudo interpretar.")
+        self.recibir(evento())
+        self.procesar()
+        self.assertEqual(self.ultimo()["estado"], "error")
+        self.recibir(evento(2, "/estado", None))
+        self.assertTrue(self.procesar())
+        self.assertIn("error", self.mensajes[-1]["text"])
+        self.assertFalse(self.procesar(True))
+
+    def test_interrupcion_y_pregunta_sin_acuse(self):
+        self.recibir(evento())
+        cambios.tomar(self.db, BOT, CHAT, False)
+        cambios.recuperar(self.db, BOT, CHAT)
+        self.assertEqual(self.ultimo()["estado"], "interrumpido")
+        self.assertFalse(self.procesar())
+        self.recibir(evento(2))
+        self.falla = "sendMessage"
+        self.analisis.return_value = orden(accion="preguntar")
+        self.procesar()
+        self.assertEqual(self.ultimo()["estado"], "sin confirmar")
+        self.assertFalse(self.procesar())
+
+    def test_contenido_modificado_o_destino_distinto_impiden_salir(self):
+        self.recibir(evento())
+        self.procesar()
+        (self.v.raiz / self.v.archivo).write_bytes(b"cambiado")
+        self.procesar(True)
+        self.assertEqual(self.ultimo()["estado"], "error")
+        self.render.assert_not_called()
+        self.recibir(evento(2, respuesta=8))
+        self.cfg["invitado"]["chat"] += 2
+        self.procesar()
+        self.assertEqual(self.ultimo()["estado"], "error")
+        self.codex.assert_not_called()
+
+    def test_plan_codex_invalido_no_produce_y_no_imprime_dialogo(self):
+        self.codex.return_value = dict(plan(), comando="texto no confiable")
+        self.recibir(evento())
+        self.procesar()
+        with redirect_stdout(StringIO()) as consola:
+            self.procesar(True)
+        self.assertNotIn("texto no confiable", consola.getvalue())
+        self.render.assert_not_called()
+        self.assertEqual(self.ultimo()["estado"], "error")

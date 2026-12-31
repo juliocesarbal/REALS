@@ -11,7 +11,7 @@ import sqlite3
 import struct
 import sys
 import time
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, nullcontext
 
 from .clave_telegram import cargar, directorio
 from . import opinion
@@ -21,7 +21,7 @@ ACCIONES = {"a": ("✅ Aprobar", "aprobada"), "e": ("⏸ En espera", "en espera"
             "d": ("❌ Denegar", "denegada")}
 FINALES = ("aprobada", "denegada")
 METODOS = {"getMe", "getWebhookInfo", "getChat", "sendVideo", "copyMessage", "getUpdates",
-           "editMessageCaption", "answerCallbackQuery"}
+           "editMessageCaption", "answerCallbackQuery", "sendMessage"}
 
 
 class TelegramError(Exception):
@@ -271,13 +271,15 @@ def reflejar(db,api,bot):
     opinion.reflejar(db,api,bot)
 
 
-def consultar(db,api,bot,espera=0):
+def consultar(db,api,bot,espera=0,*,asistente=None):
     ultimo = db.execute("SELECT desde FROM cursor_bot WHERE bot=?",(bot,)).fetchone()
     peticion = {'timeout':espera,'allowed_updates':['callback_query','message'],'limit':60}
     if ultimo:
         peticion['offset']=ultimo['desde']
     actualizaciones = api('getUpdates',peticion)
     for u in actualizaciones:
+        if ultimo and u["update_id"] < ultimo["desde"]:
+            continue
         q = u.get('callback_query') or {}
         if q.get('id'):
             es_opinion = (q.get('data') or '').startswith('o1:')
@@ -290,7 +292,12 @@ def consultar(db,api,bot,espera=0):
                 except TelegramError:
                     pass
         with db:
-            db.execute("INSERT OR REPLACE INTO cursor_bot(bot,desde) VALUES(?,?)",(bot,u['update_id']+1))
+            if asistente is not None and "message" in u:
+                from . import cambios
+                db.execute("BEGIN IMMEDIATE")
+                cambios.recibir(db,bot,api.cfg,u,asistente)
+            db.execute("""INSERT INTO cursor_bot(bot,desde) VALUES(?,?) ON CONFLICT(bot)
+                          DO UPDATE SET desde=max(desde,excluded.desde)""",(bot,u['update_id']+1))
     reflejar(db,api,bot)
     return len(actualizaciones)
 
@@ -320,14 +327,23 @@ def receptor_unico():
         yield
 
 
-def atender(db,api,bot,segundos):
-    with receptor_unico():
+def atender(db,api,bot,segundos,*,asistente=None):
+    tareas = nullcontext()
+    if asistente is not None:
+        from .asistente import trabajadores
+        tareas = trabajadores(db,api,bot,asistente)
+    with receptor_unico(), tareas as fallo:
         fin = time.monotonic()+segundos if segundos else None
         print("Escuchando las decisiones del chat configurado.",flush=True)
+        if asistente is not None:
+            print("Correcciones del titular habilitadas. Los pedidos claros inician la edición.",flush=True)
         errores = 0
         while fin is None or time.monotonic()<fin:
+            if fallo is not None and fallo.is_set():
+                raise ValueError("Revisá el estado local del asistente antes de reiniciar.")
             try:
-                consultar(db,api,bot,25 if fin is None else min(25,max(0,int(fin-time.monotonic()))))
+                consultar(db,api,bot,25 if fin is None else min(25,max(0,int(fin-time.monotonic()))),
+                          asistente=asistente)
                 errores = 0
             except TelegramError as exc:
                 if exc.rechazo or errores>=7:
@@ -358,6 +374,8 @@ def main():
     en.add_argument('--titulo',required=True)
     at = sub.add_parser('atender')
     at.add_argument('--segundos',type=int,default=0,help='0 mantiene el proceso hasta Ctrl+C')
+    at.add_argument('--asistente',action='store_true',help='Interpretar correcciones privadas y procesarlas con Codex.')
+    at.add_argument('--simular',action='store_true',help='Demostración local sin credenciales, red ni render.')
     a = p.parse_args()
     if os.name!='nt':
         os.umask(0o077)
@@ -365,6 +383,15 @@ def main():
         from .despacho import finalizar
         print(finalizar(a.agente,a.archivo,a.titulo,sha_esperado=a.sha256,simular=a.simular))
         return
+    asistente = None
+    if a.accion=='atender':
+        if a.simular:
+            from .simulacion import demostrar
+            demostrar()
+            return
+        if a.asistente:
+            from .modelo import configurar
+            asistente = configurar()
     cfg = cargar()
     api = API(cfg)
     with closing(abrir()) as db:
@@ -378,6 +405,11 @@ def main():
                                        (fila["llave"],cfg["invitado"]["chat"])).fetchone()
                     if extra:
                         print(f"  Opinión independiente · {extra['estado']}"+(" · revisar menú" if extra['visible']!=1 else ""))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cambios'").fetchone():
+                from .cambios import resumen
+                pedidos = resumen(db,int(cfg["token"].split(":",1)[0]),cfg["chat"])
+                if pedidos:
+                    print(pedidos)
             return
         bot = api.comprobar()
         if a.accion=='comprobar':
@@ -393,7 +425,7 @@ def main():
         elif a.accion=='enviar':
             print(enviar(db,api,bot,a.archivo,a.titulo))
         else:
-            atender(db,api,bot,a.segundos)
+            atender(db,api,bot,a.segundos,asistente=asistente)
 
 
 def cli():

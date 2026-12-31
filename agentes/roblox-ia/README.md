@@ -2,7 +2,9 @@
 
 [Inicio de REALS](../../README.md) · [Flujo de este agente](guias/flujo.md) · [Recursos](recursos/README.md) · [Resultados](resultados/README.md)
 
-**Piloto terminado · investigación en pausa.** La referencia creativa elegida es **La última letra · V4 con Numbers**. Julio recibió el video y confirmó que a Cova también le llegó. Las tareas abiertas y el punto de reanudación están en [Pendientes y responsables](PENDIENTES.md).
+**Dos episodios terminados · investigación en pausa.** El más reciente es [Hablar con un humano](produccion/hablar-con-un-humano/README.md), la comedia de Julio, Sheyla y los vendedores de Sofía. [Ver la V1 completa](resultados/hablar-con-un-humano/v01/revision.mp4) · [Sin música](resultados/hablar-con-un-humano/v01/voz-efectos.mp4) · [Pendientes y responsables](PENDIENTES.md).
+
+Julio eligió **La última letra · V4 con Numbers** como referencia creativa para la serie.
 
 En el equipo de producción · [Ver V4 con música](resultados/La-ultima-letra-V4-Numbers.mp4) · [Base V4 sin fondo](resultados/La-ultima-letra-V4.mp4) · [Abrir el visor local](index.html) · [Guía de la serie](guias/guia-serie.md)
 
@@ -11,9 +13,11 @@ En el equipo de producción · [Ver V4 con música](resultados/La-ultima-letra-V
 | Trabajo | Documento |
 |---|---|
 | Decisiones editoriales, sonido, ritmo y entrega | [Guía de la serie](guias/guia-serie.md) |
+| Comedia de oficina, siete vendedores y el giro de la manicura | [Hablar con un humano](produccion/hablar-con-un-humano/README.md) · [Ficha de mezcla](produccion/musica/hablar-con-un-humano-v1.md) |
 | Guion, voces, personajes, animación y costes del piloto | [Producción de La última letra](produccion/la-ultima-letra/README.md) |
 | Música aportada por Julio y tiempos de la mezcla | [Ficha de Numbers](produccion/musica/numbers-v4.md) · [Otras versiones](produccion/musica/README.md) |
 | Aprobación de Julio y opinión independiente de Cova | [Envíos comunes](../../envios/telegram/README.md) · [Bot privado](../../guias/bot.md) |
+| Corregir un fotograma, una frase o el tono de un personaje | [Pedidos por Telegram y voz por MCP](../../guias/correcciones.md) · [Motor de correcciones](reals/edicion.py) |
 | Muestra por plataforma e idioma | [184 fichas en Markdown](fichas/README.md) · [Criterios](investigacion/README.md) |
 | Historias repetidas, alcance y comparación de cuentas | [Patrones](investigacion/patrones.md) · [Perfiles](investigacion/cuentas/README.md) |
 | Tutorial y métodos de producción | [Video 667FvENLJYs](guias/tutorial-667FvENLJYs.md) · [Cómo se hacen](guias/como-se-hacen.md) |

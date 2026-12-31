@@ -4,7 +4,8 @@
 
 | Uso | Registro | Audio | Estado |
 |---|---|---|---|
-| Mezcla actual | [V4 · Numbers](numbers-v4.md) | [MP4 de revisión](../../resultados/La-ultima-letra-V4-Numbers.mp4) · [Base V4 sin música](../../resultados/La-ultima-letra-V4.mp4) | Entregada por Telegram para revisión privada |
+| Hablar con un humano | [V1 · Numbers](hablar-con-un-humano-v1.md) | [MP4 de revisión](../../resultados/hablar-con-un-humano/v01/revision.mp4) · [Base sin música](../../resultados/hablar-con-un-humano/v01/voz-efectos.mp4) | Telegram confirmó las dos entregas privadas |
+| La última letra | [V4 · Numbers](numbers-v4.md) | [MP4 de revisión](../../resultados/La-ultima-letra-V4-Numbers.mp4) · [Base V4 sin música](../../resultados/La-ultima-letra-V4.mp4) | Referencia del piloto, entregada en privado |
 | Base del episodio | [V1 · solo voz y efectos](../../resultados/La-ultima-letra.mp4) | [Voces elegidas](../la-ultima-letra/locucion.json) | Conservada para comparar y mezclar |
 | Prueba de piano y cuerdas | [V2 · Dos golpes, tres respuestas](dos-golpes-tres-respuestas.md) | [MP3](../../resultados/musica/Dos-golpes-tres-respuestas.mp3) | Sin seleccionar |
 | Prueba de marimba y bajo | [V3 · Secreto a voces](secreto-a-voces.md) | [MP3](../../resultados/musica/Secreto-a-voces.mp3) · [Bucle WAV](../../resultados/musica/Secreto-a-voces-bucle.wav) | Sin seleccionar |

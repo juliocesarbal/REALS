@@ -1,4 +1,6 @@
-# Locución de guiones nuevos con ElevenLabs
+# Locución con ElevenLabs
+
+**Las [correcciones desde Telegram](../../../guias/correcciones.md) utilizan el MCP de ElevenLabs conectado a Codex por OAuth.** El bot no necesita una clave de ElevenLabs. Los comandos de API directa de esta guía quedan como herramienta manual independiente para guiones nuevos.
 
 > El piloto quedó terminado con dos voces y cinco tomas seleccionadas. Ver el [registro de producción y créditos](../produccion/la-ultima-letra/README.md). No hay generaciones en curso.
 
@@ -9,7 +11,7 @@ Consultado el 31 de diciembre de 2026. El [adaptador](../reals/eleven.py) usa la
 ## Qué se paga
 
 - **ElevenCreative MCP** autoriza por OAuth y descuenta créditos del espacio conectado según las condiciones de la aplicación. El descuento del 50 % de la captura indica elegibilidad, canal y vencimiento. Confirmá el importe en el historial del espacio. El proveedor indica un máximo de 1.000 generaciones por usuario en 24 horas móviles para Go, Starter y Creator, independiente del saldo. La API estándar de TTS queda fuera de ese límite concreto. [Condiciones de MCP](https://elevenlabs.io/docs/eleven-creative/mcp).
-- **ElevenAPI directa** usa [autenticación propia con `xi-api-key`](https://elevenlabs.io/docs/api-reference/authentication). La conexión de Codex por MCP y la suscripción de ChatGPT dejan pendiente esa credencial para el proceso del VPS. El [tarifario de API](https://elevenlabs.io/pricing/api) publica USD 0,08 por 1.000 caracteres para los tres modelos admitidos aquí. El plan cuenta los caracteres de la indicación, incluidos espacios y etiquetas. Como referencia, 500 caracteres darían USD 0,04. El cobro depende de la cuenta, la voz y las condiciones vigentes. El cálculo local omite promociones, saldo, impuestos y recargos.
+- **ElevenAPI directa** usa [autenticación propia con `xi-api-key`](https://elevenlabs.io/docs/api-reference/authentication) para el adaptador manual. El [tarifario de API](https://elevenlabs.io/pricing/api) publica USD 0,08 por 1.000 caracteres para los tres modelos admitidos aquí. El plan cuenta los caracteres de la indicación, incluidos espacios y etiquetas. Como referencia, 500 caracteres darían USD 0,04. El cobro depende de la cuenta, la voz y las condiciones vigentes. El cálculo local omite promociones, saldo, impuestos y recargos.
 - El [catálogo de modelos](https://elevenlabs.io/docs/overview/models) y la [ruta con tiempos](https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps) permiten verificar `model_id` y capacidad de TTS mediante `GET /v1/models`. La lista local es una selección. Confirmá antes del primer envío que la voz, el modelo y el formato estén habilitados en ese espacio. Cada canal puede ofrecer modelos, controles y marcas de tiempo distintos. Aun con la misma voz, la duración y la interpretación pueden cambiar.
 
 | Modelo | Uso sugerido | Tope local por toma | Etiquetas de actuación |

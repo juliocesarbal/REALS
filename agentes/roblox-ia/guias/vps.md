@@ -2,6 +2,8 @@
 
 Esta guía se refiere a Roblox IA. Los ejemplos del motor se ejecutan dentro de `agentes/roblox-ia/` y los de gestión del repositorio desde la raíz de REALS. El paquete original se restaura con la [guía de recursos](../recursos/README.md).
 
+Para trasladar el [asistente de correcciones](../../../guias/correcciones.md) habrá que verificar el inicio de sesión de Codex y volver a conectar el MCP de ElevenLabs mediante OAuth en el usuario que vaya a ejecutar el receptor. La conexión se probó en el equipo local. Nunca copiar archivos de sesión, DPAPI ni enlaces de descarga como parte del repositorio. Evitar que dos equipos consuman las actualizaciones del mismo bot.
+
 ## Qué se midió localmente
 
 La nueva base V4 renderizó 1.789 cuadros a 1080 × 1920 en 89,7 s con aceleración gráfica en Windows. La prueba de los dos primeros segundos con SwiftShader y `--cpu` produjo 60 cuadros a 540 × 960 en 303,6 s bajo carga y afectó a otros procesos. Las resoluciones, duraciones y cargas fueron distintas. Estos tiempos alertan sobre el coste del render por software y no predicen el rendimiento del VPS.

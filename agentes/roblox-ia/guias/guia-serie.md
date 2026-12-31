@@ -31,6 +31,12 @@ El ejemplo usa 41 planos en un escenario. La duración de cada plano responde a 
 - **Volumen** · En la V4 la música resultó en −27,7 LUFS y la mezcla completa en −15,3 LUFS, con pico de −1,8 dBTP. El fondo se retira debajo de la pista narrativa. Los golpes a 37,55 y 37,90 s reciben tres respuestas a 40,14, 40,40 y 40,66 s. En otro guion se debe localizar su propio momento crítico.
 - **Control** · Ver el principio, el giro y el final en vertical. Escuchar la mezcla sin mirar la imagen. Repetir la lectura sin sonido. Comprobar que texto, mirada, manos, objetos y ritmo transmiten lo mismo.
 
+## Cómo se aplicó a una comedia de oficina
+
+En [Hablar con un humano](../produccion/hablar-con-un-humano/README.md) la consecuencia se ve antes de la explicación. Una vendedora llega preguntando si Julio es «el humano». El mapa del bot convierte el reclamo en una visita al escritorio. El plano general deja contar al equipo de siete, y el contraplano coloca a Julio entre los hombros de quienes le reclaman.
+
+El color y el sonido ayudan a reservar el giro. Primero se encuadra la cara de Sheyla con el cabello castaño y se oye un zumbido. Al minuto 1:20 la lima y las uñas explican a qué se refería con «limando unos detallitos». La música se retira para la respuesta final. [Escucha y marcas de la mezcla](../produccion/musica/hablar-con-un-humano-v1.md).
+
 ## Entrega privada
 
 Julio recibe el video con **Aprobar**, **En espera** y **Denegar**. Cova recibe la misma revisión con un saludo propio y las opciones **Me gustó**, **Haría cambios** y **No me convenció**. Puede cambiar su opinión y Julio la verá en su tarjeta. El [protocolo del bot](../../../guias/bot.md) distingue entrega, opinión y aprobación. Conservar el historial por versión.

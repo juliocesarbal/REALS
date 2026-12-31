@@ -5,6 +5,7 @@
 | Carpeta | Material |
 |---|---|
 | [la-ultima-letra](la-ultima-letra/README.md) | Guion, locución, tiempos, subtítulos y fichas de entrega |
+| [Hablar con un humano](hablar-con-un-humano/README.md) | Julio, Sheyla y siete vendedores de Sofía · V1 de 2 minutos entregada en privado · [Guion](hablar-con-un-humano/guion.md) |
 | [motor](motor/) | Personajes, utilería, cámara, marcador y tomas propios |
 | [musica](musica/README.md) | Procedencia de cada pista y decisiones de mezcla |
 | [Resultados locales](../resultados/README.md) | Exportaciones, pruebas y archivos de audio excluidos de Git |

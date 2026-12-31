@@ -14,6 +14,14 @@ python -m envios.telegram finalizar roblox-ia agentes/roblox-ia/resultados/La-ul
 
 Devuelve dimensiones, segundos redondeados y huella SHA-256. Esta ruta de prueba termina antes de leer las credenciales, abrir SQLite o contactar a Telegram. La V4 ya se entregó en su momento.
 
+## Responder con una corrección
+
+El titular puede responder al MP4 para ajustar una escena, el guion o la interpretación. En el modo `atender --asistente`, las dudas se resuelven en el chat antes de pasar el pedido a Codex. Las tomas nuevas usan el MCP de ElevenLabs conectado a Codex. La [guía de correcciones](../../guias/correcciones.md) explica cómo configurar y activar el receptor único, qué versiones admite y cómo evitar repeticiones.
+
+```powershell
+python -B -m envios.telegram atender --asistente --simular
+```
+
 ## Integrar un agente
 
 La siguiente función de ejemplo se ejecutaría desde la raíz del proyecto. El motor le pasa la ruta de una versión revisada y la huella que obtuvo al terminarla. Una llamada real a `finalizar` inicia el envío privado. Para verificar la integración sin contacto externo se puede pasar `simular=True`.
@@ -40,6 +48,10 @@ def cerrar_revision(agente, archivo, episodio, version, huella):
 |---|---|
 | [despacho.py](despacho.py) | Entrada común, comprobación del archivo, simulación y consulta previa para evitar duplicados. |
 | [telegram.py](telegram.py) | Conexión, titular, botones, reserva del envío y registro local. |
+| [cambios.py](cambios.py) | Respuestas del titular, vínculo con la revisión, cola, cancelación y recuperación. |
+| [modelo.py](modelo.py) y [pedido.py](pedido.py) | Lectura de la configuración de OpenAI, interpretación y validación de referencias. |
+| [asistente.py](asistente.py) | Preguntas, trabajo de edición y entrega después de los controles. |
+| [simulacion.py](simulacion.py) | Ejemplos de cambios sin credenciales ni acceso a servicios. |
 | [opinion.py](opinion.py) | Copia privada al invitado, saludo y opinión independiente. |
 | [clave_telegram.py](clave_telegram.py) | Acceso a la configuración local. Los valores quedan fuera de la carpeta. |
 | [__main__.py](__main__.py) | Entrada de consola para todo el proyecto. |

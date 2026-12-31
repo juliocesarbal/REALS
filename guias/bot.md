@@ -40,7 +40,11 @@ El 31 de diciembre de 2026 UTC, el titular pidió que el segundo destinatario re
 - Las pulsaciones de opinión y revisión usan claves de tarjeta, tablas y permisos distintos. Un voto negativo no revoca una aprobación. Ver el video, recibirlo o decir que gustó en otra conversación tampoco simula pulsaciones.
 - Si el titular recibió un archivo y el segundo envío fue rechazado expresamente, `python -m reals.telegram opinar HUELLA_COMPLETA --detalle "Título y versión"` permite repetir solo esa copia. No usarlo si el envío quedó incierto. Una copia ya confirmada se conserva.
 
-La marca de tiempo del registro está en UTC. Los dos estados finales son definitivos para esa huella. El receptor comprueba remitente, chat privado, bot emisor, ID del mensaje, acción y clave aleatoria de la tarjeta. Se descartan las pulsaciones inválidas. Una misma entrega no se duplica si se intenta enviar otra vez el mismo archivo al mismo destino. El receptor ignora conversaciones y adjuntos. La vista previa no otorga una licencia de música ni autoriza una publicación.
+La marca de tiempo del registro está en UTC. Los dos estados finales son definitivos para esa huella. El receptor comprueba remitente, chat privado, bot emisor, ID del mensaje, acción y clave aleatoria de la tarjeta. Se descartan las pulsaciones inválidas. Una misma entrega no se duplica si se intenta enviar otra vez el mismo archivo al mismo destino. La vista previa no otorga una licencia de música ni autoriza una publicación.
+
+## Pedidos de edición
+
+Por defecto, `atender` ignora conversaciones y adjuntos. [El modo con asistente](correcciones.md) acepta indicaciones del titular al responder a una revisión o a una aclaración. Las dudas y el progreso quedan en su chat. La nueva versión pasa por el mismo circuito de dos chats, con sus propias decisiones. El invitado conserva únicamente su menú de opinión.
 
 ## Uso en Windows
 
@@ -75,7 +79,7 @@ Get-CimInstance Win32_Process -Filter "ProcessId=$receptor" |
     Select-Object ProcessId, Name, CommandLine
 ```
 
-Solo si el proceso mostrado ejecuta `-m reals.telegram atender` para este proyecto y hay que interrumpirlo, usar `Stop-Process -Id $receptor`. No se instaló un servicio de arranque automático. Una desconexión larga puede perder eventos. Telegram [retiene las actualizaciones pendientes hasta 24 horas](https://core.telegram.org/bots/api#getting-updates).
+Solo si el proceso mostrado ejecuta `-m reals.telegram atender` o `-m envios.telegram atender` para este proyecto y hay que interrumpirlo, usar `Stop-Process -Id $receptor`. Antes de detener un asistente, comprobar que no haya ediciones o entregas en curso. No se instaló un servicio de arranque automático. Una desconexión larga puede perder eventos. Telegram [retiene las actualizaciones pendientes hasta 24 horas](https://core.telegram.org/bots/api#getting-updates).
 
 ## Enviar una revisión solicitada
 

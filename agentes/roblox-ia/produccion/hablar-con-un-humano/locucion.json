@@ -1,0 +1,1701 @@
+{
+ "titulo": "Hablar con un humano",
+ "duracion": 120,
+ "fps": 30,
+ "idioma": "es",
+ "proveedor": "ElevenLabs · ElevenCreative MCP",
+ "flujo": "65OELJAw0gczdoJDbVdl",
+ "creditos": 1737,
+ "tomas": {
+  "julio-1": {
+   "id": "K56kfNs65kJIiXze4PUx",
+   "voz": "Mateo Aragon - Warm, Clear and Polished",
+   "voz_id": "vPrtQbTwtAoP87VnQmID",
+   "modelo": "eleven_v4",
+   "duracion": 22.4,
+   "creditos": 208,
+   "indices": [
+    1,
+    3,
+    7,
+    10,
+    11,
+    13
+   ],
+   "actuacion": "[confused] ¿El qué?\n[pause] [cheerful] Buen día, equipo. Desde hoy, todos los reclamos van por el bot. Así ustedes se ahorran la caminata y yo, por fin, desayuno tranquilo.\n[pause] [uncertain] Capaz te está confirmando el reclamo.\n[pause] [dryly] Ya entendí, gracias.\n[pause] [urgent] Sheila, ¿me arreglás el bot de reclamos de Sofía? ¡Está repitiendo todo lo que le dicen!\n[pause] [worried] ¿Y a quién le llega eso?",
+   "elegida": true
+  },
+  "julio-2": {
+   "id": "g1BSAxkA5ePBrOPJL9Og",
+   "voz": "Mateo Aragon - Warm, Clear and Polished",
+   "voz_id": "vPrtQbTwtAoP87VnQmID",
+   "modelo": "eleven_v4",
+   "duracion": 22.56,
+   "creditos": 208,
+   "indices": [
+    1,
+    3,
+    7,
+    10,
+    11,
+    13
+   ],
+   "actuacion": "[confused] ¿El qué?\n[pause] [cheerful] Buen día, equipo. Desde hoy, todos los reclamos van por el bot. Así ustedes se ahorran la caminata y yo, por fin, desayuno tranquilo.\n[pause] [uncertain] Capaz te está confirmando el reclamo.\n[pause] [dryly] Ya entendí, gracias.\n[pause] [urgent] Sheila, ¿me arreglás el bot de reclamos de Sofía? ¡Está repitiendo todo lo que le dicen!\n[pause] [worried] ¿Y a quién le llega eso?",
+   "elegida": false
+  },
+  "julio2-1": {
+   "id": "0mMHS5dBB8l9q2V5TQkI",
+   "voz": "Mateo Aragon - Warm, Clear and Polished",
+   "voz_id": "vPrtQbTwtAoP87VnQmID",
+   "modelo": "eleven_v4",
+   "duracion": 18.16,
+   "creditos": 166.5,
+   "indices": [
+    14,
+    17,
+    19,
+    25,
+    26
+   ],
+   "actuacion": "[confident] Equipo, dice la especialista que toquen el botoncito de abajo.\n[pause] [nervous] ¡Está trabajando, pues! Mirá, te la pongo en altavoz. ¿Sheila? ¿Cómo vamos?\n[pause] [relieved] ¿Ven? Ya le está metiendo mano.\n[pause] [fearful] Muchachos… la foto es de las cajas.\n[pause] [panicked, shouting] ¡De las cajas, pues! ¡A mí no!",
+   "elegida": false
+  },
+  "julio2-2": {
+   "id": "s1HINDKXqolaQgXkJy85",
+   "voz": "Mateo Aragon - Warm, Clear and Polished",
+   "voz_id": "vPrtQbTwtAoP87VnQmID",
+   "modelo": "eleven_v4",
+   "duracion": 18.24,
+   "creditos": 166.5,
+   "indices": [
+    14,
+    17,
+    19,
+    25,
+    26
+   ],
+   "actuacion": "[confident] Equipo, dice la especialista que toquen el botoncito de abajo.\n[pause] [nervous] ¡Está trabajando, pues! Mirá, te la pongo en altavoz. ¿Sheila? ¿Cómo vamos?\n[pause] [relieved] ¿Ven? Ya le está metiendo mano.\n[pause] [fearful] Muchachos… la foto es de las cajas.\n[pause] [panicked, shouting] ¡De las cajas, pues! ¡A mí no!",
+   "elegida": true
+  },
+  "sheila-1": {
+   "id": "Sn3TnQp364jz0nI2YpL0",
+   "voz": "Sofi - Engaging, Trustworthy and Rich",
+   "voz_id": "vqoh9orw2tmOS3mY7D2p",
+   "modelo": "eleven_v4",
+   "duracion": 15.44,
+   "creditos": 147,
+   "indices": [
+    12,
+    18,
+    21,
+    27,
+    29
+   ],
+   "actuacion": "[casual] Sí, Julio, ahorita lo arreglo. Mientras tanto, deciles que toquen Hablar con un humano.\n[pause] [relaxed] Ya saqué todo lo viejo. Estoy limando unos detallitos nomás.\n[pause] [sweetly] Cuadraditas, porfa.\n[pause] [curious] ¿Julio? ¿Aló? ¿Ya responde?\n[pause] [relieved] ¡Ay, qué bueno!",
+   "elegida": true
+  },
+  "sheila-2": {
+   "id": "J3WdmXTtHwgEgUJEOXOY",
+   "voz": "Sofi - Engaging, Trustworthy and Rich",
+   "voz_id": "vqoh9orw2tmOS3mY7D2p",
+   "modelo": "eleven_v4",
+   "duracion": 15.52,
+   "creditos": 147,
+   "indices": [
+    12,
+    18,
+    21,
+    27,
+    29
+   ],
+   "actuacion": "[casual] Sí, Julio, ahorita lo arreglo. Mientras tanto, deciles que toquen Hablar con un humano.\n[pause] [relaxed] Ya saqué todo lo viejo. Estoy limando unos detallitos nomás.\n[pause] [sweetly] Cuadraditas, porfa.\n[pause] [curious] ¿Julio? ¿Aló? ¿Ya responde?\n[pause] [relieved] ¡Ay, qué bueno!",
+   "elegida": false
+  },
+  "vendedora-1": {
+   "id": "SHKCqCD54pTYa5Dr7SPo",
+   "voz": "NATALIA - DOBLAJE VERSÁTIL",
+   "voz_id": "zJtOCbdQjTZt7YZtkRDP",
+   "modelo": "eleven_v4",
+   "duracion": 23.04,
+   "creditos": 236,
+   "indices": [
+    0,
+    2,
+    4,
+    5,
+    8,
+    16,
+    23,
+    28,
+    30
+   ],
+   "actuacion": "[confused] ¿Julio? ¿Vos sos el humano?\n[pause] [matter of fact] Toqué Hablar con un humano y me mandó a tu escritorio.\n[pause] [frustrated] Julio, a los demás ni les contesta. Escuchá esto.\n[pause] [serious] Me faltan dos cajas.\n[pause] [sarcastic] Julio no sabe lo que hace.\n[pause] [impatient] A ver, Julio. ¿Y qué está haciendo la especialista?\n[pause] [surprised] ¡Me respondió!\n[pause] [dryly] Sí. El bot ya responde.\n[pause] [deadpan] El que ya no responde es Julio.",
+   "elegida": true
+  },
+  "vendedora-2": {
+   "id": "JdZ2hZ8GQsKSNgC5WJAI",
+   "voz": "NATALIA - DOBLAJE VERSÁTIL",
+   "voz_id": "zJtOCbdQjTZt7YZtkRDP",
+   "modelo": "eleven_v4",
+   "duracion": 24.08,
+   "creditos": 236,
+   "indices": [
+    0,
+    2,
+    4,
+    5,
+    8,
+    16,
+    23,
+    28,
+    30
+   ],
+   "actuacion": "[confused] ¿Julio? ¿Vos sos el humano?\n[pause] [matter of fact] Toqué Hablar con un humano y me mandó a tu escritorio.\n[pause] [frustrated] Julio, a los demás ni les contesta. Escuchá esto.\n[pause] [serious] Me faltan dos cajas.\n[pause] [sarcastic] Julio no sabe lo que hace.\n[pause] [impatient] A ver, Julio. ¿Y qué está haciendo la especialista?\n[pause] [surprised] ¡Me respondió!\n[pause] [dryly] Sí. El bot ya responde.\n[pause] [deadpan] El que ya no responde es Julio.",
+   "elegida": false
+  },
+  "unas-1": {
+   "id": "GEwqgvC01MjUCPVrRuwj",
+   "voz": "Guadalupe - Wry and Expressive",
+   "voz_id": "4SvoAvHFF1wAZU7uCg9D",
+   "modelo": "eleven_v4",
+   "duracion": 4.96,
+   "creditos": 48,
+   "indices": [
+    20,
+    22
+   ],
+   "actuacion": "[warmly] ¿Cómo querés las puntas, linda?\n[pause] [amused] Más cuadradas ya no se puede, mi amor.",
+   "elegida": true
+  },
+  "unas-2": {
+   "id": "KQrgRfWtA83l3IfwZI0A",
+   "voz": "Guadalupe - Wry and Expressive",
+   "voz_id": "4SvoAvHFF1wAZU7uCg9D",
+   "modelo": "eleven_v4",
+   "duracion": 4.8,
+   "creditos": 48,
+   "indices": [
+    20,
+    22
+   ],
+   "actuacion": "[warmly] ¿Cómo querés las puntas, linda?\n[pause] [amused] Más cuadradas ya no se puede, mi amor.",
+   "elegida": false
+  },
+  "bot-1": {
+   "id": "2geoTqZnYakJD4cMLaAK",
+   "voz": "Danna - Calm & voice assistant",
+   "voz_id": "fQliGXtt7iUiCv49UhpV",
+   "modelo": "eleven_v4",
+   "duracion": 7.84,
+   "creditos": 63,
+   "indices": [
+    15,
+    24
+   ],
+   "actuacion": "[formal] Destino a tres metros. Ya casi llegaste.\n[pause] [friendly] Para completar tu reclamo, adjuntá una foto del problema.",
+   "elegida": true
+  },
+  "bot-2": {
+   "id": "9ny7hKB8PCj5dtx2lY0n",
+   "voz": "Danna - Calm & voice assistant",
+   "voz_id": "fQliGXtt7iUiCv49UhpV",
+   "modelo": "eleven_v4",
+   "duracion": 7.76,
+   "creditos": 63,
+   "indices": [
+    15,
+    24
+   ],
+   "actuacion": "[formal] Destino a tres metros. Ya casi llegaste.\n[pause] [friendly] Para completar tu reclamo, adjuntá una foto del problema.",
+   "elegida": false
+  }
+ },
+ "dialogos": [
+  {
+   "id": 0,
+   "speaker": "Vendedora",
+   "line": "¿Julio? ¿Vos sos el humano?",
+   "t": 0.16,
+   "file": "vendedora-1",
+   "start": 0.08,
+   "end": 2.04,
+   "words": [
+    [
+     "¿Julio?",
+     0.08,
+     0.8
+    ],
+    [
+     "¿Vos",
+     1.04,
+     1.28
+    ],
+    [
+     "sos",
+     1.32,
+     1.44
+    ],
+    [
+     "el",
+     1.52,
+     1.6
+    ],
+    [
+     "humano?",
+     1.68,
+     2.04
+    ]
+   ]
+  },
+  {
+   "id": 1,
+   "speaker": "Julio",
+   "line": "¿El qué?",
+   "t": 2.56,
+   "file": "julio-1",
+   "start": 0.069,
+   "end": 0.64,
+   "words": [
+    [
+     "¿El",
+     0.069,
+     0.24
+    ],
+    [
+     "qué?",
+     0.32,
+     0.64
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "speaker": "Vendedora",
+   "line": "Toqué «Hablar con un humano» y me mandó a tu escritorio.",
+   "t": 3.72,
+   "file": "vendedora-1",
+   "start": 3.12,
+   "end": 5.613,
+   "words": [
+    [
+     "Toqué",
+     3.12,
+     3.28
+    ],
+    [
+     "«Hablar",
+     3.307,
+     3.52
+    ],
+    [
+     "con",
+     3.6,
+     3.68
+    ],
+    [
+     "un",
+     3.72,
+     3.76
+    ],
+    [
+     "humano»",
+     3.84,
+     4.24
+    ],
+    [
+     "y",
+     4.32,
+     4.36
+    ],
+    [
+     "me",
+     4.4,
+     4.48
+    ],
+    [
+     "mandó",
+     4.56,
+     4.747
+    ],
+    [
+     "a",
+     4.773,
+     4.8
+    ],
+    [
+     "tu",
+     4.84,
+     4.88
+    ],
+    [
+     "escritorio.",
+     4.96,
+     5.613
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "speaker": "Julio",
+   "line": "Buen día, equipo. Desde hoy, todos los reclamos van por el bot. Así ustedes se ahorran la caminata y yo, por fin, desayuno tranquilo.",
+   "t": 8.76,
+   "file": "julio-1",
+   "start": 1.64,
+   "end": 9.6,
+   "words": [
+    [
+     "Buen",
+     1.64,
+     1.76
+    ],
+    [
+     "día,",
+     1.84,
+     2.053
+    ],
+    [
+     "equipo.",
+     2.107,
+     2.72
+    ],
+    [
+     "Desde",
+     2.88,
+     3.04
+    ],
+    [
+     "hoy,",
+     3.12,
+     3.52
+    ],
+    [
+     "todos",
+     3.68,
+     3.84
+    ],
+    [
+     "los",
+     3.92,
+     4
+    ],
+    [
+     "reclamos",
+     4.08,
+     4.48
+    ],
+    [
+     "van",
+     4.6,
+     4.72
+    ],
+    [
+     "por",
+     4.76,
+     4.8
+    ],
+    [
+     "el",
+     4.88,
+     4.92
+    ],
+    [
+     "bot.",
+     4.96,
+     5.52
+    ],
+    [
+     "Así",
+     5.6,
+     5.72
+    ],
+    [
+     "ustedes",
+     5.76,
+     6.08
+    ],
+    [
+     "se",
+     6.12,
+     6.16
+    ],
+    [
+     "ahorran",
+     6.2,
+     6.4
+    ],
+    [
+     "la",
+     6.48,
+     6.52
+    ],
+    [
+     "caminata",
+     6.56,
+     7.12
+    ],
+    [
+     "y",
+     7.2,
+     7.36
+    ],
+    [
+     "yo,",
+     7.44,
+     7.76
+    ],
+    [
+     "por",
+     7.88,
+     8
+    ],
+    [
+     "fin,",
+     8.08,
+     8.48
+    ],
+    [
+     "desayuno",
+     8.6,
+     9.04
+    ],
+    [
+     "tranquilo.",
+     9.12,
+     9.6
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "speaker": "Vendedora",
+   "line": "Julio, a los demás ni les contesta. Escuchá esto.",
+   "t": 20.12,
+   "file": "vendedora-1",
+   "start": 6.16,
+   "end": 9.32,
+   "words": [
+    [
+     "Julio,",
+     6.16,
+     6.6
+    ],
+    [
+     "a",
+     6.72,
+     6.76
+    ],
+    [
+     "los",
+     6.8,
+     6.88
+    ],
+    [
+     "demás",
+     7,
+     7.2
+    ],
+    [
+     "ni",
+     7.36,
+     7.44
+    ],
+    [
+     "les",
+     7.52,
+     7.68
+    ],
+    [
+     "contesta.",
+     7.84,
+     8.613
+    ],
+    [
+     "Escuchá",
+     8.667,
+     8.96
+    ],
+    [
+     "esto.",
+     9.04,
+     9.32
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "speaker": "Vendedora",
+   "line": "Me faltan dos cajas.",
+   "t": 23.74,
+   "file": "vendedora-1",
+   "start": 10.048,
+   "end": 11.56,
+   "words": [
+    [
+     "Me",
+     10.048,
+     10.08
+    ],
+    [
+     "faltan",
+     10.12,
+     10.56
+    ],
+    [
+     "dos",
+     10.64,
+     10.88
+    ],
+    [
+     "cajas.",
+     11,
+     11.56
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "speaker": "Bot",
+   "line": "Me faltan dos cajas.",
+   "t": 25.76,
+   "file": "vendedora-1",
+   "start": 10.048,
+   "end": 11.56,
+   "words": [
+    [
+     "Me",
+     10.048,
+     10.08
+    ],
+    [
+     "faltan",
+     10.12,
+     10.56
+    ],
+    [
+     "dos",
+     10.64,
+     10.88
+    ],
+    [
+     "cajas.",
+     11,
+     11.56
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "speaker": "Julio",
+   "line": "Capaz te está confirmando el reclamo.",
+   "t": 27.78,
+   "file": "julio-1",
+   "start": 10.743,
+   "end": 12.507,
+   "words": [
+    [
+     "Capaz",
+     10.743,
+     10.96
+    ],
+    [
+     "te",
+     11,
+     11.04
+    ],
+    [
+     "está",
+     11.12,
+     11.28
+    ],
+    [
+     "confirmando",
+     11.4,
+     11.76
+    ],
+    [
+     "el",
+     11.84,
+     11.88
+    ],
+    [
+     "reclamo.",
+     11.92,
+     12.507
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "speaker": "Vendedora",
+   "line": "Julio no sabe lo que hace.",
+   "t": 30.05,
+   "file": "vendedora-1",
+   "start": 12.08,
+   "end": 13.92,
+   "words": [
+    [
+     "Julio",
+     12.08,
+     12.32
+    ],
+    [
+     "no",
+     12.48,
+     12.72
+    ],
+    [
+     "sabe",
+     12.8,
+     13.04
+    ],
+    [
+     "lo",
+     13.12,
+     13.2
+    ],
+    [
+     "que",
+     13.28,
+     13.36
+    ],
+    [
+     "hace.",
+     13.44,
+     13.92
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "speaker": "Bot",
+   "line": "Julio no sabe lo que hace.",
+   "t": 32.3,
+   "file": "vendedora-1",
+   "start": 12.08,
+   "end": 13.92,
+   "words": [
+    [
+     "Julio",
+     12.08,
+     12.32
+    ],
+    [
+     "no",
+     12.48,
+     12.72
+    ],
+    [
+     "sabe",
+     12.8,
+     13.04
+    ],
+    [
+     "lo",
+     13.12,
+     13.2
+    ],
+    [
+     "que",
+     13.28,
+     13.36
+    ],
+    [
+     "hace.",
+     13.44,
+     13.92
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "speaker": "Julio",
+   "line": "Ya entendí, gracias.",
+   "t": 35.13,
+   "file": "julio-1",
+   "start": 13.6,
+   "end": 14.96,
+   "words": [
+    [
+     "Ya",
+     13.6,
+     13.68
+    ],
+    [
+     "entendí,",
+     13.76,
+     14.4
+    ],
+    [
+     "gracias.",
+     14.48,
+     14.96
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "speaker": "Julio",
+   "line": "Sheila, ¿me arreglás el bot de reclamos de Sofía? ¡Está repitiendo todo lo que le dicen!",
+   "t": 37.87,
+   "file": "julio-1",
+   "start": 15.6,
+   "end": 20.027,
+   "words": [
+    [
+     "Sheila,",
+     15.6,
+     16.08
+    ],
+    [
+     "¿me",
+     16.16,
+     16.24
+    ],
+    [
+     "arreglás",
+     16.28,
+     16.56
+    ],
+    [
+     "el",
+     16.64,
+     16.72
+    ],
+    [
+     "bot",
+     16.8,
+     16.88
+    ],
+    [
+     "de",
+     16.907,
+     16.933
+    ],
+    [
+     "reclamos",
+     16.96,
+     17.28
+    ],
+    [
+     "de",
+     17.32,
+     17.36
+    ],
+    [
+     "Sofía?",
+     17.44,
+     18.08
+    ],
+    [
+     "¡Está",
+     18.133,
+     18.28
+    ],
+    [
+     "repitiendo",
+     18.32,
+     18.8
+    ],
+    [
+     "todo",
+     18.96,
+     19.2
+    ],
+    [
+     "lo",
+     19.28,
+     19.32
+    ],
+    [
+     "que",
+     19.36,
+     19.44
+    ],
+    [
+     "le",
+     19.48,
+     19.52
+    ],
+    [
+     "dicen!",
+     19.6,
+     20.027
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "speaker": "Sheila",
+   "line": "Sí, Julio, ahorita lo arreglo. Mientras tanto, deciles que toquen «Hablar con un humano».",
+   "t": 43.24,
+   "file": "sheila-1",
+   "start": 0.16,
+   "end": 5.04,
+   "words": [
+    [
+     "Sí,",
+     0.16,
+     0.36
+    ],
+    [
+     "Julio,",
+     0.4,
+     0.96
+    ],
+    [
+     "ahorita",
+     1.04,
+     1.28
+    ],
+    [
+     "lo",
+     1.36,
+     1.4
+    ],
+    [
+     "arreglo.",
+     1.44,
+     2.08
+    ],
+    [
+     "Mientras",
+     2.187,
+     2.4
+    ],
+    [
+     "tanto,",
+     2.533,
+     2.96
+    ],
+    [
+     "deciles",
+     3.04,
+     3.36
+    ],
+    [
+     "que",
+     3.4,
+     3.44
+    ],
+    [
+     "toquen",
+     3.52,
+     3.92
+    ],
+    [
+     "«Hablar",
+     3.96,
+     4.24
+    ],
+    [
+     "con",
+     4.32,
+     4.48
+    ],
+    [
+     "un",
+     4.52,
+     4.56
+    ],
+    [
+     "humano».",
+     4.64,
+     5.04
+    ]
+   ]
+  },
+  {
+   "id": 13,
+   "speaker": "Julio",
+   "line": "¿Y a quién le llega eso?",
+   "t": 48.98,
+   "file": "julio-1",
+   "start": 20.88,
+   "end": 22.48,
+   "words": [
+    [
+     "¿Y",
+     20.88,
+     20.96
+    ],
+    [
+     "a",
+     21,
+     21.04
+    ],
+    [
+     "quién",
+     21.12,
+     21.28
+    ],
+    [
+     "le",
+     21.36,
+     21.44
+    ],
+    [
+     "llega",
+     21.52,
+     21.76
+    ],
+    [
+     "eso?",
+     21.96,
+     22.48
+    ]
+   ]
+  },
+  {
+   "id": 14,
+   "speaker": "Julio",
+   "line": "Equipo, dice la especialista que toquen el botoncito de abajo.",
+   "t": 52.47,
+   "file": "julio2-2",
+   "start": 0.206,
+   "end": 3.44,
+   "words": [
+    [
+     "Equipo,",
+     0.206,
+     0.72
+    ],
+    [
+     "dice",
+     0.8,
+     0.96
+    ],
+    [
+     "la",
+     1.04,
+     1.08
+    ],
+    [
+     "especialista",
+     1.12,
+     1.68
+    ],
+    [
+     "que",
+     1.76,
+     1.84
+    ],
+    [
+     "toquen",
+     2,
+     2.32
+    ],
+    [
+     "el",
+     2.36,
+     2.4
+    ],
+    [
+     "botoncito",
+     2.48,
+     2.96
+    ],
+    [
+     "de",
+     3,
+     3.04
+    ],
+    [
+     "abajo.",
+     3.2,
+     3.44
+    ]
+   ]
+  },
+  {
+   "id": 15,
+   "speaker": "Bot",
+   "line": "Destino a tres metros. Ya casi llegaste.",
+   "t": 56.51,
+   "file": "bot-1",
+   "start": 0.16,
+   "end": 3.253,
+   "words": [
+    [
+     "Destino",
+     0.16,
+     0.56
+    ],
+    [
+     "a",
+     0.64,
+     0.72
+    ],
+    [
+     "tres",
+     0.8,
+     1.04
+    ],
+    [
+     "metros.",
+     1.12,
+     1.8
+    ],
+    [
+     "Ya",
+     2,
+     2.16
+    ],
+    [
+     "casi",
+     2.32,
+     2.64
+    ],
+    [
+     "llegaste.",
+     2.693,
+     3.253
+    ]
+   ]
+  },
+  {
+   "id": 16,
+   "speaker": "Vendedora",
+   "line": "A ver, Julio. ¿Y qué está haciendo la especialista?",
+   "t": 64.16,
+   "file": "vendedora-1",
+   "start": 14.24,
+   "end": 16.6,
+   "words": [
+    [
+     "A",
+     14.24,
+     14.28
+    ],
+    [
+     "ver,",
+     14.32,
+     14.56
+    ],
+    [
+     "Julio.",
+     14.64,
+     15.06
+    ],
+    [
+     "¿Y",
+     15.08,
+     15.12
+    ],
+    [
+     "qué",
+     15.2,
+     15.24
+    ],
+    [
+     "está",
+     15.28,
+     15.44
+    ],
+    [
+     "haciendo",
+     15.467,
+     15.68
+    ],
+    [
+     "la",
+     15.72,
+     15.76
+    ],
+    [
+     "especialista?",
+     15.8,
+     16.6
+    ]
+   ]
+  },
+  {
+   "id": 17,
+   "speaker": "Julio",
+   "line": "¡Está trabajando, pues! Mirá, te la pongo en altavoz. ¿Sheila? ¿Cómo vamos?",
+   "t": 66.99,
+   "file": "julio2-2",
+   "start": 4.32,
+   "end": 9.36,
+   "words": [
+    [
+     "¡Está",
+     4.32,
+     4.6
+    ],
+    [
+     "trabajando,",
+     4.64,
+     5.28
+    ],
+    [
+     "pues!",
+     5.32,
+     5.68
+    ],
+    [
+     "Mirá,",
+     6.16,
+     6.56
+    ],
+    [
+     "te",
+     6.64,
+     6.72
+    ],
+    [
+     "la",
+     6.76,
+     6.8
+    ],
+    [
+     "pongo",
+     6.88,
+     6.987
+    ],
+    [
+     "en",
+     7.013,
+     7.04
+    ],
+    [
+     "altavoz.",
+     7.12,
+     7.76
+    ],
+    [
+     "¿Sheila?",
+     8,
+     8.56
+    ],
+    [
+     "¿Cómo",
+     8.72,
+     8.88
+    ],
+    [
+     "vamos?",
+     8.96,
+     9.36
+    ]
+   ]
+  },
+  {
+   "id": 18,
+   "speaker": "Sheila",
+   "line": "Ya saqué todo lo viejo. Estoy limando unos detallitos nomás.",
+   "t": 73,
+   "file": "sheila-1",
+   "start": 5.92,
+   "end": 9.227,
+   "words": [
+    [
+     "Ya",
+     5.92,
+     6
+    ],
+    [
+     "saqué",
+     6.08,
+     6.32
+    ],
+    [
+     "todo",
+     6.4,
+     6.64
+    ],
+    [
+     "lo",
+     6.68,
+     6.72
+    ],
+    [
+     "viejo.",
+     6.8,
+     7.44
+    ],
+    [
+     "Estoy",
+     7.52,
+     7.68
+    ],
+    [
+     "limando",
+     7.76,
+     8
+    ],
+    [
+     "unos",
+     8.12,
+     8.24
+    ],
+    [
+     "detallitos",
+     8.36,
+     8.8
+    ],
+    [
+     "nomás.",
+     8.92,
+     9.227
+    ]
+   ]
+  },
+  {
+   "id": 19,
+   "speaker": "Julio",
+   "line": "¿Ven? Ya le está metiendo mano.",
+   "t": 77.03,
+   "file": "julio2-2",
+   "start": 10.307,
+   "end": 12.08,
+   "words": [
+    [
+     "¿Ven?",
+     10.307,
+     10.76
+    ],
+    [
+     "Ya",
+     10.96,
+     11.04
+    ],
+    [
+     "le",
+     11.12,
+     11.16
+    ],
+    [
+     "está",
+     11.2,
+     11.32
+    ],
+    [
+     "metiendo",
+     11.36,
+     11.68
+    ],
+    [
+     "mano.",
+     11.76,
+     12.08
+    ]
+   ]
+  },
+  {
+   "id": 20,
+   "speaker": "Manicurista",
+   "line": "¿Cómo querés las puntas, linda?",
+   "t": 81.2,
+   "file": "unas-1",
+   "start": 0.08,
+   "end": 1.64,
+   "words": [
+    [
+     "¿Cómo",
+     0.08,
+     0.32
+    ],
+    [
+     "querés",
+     0.4,
+     0.56
+    ],
+    [
+     "las",
+     0.64,
+     0.8
+    ],
+    [
+     "puntas,",
+     0.84,
+     1.24
+    ],
+    [
+     "linda?",
+     1.28,
+     1.64
+    ]
+   ]
+  },
+  {
+   "id": 21,
+   "speaker": "Sheila",
+   "line": "Cuadraditas, porfa.",
+   "t": 83.28,
+   "file": "sheila-1",
+   "start": 9.749,
+   "end": 10.973,
+   "words": [
+    [
+     "Cuadraditas,",
+     9.749,
+     10.48
+    ],
+    [
+     "porfa.",
+     10.56,
+     10.973
+    ]
+   ]
+  },
+  {
+   "id": 22,
+   "speaker": "Manicurista",
+   "line": "Más cuadradas ya no se puede, mi amor.",
+   "t": 85.48,
+   "file": "unas-1",
+   "start": 2.48,
+   "end": 4.96,
+   "words": [
+    [
+     "Más",
+     2.48,
+     2.64
+    ],
+    [
+     "cuadradas",
+     2.72,
+     3.2
+    ],
+    [
+     "ya",
+     3.28,
+     3.36
+    ],
+    [
+     "no",
+     3.44,
+     3.52
+    ],
+    [
+     "se",
+     3.64,
+     3.76
+    ],
+    [
+     "puede,",
+     3.8,
+     4.12
+    ],
+    [
+     "mi",
+     4.16,
+     4.24
+    ],
+    [
+     "amor.",
+     4.36,
+     4.96
+    ]
+   ]
+  },
+  {
+   "id": 23,
+   "speaker": "Vendedora",
+   "line": "¡Me respondió!",
+   "t": 91.62,
+   "file": "vendedora-1",
+   "start": 17.04,
+   "end": 17.88,
+   "words": [
+    [
+     "¡Me",
+     17.04,
+     17.12
+    ],
+    [
+     "respondió!",
+     17.2,
+     17.88
+    ]
+   ]
+  },
+  {
+   "id": 24,
+   "speaker": "Bot",
+   "line": "Para completar tu reclamo, adjuntá una foto del problema.",
+   "t": 93.29,
+   "file": "bot-1",
+   "start": 4.448,
+   "end": 7.84,
+   "words": [
+    [
+     "Para",
+     4.448,
+     4.48
+    ],
+    [
+     "completar",
+     4.56,
+     4.88
+    ],
+    [
+     "tu",
+     4.96,
+     5.04
+    ],
+    [
+     "reclamo,",
+     5.12,
+     5.76
+    ],
+    [
+     "adjuntá",
+     5.88,
+     6.32
+    ],
+    [
+     "una",
+     6.4,
+     6.48
+    ],
+    [
+     "foto",
+     6.64,
+     6.8
+    ],
+    [
+     "del",
+     6.88,
+     6.96
+    ],
+    [
+     "problema.",
+     7.04,
+     7.84
+    ]
+   ]
+  },
+  {
+   "id": 25,
+   "speaker": "Julio",
+   "line": "Muchachos… la foto es de las cajas.",
+   "t": 99.55,
+   "file": "julio2-2",
+   "start": 12.992,
+   "end": 15.84,
+   "words": [
+    [
+     "Muchachos…",
+     12.992,
+     13.8
+    ],
+    [
+     "la",
+     14.08,
+     14.16
+    ],
+    [
+     "foto",
+     14.32,
+     14.56
+    ],
+    [
+     "es",
+     14.6,
+     14.64
+    ],
+    [
+     "de",
+     14.72,
+     14.76
+    ],
+    [
+     "las",
+     14.8,
+     14.96
+    ],
+    [
+     "cajas.",
+     15.04,
+     15.84
+    ]
+   ]
+  },
+  {
+   "id": 26,
+   "speaker": "Julio",
+   "line": "¡De las cajas, pues! ¡A mí no!",
+   "t": 103.08,
+   "file": "julio2-2",
+   "start": 16.24,
+   "end": 18.32,
+   "words": [
+    [
+     "¡De",
+     16.24,
+     16.32
+    ],
+    [
+     "las",
+     16.4,
+     16.48
+    ],
+    [
+     "cajas,",
+     16.56,
+     16.96
+    ],
+    [
+     "pues!",
+     17,
+     17.4
+    ],
+    [
+     "¡A",
+     17.52,
+     17.6
+    ],
+    [
+     "mí",
+     17.68,
+     17.76
+    ],
+    [
+     "no!",
+     17.84,
+     18.32
+    ]
+   ]
+  },
+  {
+   "id": 27,
+   "speaker": "Sheila",
+   "line": "¿Julio? ¿Aló? ¿Ya responde?",
+   "t": 110.18,
+   "file": "sheila-1",
+   "start": 11.547,
+   "end": 13.76,
+   "words": [
+    [
+     "¿Julio?",
+     11.547,
+     12.04
+    ],
+    [
+     "¿Aló?",
+     12.24,
+     12.64
+    ],
+    [
+     "¿Ya",
+     13.04,
+     13.12
+    ],
+    [
+     "responde?",
+     13.2,
+     13.76
+    ]
+   ]
+  },
+  {
+   "id": 28,
+   "speaker": "Vendedora",
+   "line": "Sí. El bot ya responde.",
+   "t": 112.79,
+   "file": "vendedora-1",
+   "start": 18.613,
+   "end": 20.52,
+   "words": [
+    [
+     "Sí.",
+     18.613,
+     19.08
+    ],
+    [
+     "El",
+     19.12,
+     19.2
+    ],
+    [
+     "bot",
+     19.28,
+     19.52
+    ],
+    [
+     "ya",
+     19.6,
+     19.68
+    ],
+    [
+     "responde.",
+     19.76,
+     20.52
+    ]
+   ]
+  },
+  {
+   "id": 29,
+   "speaker": "Sheila",
+   "line": "¡Ay, qué bueno!",
+   "t": 115.01,
+   "file": "sheila-1",
+   "start": 14.469,
+   "end": 15.52,
+   "words": [
+    [
+     "¡Ay,",
+     14.469,
+     14.613
+    ],
+    [
+     "qué",
+     14.667,
+     14.72
+    ],
+    [
+     "bueno!",
+     14.8,
+     15.52
+    ]
+   ]
+  },
+  {
+   "id": 30,
+   "speaker": "Vendedora",
+   "line": "El que ya no responde es Julio.",
+   "t": 117.04,
+   "file": "vendedora-1",
+   "start": 20.88,
+   "end": 23.12,
+   "words": [
+    [
+     "El",
+     20.88,
+     20.96
+    ],
+    [
+     "que",
+     21,
+     21.04
+    ],
+    [
+     "ya",
+     21.2,
+     21.28
+    ],
+    [
+     "no",
+     21.36,
+     21.44
+    ],
+    [
+     "responde",
+     21.56,
+     22.16
+    ],
+    [
+     "es",
+     22.24,
+     22.4
+    ],
+    [
+     "Julio.",
+     22.48,
+     23.12
+    ]
+   ]
+  }
+ ]
+}

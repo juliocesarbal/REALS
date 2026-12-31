@@ -1,0 +1,11 @@
+{
+  "nombre": "Nico",
+  "nota": "La gorra turquesa de dos viseras y la N en la chaqueta siguen a Nico incluso cuando solo le queda una letra.",
+  "medidas": {"alto": 4.77, "cabeza": 1.01, "ancho": 0.93, "piernas": 1.01, "torso": 1},
+  "piel": "#f2bc8d",
+  "pelo": "mechones",
+  "prenda": "detective",
+  "ropa": {"arriba": "chamarra", "abajo": "largo", "letra": "N"},
+  "colores": {"arriba": "#029fa7", "mangas": "#ffe4a2", "punos": "#036c79", "detalle": "#faf2de", "letra": "#ffe533", "playera": "#123857", "abajo": "#243b64", "zapatos": "#079ba3", "zapatos2": "#f5b934", "suela": "#f9ebcf", "pelo": "#50261b", "prenda": "#04bec0", "prenda2": "#07566b"},
+  "caras": {"pecas": true, "rubor": "#ed8266", "cejas": "#401d17", "iris": "#186e79"}
+}

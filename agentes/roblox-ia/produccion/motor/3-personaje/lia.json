@@ -1,0 +1,11 @@
+{
+  "nombre": "Lía",
+  "nota": "Dos hojas de un brote, chaqueta coral y las mismas pecas que su hermano.",
+  "medidas": {"alto": 4.53, "cabeza": 1.03, "ancho": 0.93, "piernas": 0.98, "torso": 0.96},
+  "piel": "#f2bc8d",
+  "pelo": "rizado",
+  "prenda": "brote",
+  "ropa": {"arriba": "chamarra", "abajo": "largo", "letra": "L"},
+  "colores": {"arriba": "#ee4650", "mangas": "#fa735a", "punos": "#c72d52", "detalle": "#fff0c7", "letra": "#ffe533", "playera": "#fcd880", "abajo": "#36375c", "zapatos": "#e44355", "zapatos2": "#f4dcaa", "suela": "#f9ebcf", "pelo": "#612b1e", "prenda": "#aee546", "prenda2": "#32ab53"},
+  "caras": {"pecas": true, "rubor": "#f77d64", "cejas": "#401d17", "iris": "#186e79"}
+}

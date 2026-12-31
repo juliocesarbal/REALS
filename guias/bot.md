@@ -1,0 +1,99 @@
+# Bot de revisión privada
+
+[Código y entrega automática](../envios/telegram/README.md) · [Arquitectura](../ARQUITECTURA.md)
+
+La entrada común desde la raíz es `python -m envios.telegram`. Se conserva el alias `python -m reals.telegram` para el receptor existente y las instalaciones previas. Los agentes usan `finalizar` cuando su revisión queda lista.
+
+[@reels_ia_pro_bot](https://t.me/reels_ia_pro_bot) entrega cada nuevo MP4 de revisión a dos chats privados. El titular decide sobre la versión y el invitado tiene un menú de opinión. Los identificadores y el saludo se guardan en la configuración privada del equipo. [La posible publicación futura](telegram.md) está documentada por separado y carece de conexión con estos botones.
+
+```mermaid
+flowchart LR
+  V[MP4 revisado] --> H[Comprobar tamaño y huella SHA-256]
+  H --> B[Verificar bot y destinatario]
+  B --> T[Enviar una única vez a Telegram]
+  T --> P[Pendiente]
+  T --> C[Copiar ese mensaje al invitado]
+  C --> O[Recoger opinión independiente]
+  O --> L[Mostrarla en la tarjeta del titular]
+  P --> E[En espera]
+  E --> A[Aprobada]
+  E --> D[Denegada]
+  P --> A
+  P --> D
+  A --> S[Conservar la decisión en SQLite]
+  D --> S
+```
+
+| Acción | Resultado |
+|---|---|
+| ✅ Aprobar | Guarda la aceptación del archivo y retira los botones de esa versión. |
+| ⏸ En espera | Conserva los botones. Se puede decidir más tarde. |
+| ❌ Denegar | Cierra la versión. Si se prepara una corrección, se revisa el nuevo archivo por separado. |
+
+## La copia para Cova
+
+El 31 de diciembre de 2026 UTC, el titular pidió que el segundo destinatario recibiera la V4 con Numbers y los episodios nuevos con un saludo propio. Telegram confirmó la copia de V4 y el titular confirmó que el invitado la recibió. No se reenviaron las tres versiones anteriores. El texto de presentación pregunta por la historia y la música, y avisa que el titular verá la respuesta.
+
+- El receptor del segundo chat puede elegir **👍 Me gustó**, **🛠 Haría cambios** o **👎 No me convenció**. Puede corregir su voto. La marca de selección cambia en su tarjeta. El titular ve la opinión en la suya y conserva los botones de aprobación mientras la decisión siga abierta.
+- El bot consulta [getChat](https://core.telegram.org/bots/api#getchat), confirma que el destino es privado y distinto del titular y usa [copyMessage](https://core.telegram.org/bots/api#copymessage) con una descripción nueva y protección de contenido. La tarjeta incluye solo el primer renglón del título de los envíos corrientes. Reservar las notas privadas para líneas posteriores. Nunca escribir secretos en el título.
+- El titular recibe la revisión mediante `sendVideo`. Solo después del acuse se solicita la copia para opinar. Un envío normal nuevo sigue ambos pasos en la misma ejecución. No se vigilan directorios. Preparar una prueba o renderizar un archivo no dispara una entrega.
+- Las pulsaciones de opinión y revisión usan claves de tarjeta, tablas y permisos distintos. Un voto negativo no revoca una aprobación. Ver el video, recibirlo o decir que gustó en otra conversación tampoco simula pulsaciones.
+- Si el titular recibió un archivo y el segundo envío fue rechazado expresamente, `python -m reals.telegram opinar HUELLA_COMPLETA --detalle "Título y versión"` permite repetir solo esa copia. No usarlo si el envío quedó incierto. Una copia ya confirmada se conserva.
+
+La marca de tiempo del registro está en UTC. Los dos estados finales son definitivos para esa huella. El receptor comprueba remitente, chat privado, bot emisor, ID del mensaje, acción y clave aleatoria de la tarjeta. Se descartan las pulsaciones inválidas. Una misma entrega no se duplica si se intenta enviar otra vez el mismo archivo al mismo destino. El receptor ignora conversaciones y adjuntos. La vista previa no otorga una licencia de música ni autoriza una publicación.
+
+## Uso en Windows
+
+Ejecutar desde la raíz de REALS. En una nueva máquina, el dueño inicia la conversación con el bot y registra los datos en una terminal privada. El asistente de configuración pide el usuario del bot sin arroba, el chat numérico y el token oculto. Saltar la primera línea si el equipo ya está configurado.
+
+```powershell
+python -m reals.clave_telegram
+python -m reals.telegram comprobar
+python -m reals.telegram estado
+```
+
+`estado` lee la base local. `comprobar` verifica el bot, la ausencia de webhook y el destinatario sin enviar un video. Para atender los botones se necesita un único receptor en ejecución y el equipo despierto y conectado.
+
+```powershell
+python -u -m reals.telegram atender
+```
+
+Para una sesión acotada se admite `--segundos 600`. En una consola visible se detiene con Ctrl+C. En una consola oculta se puede comprobar el proceso del receptor con este comando de PowerShell. El archivo de bloqueo conserva un carácter de control al principio y puede sobrevivir al cierre. Verificá el ejecutable y los argumentos antes de detener un proceso.
+
+```powershell
+$archivo = Join-Path $HOME '.reals\telegram\receptor.lock'
+$flujo = [IO.File]::Open($archivo, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+try {
+    $flujo.Position = 1
+    $bytes = [byte[]]::new(24)
+    $cantidad = $flujo.Read($bytes, 0, $bytes.Length)
+    $receptor = [int]([Text.Encoding]::ASCII.GetString($bytes, 0, $cantidad))
+} finally {
+    $flujo.Dispose()
+}
+Get-CimInstance Win32_Process -Filter "ProcessId=$receptor" |
+    Select-Object ProcessId, Name, CommandLine
+```
+
+Solo si el proceso mostrado ejecuta `-m reals.telegram atender` para este proyecto y hay que interrumpirlo, usar `Stop-Process -Id $receptor`. No se instaló un servicio de arranque automático. Una desconexión larga puede perder eventos. Telegram [retiene las actualizaciones pendientes hasta 24 horas](https://core.telegram.org/bots/api#getting-updates).
+
+## Enviar una revisión solicitada
+
+Elegí el título y un archivo local ya controlado. El límite adoptado es 50.000.000 de bytes por [sendVideo](https://core.telegram.org/bots/api#sendvideo). La V4 con Numbers ya se entregó. El ejemplo comprueba el archivo sin enviarlo y luego permite consultar el historial local. Para cerrar una versión nueva usá la [interfaz de entrega](../envios/telegram/README.md).
+
+```powershell
+python -m envios.telegram finalizar roblox-ia agentes/roblox-ia/resultados/La-ultima-letra-V4-Numbers.mp4 --titulo "La última letra · V4" --simular
+python -m envios.telegram estado
+```
+
+**Si el registro dice «sin confirmar»**, comparar el mensaje con el chat antes de tomar cualquier medida. No cambiar la huella ni el nombre para forzar el reintento. Un fallo al actualizar los botones no anula la decisión de SQLite. Revisar el estado local, la conexión y la existencia de otro receptor si el bot no responde.
+
+## Datos privados y rotación
+
+- En Windows, `%USERPROFILE%\.reals\telegram\bot.dpapi` contiene los datos protegidos con la cuenta local. `opinion.dpapi` conserva el perfil invitado asociado al mismo titular y bot. `entregas.sqlite3` registra decisiones, votos, destinatarios y títulos. Mantener todo el directorio fuera de Git y de los archivos de entrega.
+- Al haberse compartido la clave en una conversación, conviene revocarla en [BotFather](https://t.me/BotFather) con `/revoke`, obtener una nueva para el mismo bot y guardarla directamente en la terminal local. [Guía oficial de tokens](https://core.telegram.org/bots/tutorial#obtain-your-bot-token).
+- Parar el receptor anterior. Ejecutar `python -m reals.clave_telegram --rotar`, después `python -m reals.telegram comprobar` y volver a ejecutar `python -u -m reals.telegram atender`. No pegar la clave nueva en conversaciones, comandos, capturas, archivos del repositorio ni registros.
+- En Linux, usar un almacén privado que inyecte juntas `REALS_TELEGRAM_BOT`, `REALS_TELEGRAM_CHAT` y `REALS_TELEGRAM_TOKEN`. Esas tres variables también tienen prioridad en Windows. Para el segundo chat se admite `REALS_TELEGRAM_OPINION` con los campos JSON `chat`, `nombre`, `alias` y `autor`. No copiar los archivos protegidos de Windows al VPS.
+- Para trasladar el receptor, parar la primera instancia, transferir la base de revisiones de forma privada, inyectar el secreto local del segundo equipo y verificar que solo quede una instancia. No se realizó ese traslado.
+
+Las pruebas [del titular](../reals/tests/test_telegram.py) y [del invitado](../reals/tests/test_opinion.py) usan una API simulada y bases temporales. El [módulo de envíos](../envios/telegram/README.md) reúne [despacho.py](../envios/telegram/despacho.py), [telegram.py](../envios/telegram/telegram.py), [opinion.py](../envios/telegram/opinion.py) y [clave_telegram.py](../envios/telegram/clave_telegram.py).

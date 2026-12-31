@@ -1,0 +1,47 @@
+{
+  "inicio": {
+    "archivo": "prueba19-2",
+    "voz": "Mateo Aragon - Warm, Clear and Polished",
+    "modelo": "eleven_v4",
+    "generacion": "tSr3p9Rw1fsnumpQaB3K",
+    "voz_id": "vPrtQbTwtAoP87VnQmID",
+    "duracion": 7.2,
+    "indicacion": "[urgent] En mi pueblo, cada mentira te borra una letra del nombre. [confused] Ayer dije que era hijo único… y me quedé con una sola letra."
+  },
+  "nudo": {
+    "archivo": "nudo-2",
+    "voz": "Mateo Aragon - Warm, Clear and Polished",
+    "modelo": "eleven_v4",
+    "generacion": "R0dOy3ki0Ker05MNldgA",
+    "voz_id": "vPrtQbTwtAoP87VnQmID",
+    "duracion": 21.2,
+    "indicacion": "[storytelling] Si pierdes la última, todos te olvidan. Solo vuelves si alguien recuerda tu nombre.\n[upbeat] Yo me llamo Nico. La o se me fue por decir que me había bañado. [amused] ¡Ese día ni había agua!\nEn el recreo, la maestra señaló la silla vacía de al lado. [curious] «Nico, ¿para quién guardas la mitad de tu pan?»\n[casual] «Para nadie.»\n[shocked] ¡Se borró la ce!\n[confused] ¿Entonces para quién?"
+  },
+  "pista": {
+    "archivo": "pista-2",
+    "voz": "Mateo Aragon - Warm, Clear and Polished",
+    "modelo": "eleven_v4",
+    "generacion": "w8TigNj6EfnRivzVwvRl",
+    "voz_id": "vPrtQbTwtAoP87VnQmID",
+    "duracion": 24.88,
+    "indicacion": "[intrigued] Abrí el pupitre. Adentro había un dibujo de mi familia. Mis papás, yo… y una niña con mi misma sonrisa.\n[confident] «Esto está mal. Yo soy hijo único.»\n[alarmed] Y ahí perdí la i.\n[quietly] Solo me quedaba la ene.\n[tense] De pronto, oí dos golpes en la mesa.\nSin pensarlo, respondí con tres.\n[excited] ¡Era nuestra contraseña! [calling out] ¡Lía!\n[amazed] La silla se movió. Mi hermana estaba ahí, con la mitad de mi pan."
+  },
+  "lia": {
+    "archivo": "lia2-1",
+    "voz": "Sofi - Engaging, Trustworthy and Rich",
+    "modelo": "eleven_v4",
+    "generacion": "HkmYOUs6VZKvZu0GLPES",
+    "voz_id": "vqoh9orw2tmOS3mY7D2p",
+    "duracion": 1.52,
+    "indicacion": "[tenderly] ¿Me extrañaste?"
+  },
+  "final": {
+    "archivo": "final-1",
+    "voz": "Mateo Aragon - Warm, Clear and Polished",
+    "modelo": "eleven_v4",
+    "generacion": "Vcx1cAgEzJNMt8KtttRU",
+    "voz_id": "vPrtQbTwtAoP87VnQmID",
+    "duracion": 10.24,
+    "indicacion": "[playful] Iba a decirle que no, para hacerme el fuerte. [serious] Pero miré la única letra que me quedaba.\n[softly] Sí, Lía. Todos los días.\n[emotional] Solo que no sabía a quién."
+  }
+}

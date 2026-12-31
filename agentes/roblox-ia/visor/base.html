@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- Generado con python -m reals.visor. Las plantillas editables están en visor/. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Historias de bloques · REALS</title>
+  <style><!-- estilos --></style>
+</head>
+<body>
+<svg class="iconos" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17V11M12 7V7.3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.7Q6 3 7.5 3.7L20 11Q21.8 12 20 13L7.5 20.3Q6 21 6 19Z"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.9"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-idioma" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12H21"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-siguiente" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-anterior" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+  <symbol id="i-abrir" viewBox="0 0 24 24"><path d="M14 4H20V10M20 4 10 14M10 5H5Q4 5 4 6V19Q4 20 5 20H18Q19 20 19 19V14"/></symbol>
+  <symbol id="i-documento" viewBox="0 0 24 24"><path d="M5 3H14L19 8V21H5ZM13 3V9H19M9 13H15M9 17H13"/></symbol>
+  <symbol id="i-guia" viewBox="0 0 24 24"><path d="M12 6Q9 3 2 5V19Q9 17 12 20 15 17 22 19V5Q15 3 12 6V20"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 2H16.6C16.8 4.8 18.6 6.5 21.3 6.8V10.4Q18.3 10.3 16.6 9V15.4A6.7 6.7 0 1 1 11 8.8V12.5A3.1 3.1 0 1 0 13 15.4Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.8" r=".45"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 12Q1 5 4 5 12 4 20 5 23 5 23 12 23 19 20 19 12 20 4 19 1 19 1 12M10 8.3V15.7L16 12Z"/></symbol>
+</svg>
+<a class="salto" href="#grupo">Saltar a los resultados</a>
+<header class="cabeza">
+  <a class="marca" href="./index.html" aria-label="REALS, volver al inicio">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 10 20 1 38 10 20 19Z" fill="#ed794c"/><path d="M2 12 19 21V39L2 30Z" fill="#178b77"/><path d="M21 21 38 12V30L21 39Z" fill="#123a40"/><path fill="#fff" d="M26 23 34 23 26 32Z"/></svg>
+    REALS
+  </a>
+  <div class="buscador">
+    <svg class="i" aria-hidden="true"><use href="#i-buscar"/></svg>
+    <input id="buscar" type="search" aria-label="Buscar en todo el archivo" placeholder="Buscar en todo el archivo" autocomplete="off" maxlength="120">
+    <kbd aria-hidden="true">/</kbd>
+    <button id="limpiar" hidden aria-label="Limpiar búsqueda"><svg class="i" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  </div>
+  <nav class="utiles" aria-label="Recursos del proyecto">
+    <button id="criterios"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>Criterios</button>
+    <a href="guias/tutorial-667FvENLJYs.md" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-guia"/></svg>Tutorial</a>
+    <button id="piloto" class="ver" aria-haspopup="dialog" aria-controls="cine"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Ver piloto</button>
+  </nav>
+</header>
+<main>
+  <section class="portada" aria-labelledby="titulo">
+    <div>
+      <p class="edicion">Muestra pública <span aria-hidden="true">/</span> <time id="fecha"></time></p>
+      <h1 id="titulo">Historias de bloques<span>.</span></h1>
+      <p class="sub"><b id="cuantos"></b> videos <span>·</span> <b id="redes"></b> redes <span>·</span> <b id="lenguas"></b> idiomas</p>
+    </div>
+    <!-- pueblo -->
+  </section>
+  <noscript>Para usar el visor se necesita JavaScript. Las <a href="fichas/README.md">fichas en español</a> también funcionan por separado.</noscript>
+  <div id="grupo" tabindex="-1">
+    <div class="selector">
+      <div id="plataformas" role="group" aria-label="Elegir plataforma"></div>
+      <div class="idiomas">
+        <svg class="i" aria-hidden="true"><use href="#i-idioma"/></svg>
+        <select id="idioma" aria-label="Elegir idioma"></select>
+        <svg class="i" aria-hidden="true"><use href="#i-abajo"/></svg>
+      </div>
+    </div>
+    <div id="perfiles" role="group" aria-label="Clasificaciones de los perfiles de TikTok"><span>Perfiles de TikTok</span></div>
+  </div>
+  <div id="consulta" hidden>
+    <span id="estado" role="status"></span>
+    <button id="volver">Volver al grupo</button>
+  </div>
+  <div class="cuerpo">
+    <section class="tabla" aria-label="Selección de videos">
+      <div class="fila cabecera">
+        <span id="numero" title="Puesto por vistas">#</span>
+        <h2 id="listado"></h2>
+        <button id="orden-vistas" data-order="vistas" title="Ordenar por vistas">Vistas <span></span></button>
+        <button id="orden-tasa" data-order="interaccion_pct" title="Ordenar por porcentaje de interacción">Interacción <span></span></button>
+      </div>
+      <div id="resultados" role="group" aria-labelledby="listado"></div>
+      <p id="pie-grupo"></p>
+    </section>
+    <aside id="panel" aria-label="Lectura de la ficha">
+      <article id="ficha" aria-label="Ficha del video" tabindex="-1"></article>
+    </aside>
+  </div>
+</main>
+<footer>
+  <span>REALS <b>·</b> Archivo de investigación</span>
+  <nav aria-label="Datos locales"><a href="fichas/top150.csv" download>Descargar CSV</a>
+    <a href="fichas/README.md" target="_blank" rel="noopener">Índice de fichas</a>
+    <a href="investigacion/README.md" target="_blank" rel="noopener">Metodología</a>
+  </nav>
+</footer>
+<dialog id="movil" aria-label="Ficha seleccionada"><div class="barra"><button data-close><svg class="i" aria-hidden="true"><use href="#i-anterior"/></svg>Volver a la lista</button></div></dialog>
+<dialog id="metodo" aria-labelledby="metodo-titulo">
+  <div class="barra"><h2 id="metodo-titulo">Cómo leer las cifras</h2><button data-close aria-label="Cerrar criterios"><svg class="i" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+  <div class="explica">
+    <h3>Qué entra en la lista</h3>
+    <p>Cada grupo reúne las diez publicaciones con más vistas de su selección por red e idioma. Las búsquedas públicas tienen cobertura parcial. Estos puestos describen la muestra y pueden cambiar con el tiempo.</p>
+    <p>Los perfiles tienen una clasificación independiente. Una misma pieza puede aparecer en ambas. La búsqueda consulta todas las fichas locales y muestra cada publicación una sola vez.</p>
+    <h3>Cómo comparar</h3>
+    <p>El puesto original se conserva al reordenar por interacción. Las redes cuentan las vistas de maneras distintas. Las cifras disponibles no identifican personas únicas, retención ni país de la audiencia.</p>
+    <p>La búsqueda priorizó el inglés de Estados Unidos y el portugués de Brasil. Cuando se pudo verificar el país atribuido a un canal, su referencia aparece en Fuentes.</p>
+    <p>La interacción se calcula dividiendo la suma de “me gusta” y comentarios por las vistas. Los compartidos y guardados quedan fuera. La comparación es más útil entre piezas de una misma red.</p>
+    <p><b>≈</b> indica una cifra abreviada en el origen. <b>†</b> indica un empate en las vistas recogidas, con el orden original como desempate. <b>—</b> indica un dato que falta.</p>
+    <h3>Qué se pudo comprobar</h3>
+    <p>Una portada permite identificar composición y colores, pero no confirmar movimientos ni el desenlace. Cuando el relato procede de otra publicación, la ficha enlaza esa versión. El montaje puede variar.</p>
+    <p>Las fichas y la búsqueda funcionan sin conexión. Abrir una publicación o consultar su fuente requiere acceso a internet.</p>
+    <a href="investigacion/README.md" target="_blank" rel="noopener">Leer la metodología completa</a>
+  </div>
+</dialog>
+<dialog id="cine" aria-labelledby="cine-titulo" aria-describedby="cine-estado">
+  <div class="pantalla">
+    <video controls playsinline preload="metadata" aria-label="Piloto en español con subtítulos integrados"></video>
+    <p class="aviso" role="alert" hidden>No se pudo reproducir esta mezcla.<code></code>Revisá la copia local y la compatibilidad con MP4 o elegí otra mezcla.</p>
+  </div>
+  <div class="cine-opciones">
+    <div class="barra">
+      <div>
+        <h2 id="cine-titulo">La última letra</h2>
+        <p id="cine-estado"><strong>Revisión privada.</strong> Difusión pendiente de autorización.</p>
+      </div>
+      <button data-close autofocus aria-label="Cerrar piloto"><svg class="i" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    </div>
+    <div class="mezclas" role="radiogroup" aria-labelledby="mezclas-titulo">
+      <h3 id="mezclas-titulo">Compará las mezclas</h3>
+      <p>Al cambiar de versión, el video se mantiene en el mismo punto.</p>
+      <label><input type="radio" name="mezcla" value="resultados/La-ultima-letra-V4-Numbers.mp4" checked><b>V4</b> <span>Numbers <small><i>· </i>TEMPOREX</small></span></label>
+      <label><input type="radio" name="mezcla" value="resultados/La-ultima-letra-serie.mp4"><b>V3</b> <span>Marimba y bajo</span></label>
+      <label><input type="radio" name="mezcla" value="resultados/La-ultima-letra-musica.mp4"><b>V2</b> <span>Piano y cuerdas</span></label>
+      <label><input type="radio" name="mezcla" value="resultados/La-ultima-letra.mp4"><b>V1</b> <span>Voz y efectos</span></label>
+    </div>
+    <nav class="cine-recursos" aria-label="Recursos del piloto">
+      <div class="fichas-musica">
+        <h3>Fichas de música</h3>
+        <a href="produccion/musica/numbers-v4.md" target="_blank" rel="noopener"><b>V4</b> <span>Numbers · TEMPOREX</span></a>
+        <a href="produccion/musica/secreto-a-voces.md" target="_blank" rel="noopener"><b>V3</b> <span>Secreto a voces</span></a>
+        <a href="produccion/musica/dos-golpes-tres-respuestas.md" target="_blank" rel="noopener"><b>V2</b> <span>Dos golpes, tres respuestas</span></a>
+      </div>
+      <div class="acciones">
+        <a id="abrir-mp4" class="origen" target="_blank" rel="noopener"><span></span><svg class="i" aria-hidden="true"><use href="#i-abrir"/></svg></a>
+        <a class="md" href="produccion/la-ultima-letra/guion.md" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-documento"/></svg>Leer el guion</a>
+      </div>
+      <a class="base-v4" href="resultados/La-ultima-letra-V4.mp4" download>Descargar base V4 sin música para editores</a>
+    </nav>
+  </div>
+</dialog>
+<script id="archivo" type="application/json"><!-- datos --></script>
+<script><!-- visor --></script>
+</body>
+</html>

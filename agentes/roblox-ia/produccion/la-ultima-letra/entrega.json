@@ -1,0 +1,78 @@
+{
+  "episodio": "la-ultima-letra",
+  "titulo": "La última letra",
+  "version": "V1",
+  "idioma": "es",
+  "archivo": "La-ultima-letra.mp4",
+  "sha256": "0ce336e06d60d501aab8c8df8ab5bbe410a217d3721be366f45bc95670b52946",
+  "alto": 1920,
+  "ancho": 1080,
+  "fotogramas": 1789,
+  "fps": 30,
+  "revision": "la-ultima-letra/revisar/la-ultima-letra.json",
+  "subtitulos": "la-ultima-letra/subtitulos.srt",
+  "sonido": "voz_y_efectos",
+  "musica": {
+    "modo": "biblioteca_nativa",
+    "busqueda": "Numbers",
+    "artista": "TEMPOREX",
+    "region": "BO",
+    "referencia": "https://www.youtube.com/watch?v=ecvbCDTcAco",
+    "ficha_oficial": "https://www.youtube.com/watch?v=Nh-z44MusKs",
+    "edicion_buscada": "Introducción instrumental repetida. El sencillo con voz puede ser diferente.",
+    "uso": "Entretenimiento orgánico, sin campaña contratada. Confirmar condiciones y elegibilidad de la cuenta antes de usar el audio."
+  },
+  "escuchar": [
+    {
+      "de": 0,
+      "hasta": 6.4,
+      "pista": "La regla de la mentira se tiene que entender a la primera."
+    },
+    {
+      "de": 34,
+      "hasta": 41.1,
+      "pista": "La pregunta termina en 37,415 s. Oír dos golpes y tres de respuesta. Si hay fundidos por tramo, bajar la música del segundo 37,31 al 40,975."
+    },
+    {
+      "de": 47.55,
+      "hasta": 48.91,
+      "pista": "Lía pregunta si la extrañó. Evitar competir con una segunda voz musical."
+    },
+    {
+      "de": 54.52,
+      "hasta": 59.633,
+      "pista": "Debe entenderse hasta la última palabra y conservarse la cola del efecto."
+    }
+  ],
+  "declaracion": "Ficción animada con personajes originales, voces sintéticas de ElevenLabs y subtítulos integrados. Revisar la declaración de contenido generado y la categoría de audiencia según las reglas de cada cuenta.",
+  "redes": {
+    "youtube": {
+      "nombre": "YouTube Shorts",
+      "accion": "Importar el MP4 en Crear un Short. Abrir Agregar sonido. Verificar intérprete, versión, fragmento permitido y Volumen. No confundir la edición de an con la ficha del artista.",
+      "titulo": "Cada mentira me borra una letra del nombre | La última letra",
+      "texto": "Me queda una N y alguien acaba de tocar mi pupitre dos veces. Una historia animada de Nico y Lía. #Animación #Shorts",
+      "fuente": "https://support.google.com/youtube/answer/16215842?hl=es-419"
+    },
+    "instagram": {
+      "nombre": "Instagram Reels",
+      "accion": "Abrir el creador de reels con el archivo original. Buscar en Audio. Confirmar permiso personal de la cuenta y seleccionar el tramo disponible. Desactivar cualquier envío cruzado sin comprobar.",
+      "titulo": "La última letra",
+      "texto": "Nico guarda medio pan para una silla vacía. ¿En qué momento te diste cuenta de quién faltaba? #HistoriasAnimadas #LaÚltimaLetra",
+      "fuente": "https://www.facebook.com/help/instagram/402084904469945"
+    },
+    "facebook": {
+      "nombre": "Facebook Reels",
+      "accion": "Crear el reel de forma independiente con la cuenta o página que lo va a publicar. Abrir Música o Audio. Revisar la disponibilidad y el permiso en Facebook aunque aparezca también en Instagram.",
+      "titulo": "El dibujo de mi pupitre",
+      "texto": "En el dibujo de mi familia aparecía una niña con mi misma sonrisa. Yo juraba que era hijo único.",
+      "fuente": "https://www.facebook.com/legal/music_guidelines"
+    },
+    "tiktok": {
+      "nombre": "TikTok",
+      "accion": "Abrir el creador y cargar el archivo, o terminar el borrador autorizado en la bandeja de TikTok. Elegir Añadir sonido. Verificar biblioteca aplicable, país, tramo y volumen del sonido original.",
+      "titulo": "La última letra",
+      "texto": "En mi pueblo cada mentira te borra una letra. Yo dije que era hijo único. #EnMiPueblo #HistoriaAnimada",
+      "fuente": "https://support.tiktok.com/es/using-tiktok/creating-videos/sounds"
+    }
+  }
+}

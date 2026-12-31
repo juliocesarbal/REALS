@@ -20,6 +20,10 @@ class NoDisponible(Exception):
     """Mensaje controlado, apto para enviar al titular."""
 
 
+class FueraDePlano(NoDisponible):
+    """Se puede pedir otro intervalo sin perder el encargo visual."""
+
+
 @dataclass(frozen=True)
 class Version:
     agente: str
@@ -64,6 +68,9 @@ class Version:
                 "duracion_ms": self.fin, "fps": self.fps, "fotogramas": self.fotogramas,
                 "intervenciones": intervenciones,
                 "personajes_visuales": list(self.motor.reencuadre.PERSONAJES[self.episodio]),
+                "catalogo_aspecto": self.motor.reencuadre.ASPECTO.get(self.episodio, {}),
+                "manicura": (getattr(self.motor, "MANICURA", None)
+                             if self.episodio == self.motor.reencuadre.COMEDIA else None),
                 "expresiones": [x for x in self.motor.reencuadre.ESQUEMA["properties"]["expresion"]["enum"]
                                 if x != "original"],
                 "tonos_admitidos": list(self.motor.interpretacion.TONOS),
@@ -93,6 +100,26 @@ def identificar(huella, anterior=None):
 def ventana(version, pedido):
     """El tiempo de Telegram está redondeado. Se usa el reloj del render y cuadros desde cero."""
     inicio, fin = pedido["desde_ms"], pedido["hasta_ms"]
+    if "unas" in pedido.get("campos_imagen", []):
+        motor = version.motor
+        if (version.episodio != motor.reencuadre.COMEDIA or inicio is None
+                or "imagen" not in pedido["tipos"]):
+            raise ValueError("Elegí el plano de la manicura de Sheyla.")
+        a, b = motor.MANICURA["ventana_ms"]
+        if pedido["solo_cuadro"]:
+            cuadro = inicio * version.fps // 1000
+            if fin is not None or not a * version.fps <= cuadro * 1000 < b * version.fps:
+                raise ValueError("El fotograma elegido no muestra las uñas.")
+        elif fin is not None:
+            sin_inicio = (inicio * version.fps + 999) // 1000 == (fin * version.fps + 999) // 1000
+            if (not a <= inicio < fin <= b or ((fin == inicio + 1 or sin_inicio)
+                    and inicio * version.fps // 1000 * 1000 < a * version.fps)):
+                raise ValueError("El intervalo no pertenece al plano de la lima.")
+        elif a // 1000 * 1000 <= inicio < b:
+            # El tiempo 01:20 de Telegram precede por 55 ms al primer plano de la mano.
+            return [a, b]
+        else:
+            raise ValueError("El instante elegido no corresponde al plano de la lima.")
     if inicio is None or "imagen" not in pedido["tipos"]:
         return None
     cuadro = inicio * version.fps // 1000
@@ -123,12 +150,24 @@ def validar_plan(version, ficha, pedido, plan):
     motor.reencuadre.validar(version.episodio, ajustes, version.fotogramas)
     motor.interpretacion.validar(version.episodio, lineas)
     cambios = set()
+    aspecto = []
     for ajuste in ajustes:
         if [ajuste["desde_ms"], ajuste["hasta_ms"]] != ventana(version, pedido):
             raise ValueError("El plano no coincide con la solicitud.")
         for k, neutro in (("zoom", 1), ("x", 0), ("y", 0), ("luz", 1), ("expresion", "original")):
             if ajuste[k] != neutro:
                 cambios.add(k)
+        if ajuste.get("unas", "original") != "original":
+            if "unas" in cambios or not ficha.get("manicura") or ajuste["unas"] != ficha["manicura"]["forma"]:
+                raise ValueError("La forma de las uñas no corresponde al plano autorizado.")
+            cambios.add("unas")
+        if ajuste.get("aspecto"):
+            cambios.add("aspecto")
+            aspecto.extend(ajuste["aspecto"])
+    clave = lambda item: (item["objetivo"], item["valor"])
+    if (sorted(aspecto, key=clave) != sorted(pedido.get("aspecto", []), key=clave)
+            or len({a["objetivo"] for a in aspecto}) != len(aspecto)):
+        raise ValueError("El plan alteraría otro elemento o aplicaría otro color.")
     if cambios != set(pedido["campos_imagen"]):
         raise ValueError("El cambio visual no coincide con el alcance acordado.")
     caras = [(a["personaje"], a["expresion"]) for a in ajustes if a["personaje"] != "ninguno"]
@@ -161,6 +200,13 @@ def _reservar(version):
     return numero, destino
 
 
+def _siguiente(version, plan, numero):
+    lineas = {f["id"]: f for f in version.dialogos + plan["dialogos"]}
+    return replace(version, version=numero, visuales=version.visuales + plan["visuales"],
+                   dialogos=list(lineas.values()), sha="",
+                   archivo=f"{version.episodio}/v{numero:02}/telegram.mp4")
+
+
 def producir(version, pedido, plan):
     """El motor solo recibe el plan validado. La autenticación MCP pertenece a Codex."""
     version.verificar()
@@ -175,9 +221,7 @@ def producir(version, pedido, plan):
     except ValueError:
         raise NoDisponible("Hay una toma previa ausente o sin confirmar. Revisá el almacén de voces.") from None
     numero, destino = _reservar(version)
-    nueva = replace(version, version=numero, visuales=version.visuales + plan["visuales"],
-                    dialogos=list(lineas.values()), sha="",
-                    archivo=f"{version.episodio}/v{numero:02}/telegram.mp4")
+    nueva = _siguiente(version, plan, numero)
     datos = {"version": asdict(nueva), "sintetizables": sorted(ids)}
     env = codex.entorno()
     for k in ("REALS_FFMPEG", "REALS_BROWSER", "CODEX_HOME"):
@@ -194,9 +238,16 @@ def producir(version, pedido, plan):
                            "antes de repetir.")
     if proc.returncode == 4:
         raise NoDisponible("Faltan recursos de la escena, el render o la mezcla. No solicité tomas nuevas.")
+    if proc.returncode == 5 and pedido["tipos"] == ["imagen"]:
+        raise FueraDePlano("No encontré el elemento en ese tramo. ¿En qué otro momento aparece? "
+                           "También podés indicar «todo el video» para cubrir todas sus apariciones.")
     if proc.returncode != 0:
         raise NoDisponible(f"No se completó la edición de V{numero}. Revisá el control local antes de repetir.")
-    control = destino / "control" / "exportacion.json"
+    return _comprobar_exportacion(version, nueva)
+
+
+def _comprobar_exportacion(version, nueva):
+    control = (nueva.raiz / nueva.archivo).parent / "control" / "exportacion.json"
     if control.resolve() != control or control.stat().st_size > 65536:
         raise ValueError("Control inválido.")
     filas = json.loads(control.read_text("utf-8"))
@@ -206,4 +257,14 @@ def producir(version, pedido, plan):
     nueva = replace(nueva, sha=huellas[0])
     nueva.verificar()
     version.verificar()
+    return nueva
+
+
+def comprobar_revision(version, pedido, plan, nueva):
+    """Revalidar tras una inspección local sin repetir el render ni aceptar rutas nuevas."""
+    validar_plan(version, version.ficha(), pedido, plan)
+    if (plan["pregunta"] or type(nueva.version) is not int or not version.version < nueva.version < 10**8
+            or replace(nueva, sha="") != _siguiente(version, plan, nueva.version)
+            or _comprobar_exportacion(version, nueva) != nueva):
+        raise NoDisponible("La versión revisada no coincide con el pedido o el control de exportación.")
     return nueva

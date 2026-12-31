@@ -1,7 +1,7 @@
 """Bandeja de correcciones del titular. Solo la usa el receptor activado con --asistente."""
 import json
 
-from . import pedido
+from . import pedido, responder
 
 
 def instalar(db):
@@ -16,6 +16,7 @@ def instalar(db):
         CREATE INDEX IF NOT EXISTS cola_cambios ON cambios(bot,chat,estado,id);
         CREATE INDEX IF NOT EXISTS versiones_cambios ON cambios(bot,chat,sha_nueva);
     """)
+    responder.instalar(db)
 
 
 def recuperar(db, bot, chat):
@@ -70,9 +71,12 @@ def recibir(db, bot, cfg, actualizacion, config):
         if not _privado(ancla, chat, bot, True):
             return
         referencia = (bot, chat, ancla["message_id"])
-        original = db.execute("""SELECT llave FROM entregas WHERE bot=? AND chat=? AND mensaje=?
-                                AND estado IN ('pendiente','en espera','aprobada','denegada')""",
-                              referencia).fetchone()
+        original = db.execute("""SELECT e.llave FROM entregas e WHERE e.bot=? AND e.chat=?
+                                AND e.mensaje IS NOT NULL AND (e.mensaje=? OR e.llave IN (
+                                    SELECT revision FROM tarjetas_cambio WHERE bot=? AND chat=? AND mensaje=?
+                                    AND estado IN ('confirmada','revisar botón')))
+                                AND e.estado IN ('pendiente','en espera','aprobada','denegada')""",
+                              (*referencia, *referencia)).fetchone()
         if original:
             revision = original[0]
         elif texto.casefold() in ("/cancelar", "/estado"):

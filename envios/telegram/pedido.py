@@ -1,7 +1,7 @@
 """El LLM interpreta el mensaje. El programa fija versión, tiempo y alcance permitido."""
 import re
 
-from . import modelo
+from . import alcance, modelo
 from reals.correcciones import ventana
 
 
@@ -11,6 +11,7 @@ class Pregunta(Exception):
 
 # Se contrastan las referencias literales frecuentes con la interpretación del modelo.
 RELOJ = re.compile(r"(?<![\d:])(?:(\d{1,2}):)?(\d{1,3}):(\d{2})(?:[.,](\d{1,3}))?(?![\d:])")
+MINUTO_RELOJ = re.compile(r"\b(?:minutos?|min\.?)\s*(-?\d+)[.:](\d+)", re.I)
 MINUTO = re.compile(r"\bminutos?\s*(\d{1,3})(?:\s*(?:con|y|,)?\s*(?:segundos?\s*)?"
                     r"(\d{1,2})(?:\s*(?:segundos?|seg|s))?)?\b", re.I)
 UNIDADES = re.compile(r"\b(\d{1,3})\s*(?:minutos?|min|m)(?:\s*(?:con|y|,)?\s*(\d{1,2})\s*(?:segundos?|seg|s))?\b", re.I)
@@ -36,6 +37,16 @@ def limpio(texto, privados=(), maximo=1800):
 def referencias(texto, version):
     # Una hora o duración pronunciada por un personaje no indica dónde hacer el corte.
     texto = CITA.sub(" ", texto)
+
+    # Solo con la indicación «minuto» el punto separa minutos de segundos.
+    # Una marca incompleta no debe caer en MINUTO y perder los segundos.
+    def normalizar_reloj(m):
+        mm, ss = m.groups()
+        if mm.startswith("-") or len(mm) > 3 or len(ss) != 2:
+            raise Pregunta("¿Me indicás el instante con el formato 01:15?")
+        return f"{mm}:{ss}"
+
+    texto = MINUTO_RELOJ.sub(normalizar_reloj, texto)
     encontrados = []
     ocupados = []
 
@@ -70,7 +81,9 @@ def comprobar_tiempos(marcas, v):
                        "¿Qué instante dentro de ese video querés cambiar?")
 
 
-def validar(p, version, ficha, marcas, privados):
+def validar(p, version, ficha, marcas, privados, indicaciones=()):
+    if isinstance(p, dict) and "aspecto" not in p:
+        p["aspecto"] = []  # Compatibilidad con los pedidos anteriores.
     if (not isinstance(p, dict) or set(p) != set(modelo.CAMPOS)
             or not limpio(p["texto"], privados, 1200)):
         raise modelo.FalloModelo("No pude comprobar el pedido.")
@@ -88,13 +101,53 @@ def validar(p, version, ficha, marcas, privados):
             or len(set(campos)) != len(campos) or bool(campos) != ("imagen" in tipos)
             or not isinstance(p["tono"], str) or (p["tono"] not in ficha["tonos_admitidos"]
                 if "voz" in tipos else p["tono"] != "")):
-        raise modelo.FalloModelo("No pude comprobar el alcance de la edición.")
+        raise Pregunta("¿Qué elemento querés ajustar y cómo debería quedar? Si es en todo el video, "
+                       "podés decirlo sin indicar un minuto.")
     caras = p["caras"]
+    cambios = p["aspecto"]
+    if not isinstance(cambios, list) or bool(cambios) != ("aspecto" in campos):
+        raise Pregunta("¿Qué objeto o personaje querés modificar y qué aspecto querés que tenga?")
+    if cambios:
+        catalogo = ficha.get("catalogo_aspecto", {})
+        vistos = set()
+        nombres = {k.split(".")[0] for k in catalogo if k.endswith(".pelo")}
+        mencionados = nombres & set(re.findall(r"\w+", alcance.normalizar(" ".join(indicaciones))))
+        for cambio in cambios:
+            if (not isinstance(cambio, dict) or set(cambio) != {"objetivo", "valor"}
+                    or not isinstance(cambio["objetivo"], str) or not isinstance(cambio["valor"], str)
+                    or cambio["objetivo"] in vistos
+                    or cambio["valor"] not in catalogo.get(cambio["objetivo"], ())):
+                raise Pregunta("Ese aspecto no está disponible en esta escena. ¿Qué otro detalle querés ajustar?")
+            if (cambio["objetivo"].endswith(".pelo") and mencionados
+                    and cambio["objetivo"].split(".")[0] not in mencionados):
+                raise Pregunta("¿A qué personaje querés cambiarle el color del pelo?")
+            vistos.add(cambio["objetivo"])
+    if "unas" in campos:
+        if not ficha.get("manicura"):
+            raise Pregunta("Esta revisión no incluye el plano de la manicura de Sheyla. ¿Qué querés modificar?")
+        if tipos != ["imagen"] or campos != ["unas"] or caras != [] or ids:
+            raise Pregunta("¿Querés ajustar únicamente la forma de las uñas de Sheyla en el plano de la mano?")
+        if not marcas:
+            raise Pregunta("¿En qué instante del video querés cambiar las uñas de Sheyla?")
     if (not isinstance(caras, list) or len(caras) > 8 or bool(caras) != ("expresion" in campos)
             or not all(isinstance(c, dict) and set(c) == {"personaje", "expresion"}
                        and c["personaje"] in ficha["personajes_visuales"] and c["expresion"] in ficha["expresiones"]
                        for c in caras) or len({c["personaje"] for c in caras}) != len(caras)):
         raise Pregunta("¿A qué personaje y con qué expresión querés mostrar en ese momento?")
+    if "imagen" in tipos:
+        # Resolver el alcance del hilo antes de contrastarlo con los cuadros de la toma.
+        for texto in reversed(indicaciones):
+            if alcance.todo(texto):
+                break
+            if PLANO_ENTERO.search(texto):
+                if p["solo_cuadro"] or PUNTUAL.search(texto):
+                    raise Pregunta("¿Querés cambiar un solo fotograma o el plano completo?")
+                break
+            if PUNTUAL.search(texto):
+                if p["hasta_ms"] is not None or len(tipos) > 1:
+                    raise Pregunta("¿Querés cambiar un solo fotograma o un tramo completo?")
+                p["solo_cuadro"] = True
+                break
     inicio, fin = p["desde_ms"], p["hasta_ms"]
     if (inicio is not None and (type(inicio) is not int or not 0 <= inicio < version.fin)
             or fin is not None and (type(fin) is not int or inicio is None or not inicio < fin <= version.fin)
@@ -104,6 +157,14 @@ def validar(p, version, ficha, marcas, privados):
             or (len(marcas) == 1 and fin is not None)
             or (len(marcas) > 1 and (len(marcas) > 2 or fin != marcas[1]))):
         raise Pregunta("¿Qué instante o intervalo exacto querés cambiar? Por ejemplo, 01:15 o 01:14 a 01:16.")
+    if campos == ["unas"]:
+        try:
+            ventana(version, p)
+        except ValueError:
+            a, b = ficha["manicura"]["ventana_ms"]
+            raise Pregunta(f"El primer plano de la mano de Sheyla va de {a//60000:02}:{a%60000/1000:06.3f} "
+                           f"a {b//60000:02}:{b%60000/1000:06.3f}. "
+                           "¿Querés ese plano completo o un fotograma dentro de él?") from None
     if p["solo_cuadro"] and len(tipos) > 1:
         raise Pregunta("¿Querés cambiar solo la imagen de ese cuadro o también la intervención completa?")
     if ids or "voz" in tipos or "guion" in tipos:
@@ -116,45 +177,99 @@ def validar(p, version, ficha, marcas, privados):
 
 
 def analizar(config, version, historial, privados, interpretar=modelo.interpretar):
-    marcas = referencias(historial[-1]["texto"], version)
+    turnos = [t["texto"] for t in historial if t["rol"] == "titular"]
+    if not turnos or not all(limpio(t, privados) for t in turnos):
+        raise modelo.FalloModelo("Revisá el pedido y evitá datos privados, credenciales o enlaces.")
+    indicaciones = [CITA.sub(" ", texto) for texto in turnos]
+    marcas = referencias(turnos[-1], version)
     comprobar_tiempos(marcas, version)
-    if not marcas:
-        for turno in reversed(historial[:-1]):
-            if turno["rol"] == "titular":
-                try:
-                    previa = referencias(turno["texto"], version)
-                    comprobar_tiempos(previa, version)
-                except Pregunta:
-                    break
-                if previa:
-                    marcas = previa
-                    break
+    completo = alcance.todo(indicaciones[-1])
+    parcial = alcance.restringido(indicaciones[-1])
+    if not marcas and not completo and not parcial:
+        for texto in reversed(indicaciones[:-1]):
+            if alcance.todo(texto):
+                completo = True
+                break
+            try:
+                previa = referencias(texto, version)
+                comprobar_tiempos(previa, version)
+            except Pregunta:
+                break
+            if previa:
+                marcas = previa
+                break
+            if alcance.restringido(texto) or PUNTUAL.search(texto):
+                parcial = True
+                break
     ficha = version.ficha()
-    contexto = {"revision": ficha, "dialogo": historial, "referencias_ms": marcas}
-    p = interpretar(config, contexto)
-    if not validar(p, version, ficha, marcas, privados):
+    contexto = {"revision": ficha, "dialogo": historial, "referencias_ms": marcas,
+                "alcance_global": completo and not marcas}
+    aspecto = alcance.directo(indicaciones, ficha["catalogo_aspecto"])
+    directa = modelo.manicura_directa(indicaciones) if ficha.get("manicura") else None
+    if directa == "preguntar":
+        raise Pregunta("¿Qué forma querés para las uñas de Sheyla en ese plano?")
+    if aspecto:
+        p = dict(accion="editar", texto="Ajustar el aspecto de la escena.", tipos=["imagen"],
+                 desde_ms=marcas[0] if marcas else None, hasta_ms=marcas[1] if len(marcas) == 2 else None,
+                 solo_cuadro=False, lineas=[], campos_imagen=["aspecto"], aspecto=aspecto, caras=[], tono="")
+    elif directa == "editar":
+        p = dict(accion="editar", texto="Hacer almendradas las uñas de Sheyla.", tipos=["imagen"],
+                 desde_ms=marcas[0] if marcas else None, hasta_ms=marcas[1] if len(marcas) == 2 else None,
+                 solo_cuadro=False, lineas=[], campos_imagen=["unas"], caras=[], tono="")
+    else:
+        p = interpretar(config, contexto)
+    if isinstance(p, dict) and p.get("accion") == "editar" and isinstance(p.get("tipos"), list) and "imagen" in p["tipos"]:
+        if marcas and alcance.excluye_intervalo(indicaciones[-1]):
+            raise Pregunta("Mencionaste una excepción. ¿Qué intervalo sí querés modificar? Indicá el inicio y el fin.")
+        if completo and marcas and marcas != [0, version.fin]:
+            raise Pregunta("Veo una marca de tiempo y una indicación para todo el video. "
+                           "¿Querés el video completo o solo el tramo indicado?")
+        if (not marcas and (completo or p.get("campos_imagen") == ["aspecto"])
+                and p.get("campos_imagen") != ["unas"]):
+            if (p.get("campos_imagen") == ["aspecto"] and re.search(r"\d", indicaciones[-1])
+                    and not completo):
+                raise Pregunta("¿Es una marca de tiempo? Indicá el minuto y segundo, por ejemplo 01:20, "
+                               "o decime si querés el video completo.")
+            if parcial:
+                raise Pregunta("¿Qué tramo querés incluir o dejar fuera del cambio?")
+            if not completo and (p.get("desde_ms"), p.get("hasta_ms")) not in ((None, None), (0, version.fin)):
+                raise Pregunta("¿Querés aplicar ese cambio en todas las apariciones o en un tramo concreto?")
+            if p.get("solo_cuadro") or PUNTUAL.search(indicaciones[-1]):
+                raise Pregunta("¿Qué fotograma exacto querés modificar?")
+            p["desde_ms"], p["hasta_ms"] = 0, version.fin
+    if not validar(p, version, ficha, marcas, privados, indicaciones):
         return None
+    if p["campos_imagen"] == ["aspecto"] and p["tipos"] == ["imagen"]:
+        if alcance.aplicadas(p["aspecto"], version.visuales, ventana(version, p), version.fps):
+            raise Pregunta("Ese aspecto ya está aplicado en esta versión. ¿Qué detalle querés cambiar ahora?")
+        cuadro = p["desde_ms"] * version.fps // 1000 if p["solo_cuadro"] else None
+        p["texto"] = alcance.explicacion(p["aspecto"], p["desde_ms"], p["hasta_ms"], version.fin, cuadro)
     if "voz" in p["tipos"] and "guion" not in p["tipos"]:
         # Una versión anterior puede haber corregido parte de las frases de ese personaje.
         tonos = {l["id"]: l["tono"] for l in ficha["intervenciones"]}
         p["lineas"] = [i for i in p["lineas"] if tonos[i] != p["tono"]]
         if not p["lineas"]:
             raise Pregunta("Esa interpretación ya está aplicada. ¿Qué otro ajuste querés hacer?")
-    if "imagen" in p["tipos"]:
-        # Una aclaración sobre la cámara no da permiso para ampliar el intervalo original.
-        for turno in reversed(historial):
-            if turno["rol"] != "titular":
-                continue
-            texto = CITA.sub(" ", turno["texto"])
-            if PLANO_ENTERO.search(texto):
-                if p["solo_cuadro"] or PUNTUAL.search(texto):
-                    raise Pregunta("¿Querés cambiar un solo fotograma o el plano completo?")
-                break
-            if PUNTUAL.search(texto):
-                if p["hasta_ms"] is not None or len(p["tipos"]) > 1:
-                    raise Pregunta("¿Querés cambiar un solo fotograma o un tramo completo?")
-                p["solo_cuadro"] = True
-                break
+    if p["campos_imagen"] == ["unas"]:
+        if not directa and not re.search(r"\balmendra(?:da)?s?\b", indicaciones[-1], re.I):
+            raise Pregunta("¿Qué forma querés para las uñas de Sheyla en ese plano?")
+        a, b = ventana(version, p)
+        if any(ajuste.get("unas") == ficha["manicura"]["forma"]
+               and ajuste["desde_ms"] <= a < b <= ajuste["hasta_ms"] for ajuste in version.visuales):
+            raise Pregunta("En esta versión las uñas de Sheyla ya son almendradas en ese tramo. "
+                           "¿Qué otro detalle querés cambiar?")
+
+        def reloj(ms):
+            return f"{ms//60000:02}:{ms%60000//1000:02}" + (f".{ms%1000:03}" if ms % 1000 else "")
+
+        inicio, fin = p["desde_ms"], p["hasta_ms"]
+        if p["solo_cuadro"]:
+            periodo = f"Solo en el fotograma {inicio * version.fps // 1000} ({reloj(inicio)})"
+        elif fin is not None:
+            periodo = f"De {reloj(inicio)} a {reloj(fin)}"
+        else:
+            periodo = f"En el plano de la mano con la lima ({reloj(inicio)})"
+        p["texto"] = f"{periodo}, hacer almendradas las uñas de Sheyla. Conservar el resto de la escena."
     return p
 
 
@@ -165,4 +280,8 @@ def para_codex(version, p):
     ficha["dialogos_previos"] = version.dialogos
     if p["desde_ms"] is not None:
         ficha["cuadro_indice_cero"] = p["desde_ms"] * version.fps // 1000
+        if p["campos_imagen"] == ["unas"]:
+            # La referencia redondeada de Telegram puede señalar todavía el plano anterior.
+            primero = (ficha["manicura"]["ventana_ms"][0] * version.fps + 999) // 1000
+            ficha["cuadro_indice_cero"] = max(primero, ficha["cuadro_indice_cero"])
     return ficha

@@ -7,6 +7,10 @@ Cada tipo de video tiene su propia carpeta, guías, fuentes, producción y resul
 | Agente | Estado | Qué contiene |
 |---|---|---|
 | [Roblox IA](agentes/roblox-ia/README.md) | Dos episodios terminados · investigación en pausa | Historias 3D de bloques, motor, voces, [visor local](agentes/roblox-ia/index.html) y [184 fichas](agentes/roblox-ia/fichas/README.md) |
+| [Historias IA](agentes/historias-ia/README.md) | Piloto V1 · 41,6 s | [El tercer golpe](agentes/historias-ia/resultados/el-tercer-golpe/v01/revision.mp4) · Una finta de boxeo contada en viñetas animadas |
+| [Minecraft IA](agentes/minecraft-ia/README.md) | Piloto V1 · 43,4 s | [El último farol](agentes/minecraft-ia/resultados/el-ultimo-farol/v01/revision.mp4) · Un rescate en un valle de bloques con dos voces |
+| [Anime Tech IA](agentes/anime-tech-ia/README.md) | Piloto V1 · 44,1 s | [¿Dónde quedó mi dibujo?](agentes/anime-tech-ia/resultados/donde-quedo-mi-dibujo/v01/revision.mp4) · La RAM explicada con un dibujo y un gato |
+| [ASCII IA](agentes/ascii-ia/README.md) | Piloto V1 · 20 s | [Flor de señal](agentes/ascii-ia/resultados/flor-de-senal/v01/revision.mp4) · Un vinilo se convierte en lirios al pulso de la [música original](agentes/ascii-ia/resultados/flor-de-senal/v01/musica.wav) |
 | [8 bits IA](agentes/8-bits-ia/README.md) | En diseño | Arte de píxeles, sprites propios, paletas y animación por cuadros |
 | [Salud IA](agentes/salud-ia/README.md) | En diseño | Divulgación, trazabilidad de fuentes, privacidad y revisión especializada |
 | [Video generativo IA](agentes/generativo-ia/README.md) | En diseño | Referencias, instrucciones por plano, continuidad y presupuesto |
@@ -19,6 +23,10 @@ Cada tipo de video tiene su propia carpeta, guías, fuentes, producción y resul
 REALS/
 ├── agentes/                    Una carpeta por tipo de video
 │   ├── roblox-ia/              Piloto y herramientas que ya funcionan
+│   ├── historias-ia/           Cómic deportivo y explicación de una jugada
+│   ├── minecraft-ia/           Aventura 3D en un mundo de vóxeles
+│   ├── anime-tech-ia/          Conceptos de tecnología con sprites originales
+│   ├── ascii-ia/               Intros musicales de caracteres animados
 │   ├── 8-bits-ia/
 │   ├── salud-ia/
 │   └── generativo-ia/

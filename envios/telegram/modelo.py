@@ -70,7 +70,10 @@ CAMPOS = {
     "solo_cuadro": {"type": "boolean"},
     "lineas": {"type": "array", "items": {"type": "integer"}},
     "campos_imagen": {"type": "array", "items": {"type": "string",
-                      "enum": ["zoom", "x", "y", "luz", "expresion"]}},
+                      "enum": ["zoom", "x", "y", "luz", "expresion", "unas", "aspecto"]}},
+    "aspecto": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                  "properties": {"objetivo": {"type": "string"}, "valor": {"type": "string"}},
+                  "required": ["objetivo", "valor"]}},
     "caras": {"type": "array", "items": {"type": "object", "additionalProperties": False,
                "properties": {"personaje": {"type": "string"}, "expresion": {"type": "string"}},
                "required": ["personaje", "expresion"]}},
@@ -87,12 +90,22 @@ Si hay una duda material, acción preguntar y texto con una pregunta concreta. N
 pidiendo aprobación si ya está claro. Si se cancela, es ajeno a edición o no se admite, descartar.
 Para editar, texto debe ser la instrucción editorial completa para Codex, autónoma y fiel a todas las
 aclaraciones, sin código. Preservá lo demás. No digas que hiciste o enviaste cambios.
-Tipos: imagen para cámara, luz, encuadre o expresión disponible, guion para sustituir parlamentos,
+Tipos: imagen para cámara, luz, encuadre, expresión, aspecto o manicura disponible, guion para sustituir parlamentos,
 voz para dirección de interpretación conservando identidad. Se pueden combinar. No sustituyas una
 petición fuera de esas capacidades por algo parecido. Ofrecé una alternativa en forma de pregunta.
 Usá tiempos enteros en milisegundos. desde_ms es el instante pedido, hasta_ms el fin exclusivo solo
-si se indicó intervalo. Un instante visual requiere referencia inequívoca. solo_cuadro indica que
+si se indicó intervalo. Respetá referencias_ms del titular, incluso si una pregunta anterior del
+asistente mencionó otro tiempo. Un instante visual requiere referencia inequívoca. solo_cuadro indica que
 se pidió exclusivamente ese fotograma. Para el plano completo, usá el instante con solo_cuadro falso.
+Si alcance_global es verdadero, «todo el video», «en todos los frames» y «todas las apariciones»
+son instrucciones completas. Si cambia la imagen, usá desde_ms=0 y hasta_ms=revision.duracion_ms.
+Si pide cambiar el aspecto de un personaje u objeto sin acotar el tiempo, se entiende que es
+para todas sus apariciones. Nunca inventes que pidió un cuadro ni una expresión.
+Usá campos_imagen=["aspecto"] y aspecto=[{"objetivo":"julio.pelo","valor":"negro"}] para el
+pelo negro de Julio. Usá {"objetivo":"saltenas","valor":"horneadas"} para mejorar las salteñas.
+Usá una entrada por objetivo. Las opciones válidas las indica catalogo_aspecto. Si el objeto o color
+no figura, explicá la limitación concreta con una pregunta breve, sin sustituirlo por otro ajuste.
+Para solicitudes ajenas a aspecto usá aspecto=[]. Nunca elijas una orden editar sin campos ni tipos.
 Para voz o guion no exijas tiempo si identificás la frase o el personaje. En lineas incluí solo los
 ids de los parlamentos a modificar. Si se pide la voz de un personaje en general elegí todos sus ids.
 Si no queda claro cuál es el personaje o qué debe decir, preguntá. Mantener el texto al cambiar
@@ -100,8 +113,50 @@ solo la voz. Los cambios de guion incluyen locución y subtítulos. No inventes 
 En campos_imagen nombrá solo los parámetros que hay que modificar (x e y desplazan la cámara).
 Solo para expresion, en caras indicá cada personaje y su expresión una vez, usando exactamente
 los valores de personajes_visuales y expresiones. Si no se sabe cuál es el personaje, preguntá.
+Si revision.manicura está disponible, se puede cambiar la forma de las uñas de Sheyla a almendradas
+en el plano de su mano con la lima. Usá únicamente tipos=["imagen"], campos_imagen=["unas"],
+caras=[], lineas=[] y tono vacío. No pidas una expresión ni sustituyas el cambio por un encuadre.
+En ese plano, "minuto 1.20" y "1:20" indican desde_ms=80000 aunque la toma empiece poco después.
+"En el frame" identifica el plano. Solo si se limita explícitamente a un cuadro, usá solo_cuadro.
+Priorizá la ficha vigente y las aclaraciones del titular sobre respuestas antiguas del asistente.
+Si falta la forma, preguntá por ella. Nunca sustituyas otra forma, color o personaje por los admitidos.
 En tono elegí un único valor de tonos_admitidos si piden dirección vocal, o cadena vacía si no.
 En preguntas o descartes usá arrays vacíos, tono vacío, tiempos null y solo_cuadro falso."""
+
+
+_OBJETO = {"uñas", "unas", "manicura"}
+_FORMA = {"almendra", "almendradas", "almendrada"}
+_CONFIRMACION = {"si", "dale", "ok"}
+_MANICURA = _OBJETO | _FORMA | _CONFIRMACION | set("""
+    por favor gracias es el la las los de del en al a con que se ese este esta esa le y para
+    pero su sus un una unos solamente solo unicamente todo completo minuto minutos segundo segundos
+    frame fotograma cuadro plano mano sheyla lima limando cuando detallitos forma tipo sean
+    queden ser tuvieran tenga quiero cambiar cambia cambiale cambialas ajustar ajusta ajustale
+    ajustalas modificar modifica modificalas hacer hace hacelas hacelo pone ponelas deja dejalas
+    revisa revisar arreglar lo puedes podes
+""".split())
+
+
+def manicura_directa(turnos):
+    """Atajo para pedidos inequívocos del titular, incluidas las aclaraciones breves."""
+    # Cualquier término ajeno (otra persona, una negación, un segundo cambio…)
+    # devuelve el turno al intérprete general. No se copian fragmentos al plan.
+    palabras = set()
+    for i, turno in enumerate(reversed(turnos)):
+        texto = turno.casefold().translate(str.maketrans("áéíóú", "aeiou"))
+        texto = re.sub(r"\bno (?:muestra|se ve) (?:una |la )?(?:cara|rostro)\b", " ", texto)
+        nuevas = set(re.findall(r"[^\W\d_]+", texto))
+        if not nuevas <= _MANICURA:
+            return None
+        if i == 0 and not (nuevas & (_OBJETO | _FORMA | _CONFIRMACION) or re.search(r"\d", texto)
+                           or "plano" in nuevas and nuevas & {"todo", "completo"}):
+            return None
+        palabras.update(nuevas)
+        if "sheyla" in palabras and palabras & _OBJETO and palabras & _FORMA:
+            return "editar"
+    if "sheyla" in palabras and palabras & {"uñas", "manicura"}:
+        return "preguntar"
+    return None
 
 
 def interpretar(config, contexto):

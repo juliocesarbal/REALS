@@ -10,13 +10,18 @@ Julio aprobó el [guion de Hablar con un humano](produccion/hablar-con-un-humano
 
 - [x] Guardar 31 intervenciones con cinco voces, animar las diez escenas y comprobar las tres exportaciones. La [mezcla de Numbers](produccion/musica/hablar-con-un-humano-v1.md) conserva la pista de imagen del máster.
 - [x] Telegram confirmó los dos envíos privados de la V1 el 31 de diciembre de 2026 a las 05:26 UTC. El archivo enviado empieza por la huella `78ecc171e662`. Evitar duplicados.
-- [ ] En la primera consulta del historial, la decisión de Julio y la opinión de Cova figuraban pendientes. Consultar `python -B -m envios.telegram estado` desde la raíz para conocer el estado vigente. Los botones solo afectan la revisión.
+- [x] Comprobar que la V1 conserva sus registros de decisión y opinión al entregar la V2. Consultar `python -B -m envios.telegram estado` desde la raíz para conocer el estado vigente. Los botones solo afectan la revisión.
 
 ## Correcciones por Telegram · implementación local
 
 - [x] Conectar [el motor de correcciones](reals/edicion.py) con las dos copias entregadas y sus versiones posteriores. Validar los 5.389 cuadros y los 95 planos. La marca 01:15 de la comedia cae en la intervención 18 de Sheyla. La V4 termina antes de esa marca.
 - [x] Verificar desde Codex la conexión OAuth del MCP de ElevenLabs y recuperar en memoria una toma anterior de Sheyla. Coinciden la huella del MP3 original y las 33 palabras habladas. Las indicaciones de actuación se excluyen de los subtítulos.
-- [ ] Al activar el [asistente de correcciones](../../guias/correcciones.md) con la clave de OpenAI, comprobar el primer pedido real del titular. Revisar imagen, texto en pantalla, interpretación, sincronía, mezcla y acuses por separado. Las pruebas actuales simulan el pedido, la síntesis y la entrega. Se mantienen intactas las versiones enviadas.
+- [x] Activar el [asistente de correcciones](../../guias/correcciones.md) y recuperar la indicación del titular sobre las uñas de Sheyla en 01:20. Codex validó el cambio de [geometría 3D](reals/reencuadre/manicura.js) para los cuadros 2402 a 2433. La muestra conserva la lima, los colores y el movimiento. Las otras dos tomas mantienen la forma cuadrada que se pide después en el guion.
+- [x] Comparar los 3.600 cuadros de la [V2](produccion/hablar-con-un-humano/README.md#v2--la-mano-de-sheyla) con la primera revisión. El cambio visible se limita al primer plano, con audio AAC idéntico al de la V1. Telegram confirmó el 31 de diciembre de 2026 a las 16:14 UTC el mensaje del titular y la copia de opinión. La copia móvil de 720 × 1280 ocupa 20.954.850 bytes y su huella empieza por `f569ae1d6fc1`. Se mantiene la V1.
+- [x] Reconstruir los dos pedidos fallidos sobre la V2 y comprobar con Codex que se pueden aplicar juntos. La V3 conserva la manicura, cambia [el pelo de Julio](reals/reencuadre/aspecto.js) en toda la comedia y sustituye los cuatro modelos de la [salteña 3D](reals/reencuadre/saltena.js). Se compararon los 3.600 cuadros con la V2 y se inspeccionaron visualmente 24 momentos, incluido el cierre. El máster y la copia móvil se decodificaron sin errores ni saltos en el audio.
+- [x] Comprobar la [V3](produccion/hablar-con-un-humano/README.md#v3--las-salteñas-y-el-pelo-de-julio) y sus dos acuses. El 31 de diciembre de 2026 a las 16:39 UTC se confirmó la subida al primer intento y la copia de opinión. Se verificaron el botón Responder, el vínculo con el máster y la huella móvil `2462ec669034` de 20.955.364 bytes.
+- [ ] Consultar por separado la decisión y la opinión de cada versión. La entrega confirmada no representa una aprobación.
+- [ ] Al recibir una corrección de guion o voz, verificar la síntesis, los subtítulos, la interpretación y la sincronía. La corrección de las uñas reutiliza el audio.
 
 ## Entregas confirmadas
 

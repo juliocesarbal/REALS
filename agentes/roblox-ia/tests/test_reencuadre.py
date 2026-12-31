@@ -9,13 +9,18 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from reals import motor, reencuadre
+from reals import edicion, motor, reencuadre
 from reals.reencuadre import COMEDIA, LETRA, escena
 
 
 def ajuste(**campos):
     return {"desde_ms": 72721, "hasta_ms": 76780, "zoom": 1.1, "x": 0, "y": 0, "luz": 1,
-            "personaje": "ninguno", "expresion": "original", "transicion_ms": 0, **campos}
+            "personaje": "ninguno", "expresion": "original", "unas": "original",
+            "aspecto": [], "transicion_ms": 0, **campos}
+
+
+def manicura(**campos):
+    return {**ajuste(desde_ms=80055, hasta_ms=81115, zoom=1, unas="almendradas"), **campos}
 
 
 def guardar(ruta, texto):
@@ -34,6 +39,32 @@ class Contrato(unittest.TestCase):
                                     ajuste(zoom=1.3, luz=.5, transicion_ms=2000)], 3600)
         reencuadre.validar(LETRA, [ajuste(desde_ms=59633, hasta_ms=59634, personaje="lia",
                                          expresion="normal")], 1789)
+
+    def test_manicura_y_planes_guardados_antes_de_incorporar_unas(self):
+        self.assertEqual(edicion.MANICURA, {"personaje": "Sheyla", "forma": "almendradas",
+                                            "ventana_ms": [80055, 81115]})
+        self.assertEqual(edicion.plano(COMEDIA, 80000), [78944, 80055])
+        self.assertEqual(edicion.plano(COMEDIA, 80067), edicion.MANICURA["ventana_ms"])
+        previo = ajuste()
+        del previo["unas"]
+        reencuadre.validar(COMEDIA, [previo, manicura()], 3600)
+        self.assertNotIn("unas", previo)
+        reencuadre.validar(COMEDIA, [manicura(desde_ms=80067, hasta_ms=80068)], 3600)
+        del previo["expresion"]
+        with self.assertRaises(ValueError):
+            reencuadre.validar(COMEDIA, [previo], 3600)
+
+    def test_manicura_rechaza_otros_planos_caras_y_formas(self):
+        for datos in (
+            {"desde_ms": 80000}, {"hasta_ms": 81116}, {"hasta_ms": 80056},
+            {"desde_ms": 84566, "hasta_ms": 85347}, {"desde_ms": 88129, "hasta_ms": 89528},
+            {"personaje": "sheyla", "expresion": "normal"}, {"transicion_ms": 1},
+            {"unas": "cuadradas"}, {"unas": "original"}, {"unas": None},
+        ):
+            with self.subTest(datos=datos), self.assertRaises(ValueError):
+                reencuadre.validar(COMEDIA, [manicura(**datos)], 3600)
+        with self.assertRaisesRegex(ValueError, "uñas"):
+            reencuadre.validar(LETRA, [manicura(desde_ms=100, hasta_ms=200)], 1789)
 
     def test_errores_de_episodio_tiempo_valores_y_acciones_ajenas(self):
         for datos in (
@@ -215,6 +246,13 @@ class Preparacion(unittest.TestCase):
             self.assertNotIn("privado", str(e.exception))
             self.assertFalse(list(self.oficina.iterdir()))
 
+    def test_mano_invisible_interrumpe_la_exportacion(self):
+        self.ejecutar.side_effect = subprocess.CalledProcessError(
+            1, "node", stderr=b"La mano de Sheyla no aparece en el intervalo elegido. texto privado")
+        with self.assertRaisesRegex(ValueError, "^La mano de Sheyla no aparece en el intervalo elegido\\.$"):
+            reencuadre.renderizar(COMEDIA, self.oficina, [manicura()])
+        self.assertFalse(list(self.oficina.iterdir()))
+
 
 @unittest.skipUnless(shutil.which("node"), "Se necesita Node para la cámara simulada")
 class Reloj(unittest.TestCase):
@@ -227,10 +265,12 @@ class Reloj(unittest.TestCase):
         with TemporaryDirectory() as carpeta:
             raiz = Path(carpeta).resolve()
             guardar(raiz / "ritmo.json", json.dumps({"boca": [0] * 3600, "dialogos": ["ensayo"]}))
-            cmd, _ = escena._oficina(raiz, raiz, [])
+            cmd, _ = escena._oficina(raiz, raiz, [manicura()])
             self.ejecutar((raiz / cmd[0]).read_text("utf-8"), verificar=True)
             tomas = raiz / "produccion/motor/4-historias" / COMEDIA / "tomas.js"
             self.ejecutar(tomas.read_text("utf-8"), verificar=True)
+            self.ejecutar(tomas.with_name("manicura.js").read_text("utf-8"), verificar=True)
+            self.assertIn("prepararManicura(T,sal)", tomas.read_text("utf-8"))
             self.ejecutar(tomas.with_name("subtitulos.js").read_text("utf-8"), verificar=True)
             pantalla = tomas.with_name("pantalla.js").read_text("utf-8")
             self.ejecutar(pantalla, verificar=True)
@@ -284,6 +324,34 @@ class Reloj(unittest.TestCase):
         assert.equal(p.en(0)[0],.8);
         assert.deepEqual(p.en(3599/30),base);
         assert.deepEqual([cam.zoom,cam.view,n.renderer.toneMappingExposure],[1,null,2]);
+        """)
+
+    def test_solo_los_32_cuadros_de_la_primera_lima_llevan_unas_almendradas(self):
+        programa = (escena.ADAPTADOR / "reencuadre.js").read_text("utf-8")
+        cambios = [manicura(), ajuste(desde_ms=80055, hasta_ms=81115, zoom=1, luz=1.1)]
+        self.ejecutar(programa + "\nconst ajustes = " + json.dumps(cambios) + ";\n" + """
+        import assert from 'node:assert/strict';
+        let forma, visible, ocultar = false;
+        const n = {camera:{zoom:1,view:null},renderer:{toneMappingExposure:1},
+                   render(){return [forma,this.renderer.toneMappingExposure]}};
+        const p = {en(t){
+          visible = !ocultar && ((t>=80.055 && t<81.115) || (t>=84.566 && t<85.347)
+                                 || (t>=88.129 && t<89.528));
+          return n.render();
+        }};
+        instalar(p,n,{},ajustes,3600,nombre=>{
+          forma = nombre;
+          return visible && nombre==='almendradas';
+        });
+        for (let i=0; i<3600; i++) {
+          const esperado = i>=2402 && i<=2433 ? ['almendradas',1.1] : ['original',1];
+          assert.deepEqual(p.en(i/30),esperado);
+        }
+        assert.deepEqual(p.en(80.5),['almendradas',1.1]);
+        assert.deepEqual(p.en(84.7),['original',1]);
+        ocultar = true;
+        assert.throws(()=>p.en(80.5), /La mano de Sheyla no aparece/);
+        assert.equal(n.renderer.toneMappingExposure,1);
         """)
 
     def test_cara_invisible_interrumpe_la_revision_y_restauran_los_parametros(self):

@@ -9,6 +9,10 @@
 ```mermaid
 flowchart TD
     R["Roblox IA · motor operativo"] --> Q{"¿Superó los controles del agente?"}
+    H1["Historias IA · cómic deportivo"] --> Q
+    M1["Minecraft IA · aventura de bloques"] --> Q
+    A1["Anime Tech IA · explicación en píxeles"] --> Q
+    F1["ASCII IA · intro musical"] --> Q
     B["8 bits IA · en diseño"] -.-> Q
     S["Salud IA · en diseño"] -.-> Q
     G["Generativo IA · en diseño"] -.-> Q
@@ -57,6 +61,10 @@ flowchart TD
 REALS/
 ├── agentes/
 │   ├── roblox-ia/          Piloto, motor, visor y catálogo de historias
+│   ├── historias-ia/       Personajes articulados y cámaras del ring
+│   ├── minecraft-ia/       Escenas WebGL y modelos de bloques originales
+│   ├── anime-tech-ia/      Animación por cuadros y diagramas
+│   ├── ascii-ia/           Música, análisis de pulso y geometría de glifos
 │   ├── 8-bits-ia/          Diseño de animación por cuadros
 │   ├── salud-ia/           Diseño de divulgación y verificación de fuentes
 │   └── generativo-ia/      Diseño por planos, continuidad y coste
@@ -87,7 +95,7 @@ Los criterios de salud, los sprites de 8 bits y las cámaras de Roblox pertenece
 
 1. Crear su carpeta desde la [plantilla](plantillas/agente/README.md) y registrar el método en `guias/flujo.md`. Las [instrucciones de colaboración](guias/repositorio.md) explican cómo separar ramas y carpetas.
 2. Guardar una versión nueva en `agentes/<agente>/resultados/<episodio>/v01/revision.mp4`. Comprobar imagen, audio, contenido y permisos según esa línea.
-3. En el paso de cierre, llamar una sola vez a [`finalizar(agente, archivo, titulo)`](envios/telegram/despacho.py). El agente puede proporcionar `sha_esperado` para vincular la entrega al archivo que pasó los controles. El [ejemplo de simulación](envios/telegram/README.md) se ejecuta sin claves ni red.
+3. En el paso de cierre, llamar una sola vez a [`finalizar(agente, archivo, titulo)`](envios/telegram/despacho.py). El agente puede proporcionar `sha_esperado` para vincular la entrega al archivo que pasó los controles. El [compresor común](reals/compresion.py) conserva el máster y reduce la copia móvil a un máximo de 720p y 22 MB. Las correcciones generan esa copia antes de registrar la versión. La [subida](envios/telegram/subida.py) se recupera sobre la misma tarjeta del titular. El [ejemplo de simulación](envios/telegram/README.md) se ejecuta sin claves ni red.
 4. Revisar el acuse del titular y el de la copia por separado. El receptor de botones guarda las decisiones. Si un acuse se pierde, comprobar el estado antes de repetir.
 
 En Roblox IA, [la mezcla](agentes/roblox-ia/reals/mezcla.py) permite marcar la versión final con `--finalizar "Episodio · V2"`. Para la base de voz y efectos, [el empaquetado](agentes/roblox-ia/reals/entrega.py) usa `cerrar`. Ambos llaman al mismo módulo. El visor, la investigación y el render de prueba funcionan por separado.
@@ -97,6 +105,6 @@ En Roblox IA, [la mezcla](agentes/roblox-ia/reals/mezcla.py) permite marcar la v
 - **Git** conserva código, guías, pruebas, índices y parámetros. [Las exclusiones](.gitignore) dejan fuera los medios, los datos privados, los entornos de trabajo y todo lo que haya dentro de cada `resultados/` salvo su `README.md` directo. Una copia de Git requiere restaurar los [recursos privados del motor](agentes/roblox-ia/recursos/README.md) para reproducir el piloto.
 - **Telegram** guarda credenciales protegidas e historial de revisión fuera del repositorio. El mismo bot atiende a todas las líneas. Sigue disponible el comando anterior `python -m reals.telegram` para las instalaciones existentes.
 - **Compatibilidad** permite ejecutar los comandos históricos de Roblox desde la raíz. Los módulos de producción siguen en `agentes/roblox-ia/reals/`. Los agentes nuevos usan su propia carpeta y el módulo común de envíos.
-- **Pendiente** quedan los motores de las tres líneas nuevas, el despliegue al VPS, la operación nocturna y la publicación en redes. El [estado general](PENDIENTES.md) recoge lo que requiere otra decisión.
+- **Pendiente** quedan los motores de 8 bits, Salud y Generativo, el despliegue al VPS, la operación nocturna y la publicación en redes. El [estado general](PENDIENTES.md) recoge lo que requiere otra decisión.
 
 [Pruebas sin envíos](reals/README.md) · [Guía del bot](guias/bot.md) · [Flujo editorial](guias/flujo.md)

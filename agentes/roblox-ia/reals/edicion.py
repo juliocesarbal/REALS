@@ -17,9 +17,16 @@ ORIGINALES = (
             "c176d94e8822823883e837a7ac2399fd8733eff217240e8a40bb3f408c2ca92a",
             "La-ultima-letra-V4-Numbers.mp4", 1789, 30),
 )
+MANICURA = {"personaje": "Sheyla", "forma": "almendradas", "ventana_ms": list(reencuadre.MANICURA_MS)}
 CAPACIDADES = ("Regenerar el plano de cámara en 3D, luz, encuadre o expresión, o un único cuadro. "
+               "En Hablar con un humano se pueden hacer almendradas las uñas de Sheyla en el primer "
+               "plano de la mano con la lima (01:20.055–01:21.115). El instante 01:20.000 todavía "
+               "muestra el plano anterior. Para las uñas no hace falta pedir una expresión. "
+               "La comedia admite cambiar el color de pelo de cualquier integrante del elenco y "
+               "mejorar todas las salteñas con una masa dorada y repulgue de horno. "
+               "El catálogo de aspecto se aplica a todas las apariciones o al intervalo solicitado. "
                "Reescribir intervenciones y cambiar el tono con la misma voz en el mismo tiempo. "
-               "No cambiar identidad, personajes, duración, objetos, música ni estructura de escenas.")
+               "No cambiar identidad, personajes, duración, otros objetos, música ni estructura de escenas.")
 
 # Anclas de las dos ediciones entregadas, en ms de la línea de tiempo original.
 # No modificar cortes por buscar una palabra que una corrección pudiera haber cambiado.
@@ -27,7 +34,7 @@ CORTES = {
     "hablar-con-un-humano": (
         0, 887, 2372, 3502, 6420, 8006, 13024, 16904, 18129, 20010, 23520, 25500, 27560,
         29947, 32160, 34267, 36779, 37864, 40260, 42947, 48606, 52179, 55391, 58738, 61935,
-        62478, 62882, 63314, 64097, 66770, 68366, 69485, 72721, 76780, 78944, 80055, 81115,
+        62478, 62882, 63314, 64097, 66770, 68366, 69485, 72721, 76780, 78944, *reencuadre.MANICURA_MS,
         82944, 84566, 85347, 88129, 89528, 91299, 92926, 96778, 99412, 102768, 104725,
         105568, 108910, 110065, 112587, 114912, 116235, 120000),
     "la-ultima-letra": (
@@ -90,6 +97,8 @@ def ejecutar(datos):
     except Exception as exc:
         # No registrar el guion, identificadores, entorno, archivos ni respuestas de la API.
         (destino / "fallo.txt").write_text(f"{fase} · {type(exc).__name__}\n", encoding="utf-8")
+        if fase == "render" and isinstance(exc, reencuadre.FueraDePlano):
+            return 5
         return {"locución": 3, "recursos": 4}.get(fase, 2)
     return 0
 

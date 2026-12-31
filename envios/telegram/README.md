@@ -6,21 +6,43 @@ Todos los agentes usan este único módulo. Un motor termina sus controles, guar
 
 ## Probar sin enviar
 
+En Windows, [iniciar.cmd](iniciar.cmd) localiza la raíz de REALS aunque la terminal esté en otra carpeta. Desde PowerShell usá `& "ruta completa al archivo iniciar.cmd" --simular` para probar el asistente sin conexión. Si el receptor está apagado, abrí el archivo con doble clic para iniciarlo. [Guía de inicio](../../guias/correcciones.md#activar-el-receptor-local).
+
 Desde la raíz de REALS, con el piloto disponible en el equipo, ejecutá esta simulación.
 
 ```powershell
 python -m envios.telegram finalizar roblox-ia agentes/roblox-ia/resultados/La-ultima-letra-V4-Numbers.mp4 --titulo "La última letra · V4" --simular
 ```
 
-Devuelve dimensiones, segundos redondeados y huella SHA-256. Esta ruta de prueba termina antes de leer las credenciales, abrir SQLite o contactar a Telegram. La V4 ya se entregó en su momento.
+Devuelve dimensiones, segundos redondeados y huella SHA-256. Indica si hace falta comprimir. Esta ruta de prueba termina antes de crear copias, leer las credenciales, abrir SQLite o contactar a Telegram. La V4 ya se entregó en su momento.
+
+## Copia móvil y recuperación
+
+La [compresión común](../../reals/compresion.py) conserva el máster. Para preparar una copia local de un MP4 en los resultados del agente usá `python -B -m envios.telegram comprimir AGENTE ARCHIVO`. Produce `<nombre>-720p.mp4` si hace falta reducir la imagen o el peso. Evita sobrescribir archivos y no envía nada.
+
+`finalizar` aplica la misma reducción cuando se le entrega un máster grande. El MP4 móvil usa H.264, audio AAC, índice al principio, hasta 720 × 1280 en vertical y hasta 22 MB. Se verifican los cuadros, las dimensiones, el audio y la duración. Si la pista original es AAC se copian sus paquetes y se comprueba su huella. El registro asocia el máster y la copia transmitida para evitar duplicados.
+
+El bot reserva una tarjeta privada, guarda su identificador y coloca el video sobre ella. Después de una interrupción comprueba primero si la tarjeta ya tiene video. Solo vuelve a cargar los bytes si Telegram confirma que queda texto. El receptor con `--asistente` puede recuperar la misma tarjeta incluso después de reiniciar. Si se pierde el acuse de la reserva o de la copia al invitado, seguí el [procedimiento de verificación](../../guias/bot.md#enviar-una-revisión-solicitada).
 
 ## Responder con una corrección
 
 El titular puede responder al MP4 para ajustar una escena, el guion o la interpretación. En el modo `atender --asistente`, las dudas se resuelven en el chat antes de pasar el pedido a Codex. Las tomas nuevas usan el MCP de ElevenLabs conectado a Codex. La [guía de correcciones](../../guias/correcciones.md) explica cómo configurar y activar el receptor único, qué versiones admite y cómo evitar repeticiones.
 
+El [alcance](alcance.py) sale de los mensajes del titular. «Todo el video» abarca la duración de la revisión respondida. Para cambios de aspecto, el agente publica su catálogo y Codex devuelve los objetos y valores solicitados. Una contradicción se resuelve en la misma conversación. La simulación incluye las salteñas y el pelo de Julio, tanto por separado como en un solo pedido.
+
+Las recuperaciones de pedidos anteriores a una ampliación del motor son locales. `entregar_revisada` revalida una aclaración pendiente. `entregar_conjunto` requiere que el editor identifique los errores recientes, aporte los textos revisados y compruebe una única versión con los cambios de aspecto coincidentes. Se verifican la misma revisión, los dos destinos y la ausencia de otra entrega. El receptor no reprocesa errores cerrados por iniciativa propia.
+
 ```powershell
 python -B -m envios.telegram atender --asistente --simular
 ```
+
+### Copia con botón Responder
+
+Las nuevas correcciones incluyen **↩️ Responder** debajo de las decisiones del titular. El invitado recibe únicamente los botones de opinión.
+
+Cuando el titular pide otra copia de un video ya recibido, `python -B -m envios.telegram reenviar HUELLA_COMPLETA` permite enviarle una tarjeta de corrección privada con **↩️ Responder**. Usá la huella del MP4 de Telegram de la revisión confirmada. Para comprobar una de las dos versiones originales sin enviar nada, añadí `--simular`. El botón requiere un receptor actualizado con `atender --asistente`.
+
+[responder.py](responder.py) vincula la copia y la pregunta con la revisión original. Conserva su decisión y su menú. No vuelve a mandar el video al invitado. Se admite una tarjeta por revisión y destinatario. Si falta el acuse, verificá el chat antes de volver a intentarlo.
 
 ## Integrar un agente
 
@@ -37,7 +59,7 @@ def cerrar_revision(agente, archivo, episodio, version, huella):
 ```
 
 - `agente` identifica la carpeta bajo `agentes/`, por ejemplo `8-bits-ia`.
-- `archivo` es una ruta absoluta o relativa al directorio de ejecución. El MP4 debe estar dentro de `agentes/<agente>/resultados/`, sin enlaces a otros destinos. Se aceptan hasta 50.000.000 de bytes. La comprobación del contenedor complementa la revisión de contenido del agente.
+- `archivo` es una ruta absoluta o relativa al directorio de ejecución. El MP4 debe estar dentro de `agentes/<agente>/resultados/`, sin enlaces a otros destinos. El máster puede superar 50 MB. La comprobación del contenedor complementa la revisión de contenido del agente.
 - `titulo` identifica episodio y versión. El primer renglón también lo recibe el invitado. El título completo con el prefijo del agente admite hasta 200 caracteres. No incluir datos privados.
 - `sha_esperado` vincula el archivo al control técnico del agente. El envío vuelve a verificar la misma huella antes de transmitir.
 - Para procesos que no usan Python, invocar `python -m envios.telegram finalizar AGENTE ARCHIVO --titulo "Episodio · V2" --sha256 HUELLA`. Reservar esta orden para el paso final de la producción. Guardar o copiar un MP4 en una carpeta, por sí solo, no lo envía.
@@ -48,6 +70,8 @@ def cerrar_revision(agente, archivo, episodio, version, huella):
 |---|---|
 | [despacho.py](despacho.py) | Entrada común, comprobación del archivo, simulación y consulta previa para evitar duplicados. |
 | [telegram.py](telegram.py) | Conexión, titular, botones, reserva del envío y registro local. |
+| [subida.py](subida.py) | Transferencia sobre una sola tarjeta, verificación de acuses, pausas y recuperación. |
+| [responder.py](responder.py) | Botón privado, copia solicitada y asociación de la respuesta con la versión. |
 | [cambios.py](cambios.py) | Respuestas del titular, vínculo con la revisión, cola, cancelación y recuperación. |
 | [modelo.py](modelo.py) y [pedido.py](pedido.py) | Lectura de la configuración de OpenAI, interpretación y validación de referencias. |
 | [asistente.py](asistente.py) | Preguntas, trabajo de edición y entrega después de los controles. |

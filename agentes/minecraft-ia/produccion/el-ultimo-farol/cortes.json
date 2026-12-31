@@ -1,0 +1,44 @@
+[
+  {
+    "voz": "narrador",
+    "desde": 0,
+    "hasta": 12,
+    "inicio": 0
+  },
+  {
+    "voz": "nara",
+    "desde": 0,
+    "hasta": 2,
+    "inicio": 12.04
+  },
+  {
+    "voz": "narrador",
+    "desde": 12,
+    "hasta": 22.32,
+    "inicio": 14.1
+  },
+  {
+    "voz": "nara",
+    "desde": 2,
+    "hasta": 3.39,
+    "inicio": 24.42
+  },
+  {
+    "voz": "narrador",
+    "desde": 22.32,
+    "hasta": 26.12,
+    "inicio": 25.89
+  },
+  {
+    "voz": "nara",
+    "desde": 3.39,
+    "hasta": 5.6,
+    "inicio": 29.83
+  },
+  {
+    "voz": "narrador",
+    "desde": 26.12,
+    "hasta": 36.08,
+    "inicio": 32.54
+  }
+]

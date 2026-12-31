@@ -1,6 +1,5 @@
 """Correcciones sin red ni medios. Archivos de texto temporales y FFmpeg simulado."""
 import json
-import os
 from pathlib import Path
 from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
@@ -36,6 +35,8 @@ class Revision(unittest.TestCase):
         self.niveles = self.enterContext(patch.object(mezcla, "medir", return_value={"I": -15, "Peak": -2}))
         self.origen = self.enterContext(patch.object(mezcla, "origen", side_effect=lambda f, k, h: self.out/f[k]))
         self.montaje = self.enterContext(patch.object(mezcla, "mezclar", side_effect=self.mezclar))
+        self.compresor = self.enterContext(patch.object(exportacion.compresion, "comprimir",
+                                                       side_effect=self.comprimir))
         self.destino = self.out/COMEDIA/"v02"
 
     def preparar(self, episodio=COMEDIA, version="v02", *, voz=False):
@@ -55,10 +56,20 @@ class Revision(unittest.TestCase):
         self.assertIn("-xerror", cmd)
         if "-progress" in cmd:
             progreso, log = lectura(self.cuadros)
+            if Path(cmd[cmd.index("-i")+1]).name == "telegram.mp4":
+                log = log.replace("1080x1920", "720x1280")
             return CompletedProcess(cmd, 0, progreso.encode(), log.encode())
-        if cmd[-1] != os.devnull:
-            Path(cmd[-1]).write_bytes(b"copia" if "-pass" in cmd else b"base")
+        Path(cmd[-1]).write_bytes(b"base")
         return CompletedProcess(cmd, 0, b"", b"")
+
+    def comprimir(self, origen, destino, *, ffmpeg):
+        self.assertEqual(ffmpeg, "ffmpeg-ficticio")
+        self.assertEqual(origen.name, "revision.mp4")
+        self.assertEqual(origen.read_bytes(), b"marca de mezcla")
+        self.assertEqual(destino.name, "telegram.mp4")
+        self.assertFalse(destino.exists())
+        destino.write_bytes(b"copia")
+        return destino
 
     def mezclar(self, ficha, ruta):
         self.assertEqual(ficha["sha256_base"], mezcla.huella(self.out/ficha["base"]))
@@ -68,23 +79,29 @@ class Revision(unittest.TestCase):
         ruta.with_suffix(".mezcla.json").write_text(json.dumps(meta))
         return meta
 
-    def test_comedia_conserva_la_pista_original_y_registra_las_tres_huellas_sin_recomprimir(self):
+    def test_comedia_conserva_la_pista_original_y_registra_las_tres_huellas(self):
         args = self.preparar()
         envio = revision.exportar(*args)
         self.assertEqual(envio, self.destino/"telegram.mp4")
-        self.assertEqual(envio.read_bytes(), (self.destino/"revision.mp4").read_bytes())
+        self.assertEqual(envio.read_bytes(), b"copia")
+        self.assertEqual((self.destino/"revision.mp4").read_bytes(), b"marca de mezcla")
+        self.assertEqual((self.destino/"voz-efectos.mp4").read_bytes(), b"base")
         self.assertEqual(self.imagen.read_bytes(), b"marca de imagen")
         self.assertEqual(self.origen.call_args.args[1:], ("audio_pcm", "sha256_pcm"))
         self.assertIn(str(self.out/COMEDIA/"v01"/"voz-efectos.wav"), self.ff.call_args_list[0].args[0])
         self.assertFalse(any("-pass" in c.args[0] for c in self.ff.call_args_list))
         controles = json.loads((self.destino/"control"/"exportacion.json").read_text("utf-8"))
         self.assertEqual([f["archivo"] for f in controles], list(exportacion.SALIDAS))
+        self.assertEqual([(f["ancho"], f["alto"]) for f in controles],
+                         [(1080, 1920), (1080, 1920), (720, 1280)])
+        self.assertEqual(controles[2]["sha256_master"], controles[1]["sha256"])
         for fila in controles:
             self.assertEqual(fila["sha256"], mezcla.huella(self.destino/fila["archivo"]))
             self.assertEqual((fila["fotogramas"], fila["muestras"]), (3600, 120*48000))
         with self.assertRaisesRegex(ValueError, "Ya hay"):
             revision.exportar(*args)
         self.montaje.assert_called_once()
+        self.compresor.assert_called_once()
 
     def test_comedia_con_dialogo_renovado_usa_el_wav_nuevo_en_ambas_copias(self):
         revision.exportar(*self.preparar(voz=True))
@@ -111,16 +128,16 @@ class Revision(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("-c:a")+1], "copy")
         self.assertNotIn("audio_pcm", self.montaje.call_args.args[0])
 
-    @patch.object(exportacion, "TOPE", 8)
-    def test_dos_pasadas_solo_para_la_copia_grande_y_sin_recodificar_el_audio(self):
-        envio = revision.exportar(*self.preparar())
+    def test_piloto_tambien_comprime_desde_el_master_aunque_quepa_en_telegram(self):
+        envio = revision.exportar(*self.preparar(PILOTO, "v05"))
+        self.compresor.assert_called_once()
         self.assertEqual(envio.read_bytes(), b"copia")
-        primera, segunda = [c.args[0] for c in self.ff.call_args_list if "-pass" in c.args[0]]
-        self.assertEqual(primera[-1], os.devnull)
-        self.assertIn("-an", primera)
-        self.assertEqual(segunda[segunda.index("-c:a")+1], "copy")
-        self.assertEqual(segunda[segunda.index("-pass")+1], "2")
-        self.assertIn("-n", segunda)
+
+    def test_no_acepta_como_movil_una_copia_de_1080p(self):
+        with patch.object(exportacion, "_procesar", return_value=lectura(3600)), \
+                self.assertRaisesRegex(ValueError, "720"):
+            exportacion._control(self.out/"marca", 3600, movil=True)
+        self.niveles.assert_not_called()
 
     def test_rechaza_otros_episodios_versiones_originales_y_entradas_cruzadas(self):
         args = self.preparar()
@@ -189,8 +206,8 @@ class Revision(unittest.TestCase):
             revision.exportar(*args)
         self.assertEqual(list(self.destino.iterdir()), [self.imagen])
 
-    @patch.object(exportacion, "TOPE", 4)
+    @patch.object(exportacion.compresion, "TOPE", 4)
     def test_copia_aun_grande_se_descarta(self):
-        with self.assertRaisesRegex(ValueError, "50 MB"):
+        with self.assertRaisesRegex(ValueError, "22 MB"):
             revision.exportar(*self.preparar())
         self.assertEqual(list(self.destino.iterdir()), [self.imagen])

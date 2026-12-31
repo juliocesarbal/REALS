@@ -36,7 +36,7 @@ El 31 de diciembre de 2026 UTC, el titular pidió que el segundo destinatario re
 
 - El receptor del segundo chat puede elegir **👍 Me gustó**, **🛠 Haría cambios** o **👎 No me convenció**. Puede corregir su voto. La marca de selección cambia en su tarjeta. El titular ve la opinión en la suya y conserva los botones de aprobación mientras la decisión siga abierta.
 - El bot consulta [getChat](https://core.telegram.org/bots/api#getchat), confirma que el destino es privado y distinto del titular y usa [copyMessage](https://core.telegram.org/bots/api#copymessage) con una descripción nueva y protección de contenido. La tarjeta incluye solo el primer renglón del título de los envíos corrientes. Reservar las notas privadas para líneas posteriores. Nunca escribir secretos en el título.
-- El titular recibe la revisión mediante `sendVideo`. Solo después del acuse se solicita la copia para opinar. Un envío normal nuevo sigue ambos pasos en la misma ejecución. No se vigilan directorios. Preparar una prueba o renderizar un archivo no dispara una entrega.
+- El titular recibe una tarjeta protegida. El bot guarda su identificador y coloca el video en ese mismo mensaje mediante [editMessageMedia](https://core.telegram.org/bots/api#editmessagemedia). Solo después del acuse del video pide la [copia para opinar](https://core.telegram.org/bots/api#copymessage). No se vigilan directorios. Preparar una prueba o renderizar un archivo no dispara una entrega.
 - Las pulsaciones de opinión y revisión usan claves de tarjeta, tablas y permisos distintos. Un voto negativo no revoca una aprobación. Ver el video, recibirlo o decir que gustó en otra conversación tampoco simula pulsaciones.
 - Si el titular recibió un archivo y el segundo envío fue rechazado expresamente, `python -m reals.telegram opinar HUELLA_COMPLETA --detalle "Título y versión"` permite repetir solo esa copia. No usarlo si el envío quedó incierto. Una copia ya confirmada se conserva.
 
@@ -83,14 +83,16 @@ Solo si el proceso mostrado ejecuta `-m reals.telegram atender` o `-m envios.tel
 
 ## Enviar una revisión solicitada
 
-Elegí el título y un archivo local ya controlado. El límite adoptado es 50.000.000 de bytes por [sendVideo](https://core.telegram.org/bots/api#sendvideo). La V4 con Numbers ya se entregó. El ejemplo comprueba el archivo sin enviarlo y luego permite consultar el historial local. Para cerrar una versión nueva usá la [interfaz de entrega](../envios/telegram/README.md).
+Elegí el título y un archivo local ya controlado. El [compresor](../reals/compresion.py) prepara un MP4 de hasta 22 MB y 720p para el envío. Conserva el máster a su resolución original. La V4 con Numbers ya se entregó. El ejemplo comprueba el archivo sin enviarlo y luego permite consultar el historial local. Para cerrar una versión nueva usá la [interfaz de entrega](../envios/telegram/README.md).
 
 ```powershell
 python -m envios.telegram finalizar roblox-ia agentes/roblox-ia/resultados/La-ultima-letra-V4-Numbers.mp4 --titulo "La última letra · V4" --simular
 python -m envios.telegram estado
 ```
 
-**Si el registro dice «sin confirmar»**, comparar el mensaje con el chat antes de tomar cualquier medida. No cambiar la huella ni el nombre para forzar el reintento. Un fallo al actualizar los botones no anula la decisión de SQLite. Revisar el estado local, la conexión y la existencia de otro receptor si el bot no responde.
+**Si la subida se corta**, consultá `estado` y mantené activo el receptor con `--asistente`. Cada ciclo admite hasta cuatro intentos. Si el error es temporal y se conoce la tarjeta, se admiten tres ciclos adicionales después de 1, 5 y 15 minutos, respetando el [tiempo de espera de Telegram](https://core.telegram.org/bots/api#responseparameters). Si el proceso se cerró en mitad de una carga, la reserva queda protegida 15 minutos desde el último intento.
+
+Antes de volver a subir el archivo, el bot comprueba que [pueda editar el texto](https://core.telegram.org/bots/api#editmessagetext) del mensaje reservado. Si la tarjeta ya contiene video, [actualiza el pie](https://core.telegram.org/bots/api#editmessagecaption) y verifica los datos del medio recibido. El bot no crea una segunda tarjeta para recuperar la subida. Si se perdió el identificador inicial, cambiaron los destinatarios o falta el acuse de una copia al invitado, comprobá el chat antes de repetir. Nunca cambies la huella ni el nombre para forzar un envío. Un fallo al actualizar los botones conserva la decisión en SQLite.
 
 ## Datos privados y rotación
 

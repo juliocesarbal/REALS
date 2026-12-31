@@ -1,0 +1,707 @@
+{
+  "duracion": 44.1,
+  "frases": [
+    {
+      "inicio": 0.07,
+      "fin": 1.92,
+      "texto": "¡Michi! ¿Dónde quedó mi dibujo?"
+    },
+    {
+      "inicio": 2.4,
+      "fin": 7.52,
+      "texto": "Mi gato apagó la compu con la pata. Y cuando volví a abrir el archivo, ¡le faltaban los bigotes!"
+    },
+    {
+      "inicio": 8.053,
+      "fin": 9.76,
+      "texto": "La pista está en la RAM."
+    },
+    {
+      "inicio": 9.8,
+      "fin": 14.08,
+      "texto": "Cuando abrís un dibujo, el programa carga los datos que necesita en esa memoria."
+    },
+    {
+      "inicio": 14.12,
+      "fin": 18.88,
+      "texto": "Es como tu mesa de trabajo. Ahí podés cambiar un montón de píxeles rapidísimo."
+    },
+    {
+      "inicio": 18.947,
+      "fin": 20.48,
+      "texto": "¿Y si llenás la mesa?"
+    },
+    {
+      "inicio": 20.52,
+      "fin": 25.68,
+      "texto": "El sistema puede pasar partes que usás poco al disco. Traerlas de vuelta lleva más tiempo."
+    },
+    {
+      "inicio": 25.76,
+      "fin": 29.28,
+      "texto": "Ahora, la RAM necesita energía para conservar los datos."
+    },
+    {
+      "inicio": 29.36,
+      "fin": 33.6,
+      "texto": "Yo había guardado la cara en el disco. Los bigotes seguían solo en la RAM."
+    },
+    {
+      "inicio": 33.68,
+      "fin": 37.12,
+      "texto": "Sin autoguardado, al apagar la compu, perdí esos cambios."
+    },
+    {
+      "inicio": 37.2,
+      "fin": 41.2,
+      "texto": "Ahora dibujo un bigote, guardo. Otro bigote, guardo."
+    },
+    {
+      "inicio": 41.269,
+      "fin": 43.28,
+      "texto": "Y a vos, Michi, te guardo el teclado."
+    }
+  ],
+  "palabras": [
+    {
+      "text": "¡Michi!",
+      "start": 0.07,
+      "end": 0.68
+    },
+    {
+      "text": "¿Dónde",
+      "start": 0.8,
+      "end": 1.04
+    },
+    {
+      "text": "quedó",
+      "start": 1.08,
+      "end": 1.28
+    },
+    {
+      "text": "mi",
+      "start": 1.32,
+      "end": 1.36
+    },
+    {
+      "text": "dibujo?",
+      "start": 1.4,
+      "end": 1.92
+    },
+    {
+      "text": "Mi",
+      "start": 2.4,
+      "end": 2.48
+    },
+    {
+      "text": "gato",
+      "start": 2.52,
+      "end": 2.72
+    },
+    {
+      "text": "apagó",
+      "start": 2.76,
+      "end": 2.96
+    },
+    {
+      "text": "la",
+      "start": 3.04,
+      "end": 3.12
+    },
+    {
+      "text": "compu",
+      "start": 3.2,
+      "end": 3.36
+    },
+    {
+      "text": "con",
+      "start": 3.44,
+      "end": 3.52
+    },
+    {
+      "text": "la",
+      "start": 3.56,
+      "end": 3.6
+    },
+    {
+      "text": "pata.",
+      "start": 3.68,
+      "end": 4.24
+    },
+    {
+      "text": "Y",
+      "start": 4.4,
+      "end": 4.48
+    },
+    {
+      "text": "cuando",
+      "start": 4.56,
+      "end": 4.72
+    },
+    {
+      "text": "volví",
+      "start": 4.8,
+      "end": 4.96
+    },
+    {
+      "text": "a",
+      "start": 5.04,
+      "end": 5.067
+    },
+    {
+      "text": "abrir",
+      "start": 5.093,
+      "end": 5.28
+    },
+    {
+      "text": "el",
+      "start": 5.32,
+      "end": 5.36
+    },
+    {
+      "text": "archivo,",
+      "start": 5.44,
+      "end": 6.16
+    },
+    {
+      "text": "¡le",
+      "start": 6.187,
+      "end": 6.24
+    },
+    {
+      "text": "faltaban",
+      "start": 6.32,
+      "end": 6.64
+    },
+    {
+      "text": "los",
+      "start": 6.72,
+      "end": 6.8
+    },
+    {
+      "text": "bigotes!",
+      "start": 6.88,
+      "end": 7.52
+    },
+    {
+      "text": "La",
+      "start": 8.053,
+      "end": 8.08
+    },
+    {
+      "text": "pista",
+      "start": 8.24,
+      "end": 8.56
+    },
+    {
+      "text": "está",
+      "start": 8.64,
+      "end": 8.827
+    },
+    {
+      "text": "en",
+      "start": 8.853,
+      "end": 8.88
+    },
+    {
+      "text": "la",
+      "start": 8.96,
+      "end": 9.04
+    },
+    {
+      "text": "RAM.",
+      "start": 9.12,
+      "end": 9.76
+    },
+    {
+      "text": "Cuando",
+      "start": 9.8,
+      "end": 9.92
+    },
+    {
+      "text": "abrís",
+      "start": 10,
+      "end": 10.16
+    },
+    {
+      "text": "un",
+      "start": 10.24,
+      "end": 10.32
+    },
+    {
+      "text": "dibujo,",
+      "start": 10.4,
+      "end": 10.88
+    },
+    {
+      "text": "el",
+      "start": 10.92,
+      "end": 10.96
+    },
+    {
+      "text": "programa",
+      "start": 11.04,
+      "end": 11.52
+    },
+    {
+      "text": "carga",
+      "start": 11.56,
+      "end": 11.76
+    },
+    {
+      "text": "los",
+      "start": 11.84,
+      "end": 11.92
+    },
+    {
+      "text": "datos",
+      "start": 12.08,
+      "end": 12.24
+    },
+    {
+      "text": "que",
+      "start": 12.28,
+      "end": 12.32
+    },
+    {
+      "text": "necesita",
+      "start": 12.4,
+      "end": 12.88
+    },
+    {
+      "text": "en",
+      "start": 12.96,
+      "end": 13.04
+    },
+    {
+      "text": "esa",
+      "start": 13.12,
+      "end": 13.28
+    },
+    {
+      "text": "memoria.",
+      "start": 13.4,
+      "end": 14.08
+    },
+    {
+      "text": "Es",
+      "start": 14.12,
+      "end": 14.16
+    },
+    {
+      "text": "como",
+      "start": 14.24,
+      "end": 14.4
+    },
+    {
+      "text": "tu",
+      "start": 14.44,
+      "end": 14.48
+    },
+    {
+      "text": "mesa",
+      "start": 14.56,
+      "end": 14.72
+    },
+    {
+      "text": "de",
+      "start": 14.8,
+      "end": 14.88
+    },
+    {
+      "text": "trabajo.",
+      "start": 14.92,
+      "end": 15.68
+    },
+    {
+      "text": "Ahí",
+      "start": 15.76,
+      "end": 15.92
+    },
+    {
+      "text": "podés",
+      "start": 16.08,
+      "end": 16.24
+    },
+    {
+      "text": "cambiar",
+      "start": 16.32,
+      "end": 16.64
+    },
+    {
+      "text": "un",
+      "start": 16.72,
+      "end": 16.8
+    },
+    {
+      "text": "montón",
+      "start": 16.96,
+      "end": 17.28
+    },
+    {
+      "text": "de",
+      "start": 17.32,
+      "end": 17.36
+    },
+    {
+      "text": "píxeles",
+      "start": 17.44,
+      "end": 17.76
+    },
+    {
+      "text": "rapidísimo.",
+      "start": 17.84,
+      "end": 18.88
+    },
+    {
+      "text": "¿Y",
+      "start": 18.947,
+      "end": 19.08
+    },
+    {
+      "text": "si",
+      "start": 19.2,
+      "end": 19.28
+    },
+    {
+      "text": "llenás",
+      "start": 19.36,
+      "end": 19.52
+    },
+    {
+      "text": "la",
+      "start": 19.6,
+      "end": 19.68
+    },
+    {
+      "text": "mesa?",
+      "start": 19.76,
+      "end": 20.48
+    },
+    {
+      "text": "El",
+      "start": 20.52,
+      "end": 20.56
+    },
+    {
+      "text": "sistema",
+      "start": 20.64,
+      "end": 20.96
+    },
+    {
+      "text": "puede",
+      "start": 21.04,
+      "end": 21.2
+    },
+    {
+      "text": "pasar",
+      "start": 21.32,
+      "end": 21.6
+    },
+    {
+      "text": "partes",
+      "start": 21.68,
+      "end": 21.92
+    },
+    {
+      "text": "que",
+      "start": 21.96,
+      "end": 22
+    },
+    {
+      "text": "usás",
+      "start": 22.04,
+      "end": 22.32
+    },
+    {
+      "text": "poco",
+      "start": 22.427,
+      "end": 22.64
+    },
+    {
+      "text": "al",
+      "start": 22.72,
+      "end": 22.88
+    },
+    {
+      "text": "disco.",
+      "start": 22.96,
+      "end": 23.6
+    },
+    {
+      "text": "Traerlas",
+      "start": 23.68,
+      "end": 23.92
+    },
+    {
+      "text": "de",
+      "start": 24,
+      "end": 24.08
+    },
+    {
+      "text": "vuelta",
+      "start": 24.12,
+      "end": 24.4
+    },
+    {
+      "text": "lleva",
+      "start": 24.48,
+      "end": 24.72
+    },
+    {
+      "text": "más",
+      "start": 24.773,
+      "end": 24.88
+    },
+    {
+      "text": "tiempo.",
+      "start": 24.96,
+      "end": 25.68
+    },
+    {
+      "text": "Ahora,",
+      "start": 25.76,
+      "end": 26.267
+    },
+    {
+      "text": "la",
+      "start": 26.293,
+      "end": 26.32
+    },
+    {
+      "text": "RAM",
+      "start": 26.48,
+      "end": 26.8
+    },
+    {
+      "text": "necesita",
+      "start": 26.853,
+      "end": 27.2
+    },
+    {
+      "text": "energía",
+      "start": 27.36,
+      "end": 27.76
+    },
+    {
+      "text": "para",
+      "start": 27.84,
+      "end": 27.92
+    },
+    {
+      "text": "conservar",
+      "start": 28,
+      "end": 28.4
+    },
+    {
+      "text": "los",
+      "start": 28.48,
+      "end": 28.56
+    },
+    {
+      "text": "datos.",
+      "start": 28.76,
+      "end": 29.28
+    },
+    {
+      "text": "Yo",
+      "start": 29.36,
+      "end": 29.44
+    },
+    {
+      "text": "había",
+      "start": 29.48,
+      "end": 29.68
+    },
+    {
+      "text": "guardado",
+      "start": 29.76,
+      "end": 30
+    },
+    {
+      "text": "la",
+      "start": 30.04,
+      "end": 30.08
+    },
+    {
+      "text": "cara",
+      "start": 30.24,
+      "end": 30.4
+    },
+    {
+      "text": "en",
+      "start": 30.44,
+      "end": 30.48
+    },
+    {
+      "text": "el",
+      "start": 30.56,
+      "end": 30.64
+    },
+    {
+      "text": "disco.",
+      "start": 30.76,
+      "end": 31.28
+    },
+    {
+      "text": "Los",
+      "start": 31.36,
+      "end": 31.44
+    },
+    {
+      "text": "bigotes",
+      "start": 31.52,
+      "end": 32
+    },
+    {
+      "text": "seguían",
+      "start": 32.08,
+      "end": 32.48
+    },
+    {
+      "text": "solo",
+      "start": 32.533,
+      "end": 32.64
+    },
+    {
+      "text": "en",
+      "start": 32.72,
+      "end": 32.76
+    },
+    {
+      "text": "la",
+      "start": 32.8,
+      "end": 32.88
+    },
+    {
+      "text": "RAM.",
+      "start": 32.96,
+      "end": 33.6
+    },
+    {
+      "text": "Sin",
+      "start": 33.68,
+      "end": 33.76
+    },
+    {
+      "text": "autoguardado,",
+      "start": 33.84,
+      "end": 34.64
+    },
+    {
+      "text": "al",
+      "start": 34.68,
+      "end": 34.72
+    },
+    {
+      "text": "apagar",
+      "start": 34.8,
+      "end": 35.04
+    },
+    {
+      "text": "la",
+      "start": 35.12,
+      "end": 35.2
+    },
+    {
+      "text": "compu,",
+      "start": 35.28,
+      "end": 35.68
+    },
+    {
+      "text": "perdí",
+      "start": 35.76,
+      "end": 36
+    },
+    {
+      "text": "esos",
+      "start": 36.08,
+      "end": 36.24
+    },
+    {
+      "text": "cambios.",
+      "start": 36.32,
+      "end": 37.12
+    },
+    {
+      "text": "Ahora",
+      "start": 37.2,
+      "end": 37.44
+    },
+    {
+      "text": "dibujo",
+      "start": 37.6,
+      "end": 37.92
+    },
+    {
+      "text": "un",
+      "start": 37.96,
+      "end": 38
+    },
+    {
+      "text": "bigote,",
+      "start": 38.08,
+      "end": 38.72
+    },
+    {
+      "text": "guardo.",
+      "start": 38.8,
+      "end": 39.44
+    },
+    {
+      "text": "Otro",
+      "start": 39.48,
+      "end": 39.68
+    },
+    {
+      "text": "bigote,",
+      "start": 39.76,
+      "end": 40.4
+    },
+    {
+      "text": "guardo.",
+      "start": 40.48,
+      "end": 41.2
+    },
+    {
+      "text": "Y",
+      "start": 41.269,
+      "end": 41.28
+    },
+    {
+      "text": "a",
+      "start": 41.36,
+      "end": 41.4
+    },
+    {
+      "text": "vos,",
+      "start": 41.44,
+      "end": 41.64
+    },
+    {
+      "text": "Michi,",
+      "start": 41.68,
+      "end": 42.16
+    },
+    {
+      "text": "te",
+      "start": 42.2,
+      "end": 42.24
+    },
+    {
+      "text": "guardo",
+      "start": 42.32,
+      "end": 42.48
+    },
+    {
+      "text": "el",
+      "start": 42.56,
+      "end": 42.6
+    },
+    {
+      "text": "teclado.",
+      "start": 42.64,
+      "end": 43.28
+    }
+  ]
+}

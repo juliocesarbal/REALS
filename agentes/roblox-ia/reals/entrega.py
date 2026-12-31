@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import argparse
-from hashlib import sha256
+from hashlib import file_digest, sha256
 import json
 import math
+import mmap
 from pathlib import Path
 import re
 import shutil
@@ -50,13 +51,13 @@ def local(nombre,carpeta=OUT):
 
 def validar(plan,carpeta=OUT):
     archivo=local(plan["archivo"],carpeta)
-    if archivo.suffix.lower()!=".mp4" or not 0<archivo.stat().st_size<=50_000_000:
-        raise ValueError("El piloto debe caber en un único sendVideo de hasta 50 MB.")
-    contenido=archivo.read_bytes()
-    if sha256(contenido).hexdigest()!=plan["sha256"]:
-        raise ValueError("No coincide con el máster de voz y efectos revisado.")
+    if archivo.suffix.lower()!=".mp4" or archivo.stat().st_size<=0:
+        raise ValueError("El piloto requiere un MP4 con contenido.")
+    with archivo.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as contenido:
+        if sha256(contenido).hexdigest()!=plan["sha256"]:
+            raise ValueError("No coincide con el máster de voz y efectos revisado.")
+        campos=telegram.campos_mp4(contenido)
     duracion = plan["fotogramas"]/plan["fps"]
-    campos=telegram.campos_mp4(contenido)
     if campos!={"width":plan["ancho"],"height":plan["alto"],"duration":max(1,round(duracion))}:
         raise ValueError("No coincide la geometría o duración del MP4.")
     informe=json.loads(local(plan["revision"],carpeta).read_text("utf-8-sig"))
@@ -131,6 +132,11 @@ def contenido(plan,niveles):
             **{f"redes/{k}.txt":pauta(plan,k) for k in REDES}}
 
 
+def _huella_zip(paquete, nombre):
+    with paquete.open(nombre) as fuente:
+        return file_digest(fuente, "sha256").hexdigest()
+
+
 def empaquetar(plan,archivo,niveles,destino=OUT):
     archivos=contenido(plan,niveles)
     sufijo = "-" + plan["version"]
@@ -155,7 +161,7 @@ def empaquetar(plan,archivo,niveles,destino=OUT):
                 if path.is_file():
                     paquete.write(path,path.relative_to(nueva).as_posix())
         with ZipFile(z,"r") as paquete:
-            if paquete.testzip() is not None or sha256(paquete.read(archivo.name)).hexdigest()!=plan["sha256"]:
+            if paquete.testzip() is not None or _huella_zip(paquete,archivo.name)!=plan["sha256"]:
                 raise ValueError("Paquete de revisión incorrecto.")
         if ruta.exists():
             # Respeta cualquier apunte o decisión posterior del editor.
@@ -170,7 +176,7 @@ def empaquetar(plan,archivo,niveles,destino=OUT):
                 with ZipFile(zip_final) as previo, ZipFile(z) as nuevo:
                     if (sorted(previo.namelist())!=sorted(nuevo.namelist()) or
                             any(previo.getinfo(k).file_size!=nuevo.getinfo(k).file_size or
-                                sha256(previo.read(k)).digest()!=sha256(nuevo.read(k)).digest() for k in nuevo.namelist())):
+                                _huella_zip(previo,k)!=_huella_zip(nuevo,k) for k in nuevo.namelist())):
                         raise ValueError("El ZIP ya tiene otra edición. Se conserva.")
             except BadZipFile:
                 raise ValueError("El ZIP anterior no se pudo validar. Se conserva sin cambios.") from None

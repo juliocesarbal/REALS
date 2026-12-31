@@ -9,7 +9,7 @@
 5. **Mezclar y verificar.** Adaptar la intensidad del fondo al nuevo guion. Revisar el video vertical completo y la inteligibilidad de la voz sin perder las señales sonoras.
 6. **Revisar en privado.** Una nueva versión solicitada se conserva en [resultados](../resultados/README.md). Cuando sea la mezcla final autorizada, añadir `--finalizar "Nombre del episodio · V2"` a `python -m reals.mezcla`. Tras superar los controles se envía por el [módulo común](../../../envios/telegram/README.md). Omitir esa opción en los borradores. Para la base limpia, `python -m reals.entrega preparar` trabaja en local y `cerrar` solicita la entrega. La publicación está aplazada.
 
-Si el máster supera los 50 MB, mezclar primero en local sin `--finalizar`. Preparar una copia de envío por debajo de ese límite y validar su duración, resolución, audio y huella. El [episodio de dos minutos](../produccion/hablar-con-un-humano/README.md) incluye una exportación de dos pasadas. La copia se revisa desde la raíz con `python -B -m envios.telegram finalizar` y la opción `--simular` antes de autorizar el envío de esa misma huella.
+El máster se conserva en su resolución original. El [compresor compartido](../../../reals/compresion.py) prepara la copia para Telegram en dos pasadas, hasta 720 × 1280 y 22 MB. Valida duración, resolución, audio y huella. El máster puede superar los 50 MB. La copia se revisa desde la raíz con `python -B -m envios.telegram finalizar` y la opción `--simular` antes de autorizar el envío de esa misma huella.
 
 ## Corregir una entrega por Telegram
 

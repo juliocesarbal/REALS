@@ -1,0 +1,597 @@
+{
+  "duracion": 43.4,
+  "frases": [
+    {
+      "inicio": 0.171,
+      "fin": 3.04,
+      "texto": "¿Por qué este zorro volvía al puente cada noche?"
+    },
+    {
+      "inicio": 3.36,
+      "fin": 6.92,
+      "texto": "Todos los que cruzaban llegaban a casa. Menos él."
+    },
+    {
+      "inicio": 7.36,
+      "fin": 11.76,
+      "texto": "Esa noche, cuando se partió el primer bloque, Nara corrió a buscarlo."
+    },
+    {
+      "inicio": 12.107,
+      "fin": 13.96,
+      "texto": "¡Vení! ¡Se cae el puente!"
+    },
+    {
+      "inicio": 14.34,
+      "fin": 16.62,
+      "texto": "Pero el zorro le robó el último farol."
+    },
+    {
+      "inicio": 16.82,
+      "fin": 20.18,
+      "texto": "Y en vez de escapar, lo dejó justo al borde del abismo."
+    },
+    {
+      "inicio": 20.82,
+      "fin": 24.18,
+      "texto": "Nara se asomó. Dos ojitos le devolvieron la mirada."
+    },
+    {
+      "inicio": 24.68,
+      "fin": 25.7,
+      "texto": "¡Hay otro abajo!"
+    },
+    {
+      "inicio": 26.13,
+      "fin": 29.57,
+      "texto": "Le quedaban tres bloques. Los puso en escalera."
+    },
+    {
+      "inicio": 29.96,
+      "fin": 32.04,
+      "texto": "Uno. Dos. ¡Saltá!"
+    },
+    {
+      "inicio": 32.66,
+      "fin": 36.02,
+      "texto": "El puente cayó. Los tres estaban a salvo."
+    },
+    {
+      "inicio": 36.26,
+      "fin": 39.7,
+      "texto": "Y a la noche siguiente, el zorro volvió a la puerta de Nara."
+    },
+    {
+      "inicio": 40.372,
+      "fin": 42.5,
+      "texto": "Esta vez, para devolverle el farol."
+    }
+  ],
+  "palabras": [
+    {
+      "text": "¿Por",
+      "start": 0.171,
+      "end": 0.24
+    },
+    {
+      "text": "qué",
+      "start": 0.28,
+      "end": 0.32
+    },
+    {
+      "text": "este",
+      "start": 0.48,
+      "end": 0.64
+    },
+    {
+      "text": "zorro",
+      "start": 0.72,
+      "end": 1.04
+    },
+    {
+      "text": "volvía",
+      "start": 1.12,
+      "end": 1.36
+    },
+    {
+      "text": "al",
+      "start": 1.44,
+      "end": 1.52
+    },
+    {
+      "text": "puente",
+      "start": 1.56,
+      "end": 1.92
+    },
+    {
+      "text": "cada",
+      "start": 2,
+      "end": 2.24
+    },
+    {
+      "text": "noche?",
+      "start": 2.32,
+      "end": 3.04
+    },
+    {
+      "text": "Todos",
+      "start": 3.36,
+      "end": 3.6
+    },
+    {
+      "text": "los",
+      "start": 3.68,
+      "end": 3.76
+    },
+    {
+      "text": "que",
+      "start": 3.84,
+      "end": 3.92
+    },
+    {
+      "text": "cruzaban",
+      "start": 3.96,
+      "end": 4.4
+    },
+    {
+      "text": "llegaban",
+      "start": 4.48,
+      "end": 4.8
+    },
+    {
+      "text": "a",
+      "start": 4.84,
+      "end": 4.88
+    },
+    {
+      "text": "casa.",
+      "start": 4.96,
+      "end": 5.56
+    },
+    {
+      "text": "Menos",
+      "start": 5.84,
+      "end": 6.24
+    },
+    {
+      "text": "él.",
+      "start": 6.36,
+      "end": 6.92
+    },
+    {
+      "text": "Esa",
+      "start": 7.36,
+      "end": 7.52
+    },
+    {
+      "text": "noche,",
+      "start": 7.6,
+      "end": 8.24
+    },
+    {
+      "text": "cuando",
+      "start": 8.28,
+      "end": 8.48
+    },
+    {
+      "text": "se",
+      "start": 8.56,
+      "end": 8.64
+    },
+    {
+      "text": "partió",
+      "start": 8.76,
+      "end": 8.96
+    },
+    {
+      "text": "el",
+      "start": 9.04,
+      "end": 9.12
+    },
+    {
+      "text": "primer",
+      "start": 9.28,
+      "end": 9.44
+    },
+    {
+      "text": "bloque,",
+      "start": 9.52,
+      "end": 10.24
+    },
+    {
+      "text": "Nara",
+      "start": 10.32,
+      "end": 10.64
+    },
+    {
+      "text": "corrió",
+      "start": 10.76,
+      "end": 11.04
+    },
+    {
+      "text": "a",
+      "start": 11.08,
+      "end": 11.12
+    },
+    {
+      "text": "buscarlo.",
+      "start": 11.32,
+      "end": 11.76
+    },
+    {
+      "text": "¡Vení!",
+      "start": 12.107,
+      "end": 12.64
+    },
+    {
+      "text": "¡Se",
+      "start": 12.76,
+      "end": 12.92
+    },
+    {
+      "text": "cae",
+      "start": 13.04,
+      "end": 13.16
+    },
+    {
+      "text": "el",
+      "start": 13.24,
+      "end": 13.32
+    },
+    {
+      "text": "puente!",
+      "start": 13.36,
+      "end": 13.96
+    },
+    {
+      "text": "Pero",
+      "start": 14.34,
+      "end": 14.42
+    },
+    {
+      "text": "el",
+      "start": 14.5,
+      "end": 14.58
+    },
+    {
+      "text": "zorro",
+      "start": 14.66,
+      "end": 14.9
+    },
+    {
+      "text": "le",
+      "start": 14.98,
+      "end": 15.06
+    },
+    {
+      "text": "robó",
+      "start": 15.14,
+      "end": 15.3
+    },
+    {
+      "text": "el",
+      "start": 15.42,
+      "end": 15.54
+    },
+    {
+      "text": "último",
+      "start": 15.58,
+      "end": 15.94
+    },
+    {
+      "text": "farol.",
+      "start": 16.02,
+      "end": 16.62
+    },
+    {
+      "text": "Y",
+      "start": 16.82,
+      "end": 16.9
+    },
+    {
+      "text": "en",
+      "start": 16.98,
+      "end": 17.06
+    },
+    {
+      "text": "vez",
+      "start": 17.14,
+      "end": 17.22
+    },
+    {
+      "text": "de",
+      "start": 17.26,
+      "end": 17.3
+    },
+    {
+      "text": "escapar,",
+      "start": 17.38,
+      "end": 18.1
+    },
+    {
+      "text": "lo",
+      "start": 18.14,
+      "end": 18.18
+    },
+    {
+      "text": "dejó",
+      "start": 18.26,
+      "end": 18.58
+    },
+    {
+      "text": "justo",
+      "start": 18.74,
+      "end": 18.98
+    },
+    {
+      "text": "al",
+      "start": 19.06,
+      "end": 19.14
+    },
+    {
+      "text": "borde",
+      "start": 19.22,
+      "end": 19.46
+    },
+    {
+      "text": "del",
+      "start": 19.54,
+      "end": 19.62
+    },
+    {
+      "text": "abismo.",
+      "start": 19.7,
+      "end": 20.18
+    },
+    {
+      "text": "Nara",
+      "start": 20.82,
+      "end": 21.06
+    },
+    {
+      "text": "se",
+      "start": 21.14,
+      "end": 21.22
+    },
+    {
+      "text": "asomó.",
+      "start": 21.3,
+      "end": 21.7
+    },
+    {
+      "text": "Dos",
+      "start": 22.26,
+      "end": 22.42
+    },
+    {
+      "text": "ojitos",
+      "start": 22.5,
+      "end": 22.9
+    },
+    {
+      "text": "le",
+      "start": 22.98,
+      "end": 23.06
+    },
+    {
+      "text": "devolvieron",
+      "start": 23.14,
+      "end": 23.62
+    },
+    {
+      "text": "la",
+      "start": 23.66,
+      "end": 23.7
+    },
+    {
+      "text": "mirada.",
+      "start": 23.78,
+      "end": 24.18
+    },
+    {
+      "text": "¡Hay",
+      "start": 24.68,
+      "end": 24.74
+    },
+    {
+      "text": "otro",
+      "start": 24.82,
+      "end": 24.98
+    },
+    {
+      "text": "abajo!",
+      "start": 25.26,
+      "end": 25.7
+    },
+    {
+      "text": "Le",
+      "start": 26.13,
+      "end": 26.21
+    },
+    {
+      "text": "quedaban",
+      "start": 26.29,
+      "end": 26.77
+    },
+    {
+      "text": "tres",
+      "start": 26.85,
+      "end": 27.09
+    },
+    {
+      "text": "bloques.",
+      "start": 27.17,
+      "end": 27.97
+    },
+    {
+      "text": "Los",
+      "start": 28.21,
+      "end": 28.37
+    },
+    {
+      "text": "puso",
+      "start": 28.45,
+      "end": 28.65
+    },
+    {
+      "text": "en",
+      "start": 28.69,
+      "end": 28.77
+    },
+    {
+      "text": "escalera.",
+      "start": 28.93,
+      "end": 29.57
+    },
+    {
+      "text": "Uno.",
+      "start": 29.96,
+      "end": 30.52
+    },
+    {
+      "text": "Dos.",
+      "start": 30.76,
+      "end": 31.2
+    },
+    {
+      "text": "¡Saltá!",
+      "start": 31.32,
+      "end": 32.04
+    },
+    {
+      "text": "El",
+      "start": 32.66,
+      "end": 32.74
+    },
+    {
+      "text": "puente",
+      "start": 32.9,
+      "end": 33.22
+    },
+    {
+      "text": "cayó.",
+      "start": 33.26,
+      "end": 33.82
+    },
+    {
+      "text": "Los",
+      "start": 34.02,
+      "end": 34.26
+    },
+    {
+      "text": "tres",
+      "start": 34.34,
+      "end": 34.66
+    },
+    {
+      "text": "estaban",
+      "start": 34.74,
+      "end": 35.22
+    },
+    {
+      "text": "a",
+      "start": 35.3,
+      "end": 35.34
+    },
+    {
+      "text": "salvo.",
+      "start": 35.38,
+      "end": 36.02
+    },
+    {
+      "text": "Y",
+      "start": 36.26,
+      "end": 36.34
+    },
+    {
+      "text": "a",
+      "start": 36.367,
+      "end": 36.393
+    },
+    {
+      "text": "la",
+      "start": 36.42,
+      "end": 36.5
+    },
+    {
+      "text": "noche",
+      "start": 36.54,
+      "end": 36.74
+    },
+    {
+      "text": "siguiente,",
+      "start": 36.82,
+      "end": 37.62
+    },
+    {
+      "text": "el",
+      "start": 37.7,
+      "end": 37.78
+    },
+    {
+      "text": "zorro",
+      "start": 37.86,
+      "end": 38.18
+    },
+    {
+      "text": "volvió",
+      "start": 38.3,
+      "end": 38.66
+    },
+    {
+      "text": "a",
+      "start": 38.7,
+      "end": 38.74
+    },
+    {
+      "text": "la",
+      "start": 38.78,
+      "end": 38.82
+    },
+    {
+      "text": "puerta",
+      "start": 38.9,
+      "end": 39.22
+    },
+    {
+      "text": "de",
+      "start": 39.26,
+      "end": 39.3
+    },
+    {
+      "text": "Nara.",
+      "start": 39.38,
+      "end": 39.7
+    },
+    {
+      "text": "Esta",
+      "start": 40.372,
+      "end": 40.42
+    },
+    {
+      "text": "vez,",
+      "start": 40.5,
+      "end": 41.06
+    },
+    {
+      "text": "para",
+      "start": 41.14,
+      "end": 41.22
+    },
+    {
+      "text": "devolverle",
+      "start": 41.3,
+      "end": 41.78
+    },
+    {
+      "text": "el",
+      "start": 41.82,
+      "end": 41.86
+    },
+    {
+      "text": "farol.",
+      "start": 41.94,
+      "end": 42.5
+    }
+  ]
+}

@@ -1,10 +1,16 @@
 """Último paso de una revisión autorizada. Compartido por todos los agentes."""
 from contextlib import closing
 from hashlib import sha256
+import json
+import mmap
+import os
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
+from reals import compresion
 from . import telegram as bot
+from . import subida
 
 
 AGENTES = Path(__file__).resolve().parents[2] / "agentes"
@@ -18,15 +24,71 @@ def _archivo(agente, archivo):
     if (".." in ruta.parts or not ruta.is_relative_to(carpeta)
             or ruta.resolve(strict=True) != ruta or not ruta.is_file()):
         raise ValueError("El MP4 debe estar en los resultados del agente indicado, sin enlaces.")
-    if ruta.suffix.lower() != ".mp4" or not 0 < ruta.stat().st_size <= 50_000_000:
-        raise ValueError("Usá un MP4 de hasta 50 MB.")
+    if ruta.suffix.lower() != ".mp4" or not ruta.stat().st_size:
+        raise ValueError("Usá un MP4 con contenido.")
     return ruta
 
 
+def _datos(ruta):
+    # Leer el índice del MP4 y su huella sin cargar un máster 4K entero en memoria.
+    with ruta.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as datos:
+        campos = bot.campos_mp4(datos)
+        if datos[4:8] != b"ftyp" or not all(campos.get(k) for k in ("duration", "width", "height")):
+            raise ValueError("No se reconocen la duración y las dimensiones del MP4.")
+        return sha256(datos).hexdigest(), campos
+
+
+def _reducir(ruta, campos):
+    ancho, alto = sorted((campos["width"], campos["height"]))
+    return ancho > 720 or alto > 1280 or ruta.stat().st_size > compresion.TOPE
+
+
+def _origen_controlado(ruta, huella):
+    """Relacionar la copia previamente comprimida por el motor con su máster comprobado."""
+    control = ruta.parent / "control" / "exportacion.json"
+    if ruta.name != "telegram.mp4" or not control.is_file():
+        return huella
+    if control.resolve() != control or control.stat().st_size > 65536:
+        raise ValueError("Control de exportación no válido.")
+    filas = json.loads(control.read_text(encoding="utf-8"))
+    copia = [f for f in filas if f["archivo"] == ruta.name and f["sha256"] == huella]
+    if len(copia) != 1:
+        raise ValueError("La copia no coincide con el control de exportación.")
+    fuente = copia[0].get("sha256_master")
+    if not fuente:  # Versiones que todavía no registraban la huella del máster.
+        return huella
+    master = ruta.parent / "revision.mp4"
+    if (not any(f["archivo"] == master.name and f["sha256"] == fuente for f in filas)
+            or master.resolve() != master or not master.is_file() or _datos(master)[0] != fuente):
+        raise ValueError("No se pudo vincular la copia de Telegram con el máster verificado.")
+    return fuente
+
+
+def comprimir(agente, archivo):
+    """Comando local sin configuración del bot. Mantener intacto el original."""
+    ruta = _archivo(agente, archivo)
+    _, campos = _datos(ruta)
+    destino = ruta.with_name(ruta.stem + "-720p.mp4")
+    if not _reducir(ruta, campos):
+        return "El archivo ya cumple el tamaño y la resolución de la copia móvil."
+    if os.path.lexists(destino):
+        raise ValueError("La copia móvil ya existe. Se conservó sin cambios.")
+    compresion.comprimir(ruta, destino)
+    huella, info = _datos(destino)
+    return (f"{destino.name} · {info['width']} × {info['height']} · {destino.stat().st_size} bytes · "
+            f"SHA-256 {huella} · sin envío.")
+
+
+def _entrega(db, cfg, huella):
+    return db.execute("""SELECT e.* FROM entregas e LEFT JOIN subidas s ON s.llave=e.llave
+                       WHERE e.chat=? AND e.bot=? AND (e.sha=? OR s.origen=?)
+                       ORDER BY e.sha=? DESC LIMIT 1""",
+                      (cfg["chat"], int(cfg["token"].split(":", 1)[0]), huella, huella, huella)).fetchone()
+
+
 def _estado(db, cfg, huella):
-    fila = db.execute("SELECT estado FROM entregas WHERE chat=? AND bot=? AND sha=?",
-                      (cfg["chat"], int(cfg["token"].split(":", 1)[0]), huella)).fetchone()
-    return fila[0] if fila else "sin entregar"
+    fila = _entrega(db, cfg, huella)
+    return fila["estado"] if fila else "sin entregar"
 
 
 def estado(huella):
@@ -47,18 +109,13 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, dest
     encabezado = f"{agente} · {titulo.strip()}"
     if len(encabezado) > 200:
         raise ValueError("El título con el nombre del agente supera los 200 caracteres.")
-    datos = ruta.read_bytes()
-    campos = bot.campos_mp4(datos)
-    if (len(datos) > 50_000_000 or datos[4:8] != b"ftyp"
-            or not all(campos.get(k) for k in ("duration", "width", "height"))):
-        raise ValueError("No se reconocen la duración y las dimensiones del MP4.")
-    huella = sha256(datos).hexdigest()
-    del datos
-    if sha_esperado is not None and huella != sha_esperado:
+    origen, campos = _datos(ruta)
+    if sha_esperado is not None and origen != sha_esperado:
         raise ValueError("El archivo cambió desde el control de calidad.")
     if simular:
+        plan = "se prepararía una copia de hasta 720p · " if _reducir(ruta, campos) else ""
         return (f"Simulación local · {agente} · {campos['width']} × {campos['height']} · "
-                f"{campos['duration']} s · SHA-256 {huella} · sin envío.")
+                f"{campos['duration']} s · SHA-256 {origen} · {plan}sin envío.")
     cfg = bot.cargar()
     if destino_esperado is not None and destino_esperado != (
             int(cfg["token"].split(":", 1)[0]), cfg["chat"], cfg.get("invitado", {}).get("chat")):
@@ -68,15 +125,107 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, dest
         privados.append(str(cfg["invitado"]["chat"]))
     if any(valor in encabezado for valor in privados):
         raise ValueError("Quitá los datos privados del título.")
+    fuente = _origen_controlado(ruta, origen) if destino_esperado is not None else origen
     with closing(bot.abrir()) as db:
-        actual = _estado(db, cfg, huella)
-        if actual == "sin confirmar":
-            raise ValueError("Entrega sin confirmar. Comprobá el chat antes de repetir.")
-        if actual not in ("sin entregar", "rechazo API"):
-            return f"Sin duplicar el envío · {huella[:12]} · {actual}."
+        anterior = _entrega(db, cfg, origen)
+        if not anterior and fuente != origen:
+            anterior = _entrega(db, cfg, fuente)
+        huella = origen
+        if anterior and anterior["estado"] == "sin confirmar":
+            if not subida.reanudable(db, anterior["llave"], cfg.get("invitado", {}).get("chat")):
+                raise ValueError("Entrega sin confirmar. Comprobá el chat antes de repetir.")
+            archivo = db.execute("SELECT archivo FROM subidas WHERE llave=?", (anterior["llave"],)).fetchone()[0]
+            ruta = _archivo(agente, AGENTES / agente / "resultados" / archivo)
+            huella = anterior["sha"]
+        elif anterior and anterior["estado"] != "rechazo API":
+            return f"Sin duplicar el envío · {anterior['sha'][:12]} · {anterior['estado']}."
+        elif _reducir(ruta, campos):
+            if destino_esperado is not None:
+                raise ValueError("El motor debe comprobar su copia de 720p antes de registrar la nueva versión.")
+            # La revisión puede superar 50 MB. Vincular la huella del máster y la de su copia real.
+            with TemporaryDirectory(dir=ruta.parent) as tmp:
+                copia = compresion.comprimir(ruta, Path(tmp) / "movil.mp4")
+                huella, info = _datos(copia)
+                if _datos(ruta)[0] != origen or _reducir(copia, info) or abs(info["duration"]-campos["duration"]) > 1:
+                    raise ValueError("La copia móvil no corresponde al máster.")
+                destino = ruta.with_name(f"telegram-{huella[:16]}.mp4")
+                if not destino.exists():
+                    if os.name == "nt":
+                        copia.rename(destino)
+                    else:
+                        os.link(copia, destino)
+                ruta = _archivo(agente, destino)
+                if _datos(ruta)[0] != huella:
+                    raise ValueError("La copia guardada cambió.")
+        referencia = (agente, ruta.relative_to(AGENTES / agente / "resultados").as_posix())
         api = bot.API(cfg)
-        identidad = api.comprobar()
+        identidad = subida.insistir(api.comprobar, lectura=True)
         if destino_esperado is not None and identidad != destino_esperado[0]:
             raise ValueError("El bot de entrega no es el del pedido.")
         # enviar vuelve a verificar la huella y reserva la entrega en una transacción.
-        return bot.enviar(db, api, identidad, ruta, encabezado, sha_esperado=huella)
+        return bot.enviar(db, api, identidad, ruta, encabezado, sha_esperado=huella,
+                          referencia=referencia, origen=fuente)
+
+
+def enviar_archivo(archivo, titulo):
+    """Compatibilidad con el comando enviar. Las entregas de agentes comparten el cierre normal."""
+    ruta = Path(archivo).absolute()
+    if ruta.is_relative_to(AGENTES):
+        partes = ruta.relative_to(AGENTES).parts
+        if len(partes) < 3:
+            raise ValueError("Falta el archivo de resultados.")
+        return finalizar(partes[0], ruta, titulo)
+    if (ruta.suffix.lower() != ".mp4" or not ruta.is_file() or not ruta.stat().st_size
+            or ruta.resolve() != ruta):
+        raise ValueError("Usá un MP4 local sin enlaces.")
+    origen, campos = _datos(ruta)
+    cfg = bot.cargar()
+    with closing(bot.abrir()) as db, TemporaryDirectory() as tmp:
+        anterior = _entrega(db, cfg, origen)
+        if anterior and anterior["estado"] == "sin confirmar":
+            raise ValueError("Entrega sin confirmar. Comprobá el chat antes de repetir.")
+        if anterior and anterior["estado"] != "rechazo API":
+            return f"Sin duplicar el envío · {anterior['sha'][:12]} · {anterior['estado']}."
+        huella = origen
+        if _reducir(ruta, campos):
+            ruta = compresion.comprimir(ruta, Path(tmp) / "movil.mp4")
+            huella, _ = _datos(ruta)
+        api = bot.API(cfg)
+        identidad = subida.insistir(api.comprobar, lectura=True)
+        return bot.enviar(db, api, identidad, ruta, titulo, sha_esperado=huella, origen=origen)
+
+
+def reanudar(db, api, identidad):
+    """Recuperar una subida vencida. Una tarjeta incierta sin ID nunca entra en esta cola."""
+    destino = (identidad, api.cfg["chat"], api.cfg.get("invitado", {}).get("chat"))
+    fila = db.execute("""SELECT e.llave,e.titulo,e.sha,s.agente,s.archivo,s.ciclo,s.proxima FROM entregas e
+                      JOIN subidas s ON e.llave=s.llave WHERE e.bot=? AND e.chat=? AND s.invitado IS ?
+                      AND e.estado='sin confirmar' AND e.mensaje IS NULL AND s.mensaje IS NOT NULL
+                      AND s.agente IS NOT NULL AND s.estado IN ('reintentar','en curso') AND s.proxima<=?
+                      ORDER BY s.proxima,e.creado LIMIT 1""", (*destino, subida.ahora())).fetchone()
+    if not fila:
+        return None
+    try:
+        cfg = bot.cargar()
+        if (int(cfg["token"].split(":", 1)[0]), cfg["chat"], cfg.get("invitado", {}).get("chat")) != destino:
+            raise ValueError("Cambió el destino de la revisión.")
+        agente = fila["agente"]
+        ruta = _archivo(agente, AGENTES / agente / "resultados" / fila["archivo"])
+        if _datos(ruta)[0] != fila["sha"]:
+            raise ValueError("Cambió el video pendiente.")
+        if subida.insistir(api.comprobar, lectura=True) != identidad:
+            raise ValueError("No se reconoció el bot de la entrega.")
+        # enviar reclama el mensaje de forma atómica y averigua si ya tiene video.
+        bot.enviar(db, api, identidad, ruta, fila["titulo"], sha_esperado=fila["sha"])
+    except (ValueError, OSError, bot.TelegramError) as exc:
+        # Sólo actuar si falló antes de reclamar la reserva. Si se llegó a transferir,
+        # la propia subida ya guardó su acuse o su próximo intento.
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            cursor = db.execute("""UPDATE subidas SET ciclo=ciclo+1 WHERE llave=? AND ciclo=? AND proxima=?
+                                AND estado IN ('reintentar','en curso')""",
+                                (fila["llave"], fila["ciclo"], fila["proxima"]))
+            if cursor.rowcount:
+                subida.fallo(db, fila["llave"], exc if isinstance(exc, bot.TelegramError) else
+                             bot.TelegramError("No se verificó la versión pendiente.", definitivo=True))
+    return fila["sha"]

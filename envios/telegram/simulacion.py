@@ -56,3 +56,30 @@ def demostrar():
         print("Otra revisión ·", duda)
     else:
         raise ValueError("No se detectó la marca fuera de tiempo.")
+
+    historia = [{"rol": "titular", "texto": "Minuto 1.20, cuando Sheyla está limando."},
+                {"rol": "asistente", "texto": "¿Qué detalle de la mano querés cambiar?"},
+                {"rol": "titular", "texto": "Que las uñas de Sheyla sean almendradas."}]
+    orden = pedido.analizar(None, comedia, historia, (), lambda *_: vacio)
+    ficha = pedido.para_codex(comedia, orden)
+    desde, hasta = ficha["ventana_ms"]
+    ajuste = dict(visual, desde_ms=desde, hasta_ms=hasta, zoom=1, transicion_ms=0, unas="almendradas")
+    correcciones.validar_plan(comedia, ficha, orden, dict(pregunta="", visuales=[ajuste], dialogos=[]))
+    print(f"Plan válido · {orden['texto']} Cuadro {ficha['cuadro_indice_cero']} · plano {desde}–{hasta} ms.")
+
+    for texto, aclaracion in [
+            ("Mejorá las salteñas en todos los frames donde aparecen.", "Sí, todas las salteñas."),
+            ("Quiero que le cambies el color del pelo a Julio por negro.", "Todo el video porfavor."),
+            ("Mejorá todas las salteñas y poné el pelo de Julio negro.", "Todas las apariciones.")]:
+        historia = [{"rol": "titular", "texto": texto}, {"rol": "asistente", "texto": "¿En qué instante?"},
+                    {"rol": "titular", "texto": aclaracion}]
+        orden = pedido.analizar(None, comedia, historia[:1], (), lambda *_: vacio)
+        if orden != pedido.analizar(None, comedia, historia, (), lambda *_: vacio):
+            raise ValueError("Se perdió el alcance en la aclaración.")
+        ficha = pedido.para_codex(comedia, orden)
+        if ficha["ventana_ms"] != [0, comedia.fin]:
+            raise ValueError("El ajuste global no abarca toda la revisión.")
+        ajuste = dict(visual, desde_ms=0, hasta_ms=comedia.fin, zoom=1, transicion_ms=0,
+                      unas="original", aspecto=orden["aspecto"])
+        correcciones.validar_plan(comedia, ficha, orden, dict(pregunta="", visuales=[ajuste], dialogos=[]))
+        print(f"Plan válido · {orden['texto']} Duración {comedia.fin} ms.")

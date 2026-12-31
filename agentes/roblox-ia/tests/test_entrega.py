@@ -80,7 +80,7 @@ class EntregaTest(unittest.TestCase):
         self.abrir.assert_not_called()
         self.api.assert_not_called()
         self.enviar.assert_not_called()
-        self.campos.assert_called_once_with(BASE)
+        self.campos.assert_called_once()
         self.ff.assert_called_once()
         argumentos = self.ff.call_args.args[0]
         for control in ("-xerror", self.video, "0:v:0", "0:a:0"):
@@ -133,13 +133,22 @@ class EntregaTest(unittest.TestCase):
     def test_descarta_extension_y_tamano_antes_de_leer_el_archivo(self):
         with patch.object(entrega, "local") as local:
             archivo = local.return_value
-            for extension, tamano in ((".wav", 20), (".mp4", 0), (".mp4", 50_000_001)):
+            for extension, tamano in ((".wav", 20), (".mp4", 0)):
                 archivo.suffix = extension
                 archivo.stat.return_value.st_size = tamano
-                with self.subTest(extension=extension, tamano=tamano), self.assertRaisesRegex(ValueError, "50 MB"):
+                with self.subTest(extension=extension, tamano=tamano), self.assertRaisesRegex(ValueError, "MP4"):
                     entrega.validar(self.plan, self.out)
-            archivo.read_bytes.assert_not_called()
+            archivo.open.assert_not_called()
         self.campos.assert_not_called()
+
+    def test_el_master_puede_superar_el_limite_del_video_movil(self):
+        with self.video.open("ab") as f:
+            f.truncate(50_000_001)
+        plan = dict(self.plan, sha256=entrega.huella(self.video))
+        with patch.object(Path, "read_bytes", side_effect=AssertionError("Máster cargado en memoria")):
+            self.assertEqual(entrega.validar(plan, self.out), self.video)
+        self.campos.assert_called_once()
+        self.cargar.assert_not_called()
 
     def test_rechaza_qa_de_otra_escena_con_alertas_o_sin_voz_y_subtitulos_vacios(self):
         for cambio in (dict(historia="otro"), dict(video="otro.mp4"), dict(rojos=1), dict(amarillos=1),
@@ -215,7 +224,8 @@ class EntregaTest(unittest.TestCase):
         self.assertEqual(ruta.read_bytes(), b"ZIP truncado")
 
     def test_sin_confirmar_impide_reintentar_incluso_antes_de_comprobar_el_bot(self):
-        self.abrir.return_value.execute.return_value.fetchone.return_value = ("sin confirmar",)
+        self.abrir.return_value.execute.return_value.fetchone.side_effect = [
+            dict(estado="sin confirmar", llave="reservada"), None]
         with self.assertRaisesRegex(ValueError, "sin confirmar"):
             entrega.cerrar(self.plan, self.video)
         self.api.assert_not_called()
@@ -230,21 +240,35 @@ class EntregaTest(unittest.TestCase):
         self.enviar.assert_not_called()
         self.assertCountEqual(self.out.iterdir(), [self.video, self.qa, self.subs])
 
-    def test_cerrar_envia_la_base_con_su_huella_una_sola_vez(self):
+    def test_cerrar_vincula_la_base_con_su_copia_movil_una_sola_vez(self):
         db = self.abrir.return_value
-        db.execute.return_value.fetchone.side_effect = [None, ("pendiente",), ("en espera",), ("denegada",)]
-        for _ in range(4):
-            self.ejecutar("cerrar")
-        self.assertEqual(db.execute.call_args.args[1], (11, 22, self.plan["sha256"]))
+        movil = BASE + b"720p"
+        sha = sha256(movil).hexdigest()
+        def convertir(origen, destino):
+            self.assertEqual(origen, self.video)
+            destino.write_bytes(movil)
+            return destino
+        self.campos.side_effect = lambda datos: (dict(width=720, height=1280, duration=2)
+                                                 if datos[:] == movil else dict(width=1080, height=1920, duration=2))
+        db.execute.return_value.fetchone.side_effect = [
+            None, *(dict(sha=sha, estado=e) for e in ("pendiente", "en espera", "denegada"))]
+        with patch.object(despacho.compresion, "comprimir", side_effect=convertir) as compresor:
+            for _ in range(4):
+                self.ejecutar("cerrar")
+        compresor.assert_called_once()
+        self.assertEqual(db.execute.call_args.args[1], (11, 22, *(self.plan["sha256"],)*3))
         self.api.assert_called_once()
         self.enviar.assert_called_once()
         args, kwargs = self.enviar.call_args
-        self.assertEqual(args[:4], (db, self.api.return_value, 22, self.video))
+        self.assertEqual(args[:4], (db, self.api.return_value, 22, self.out / f"telegram-{sha[:16]}.mp4"))
+        self.assertEqual(args[3].read_bytes(), movil)
+        self.assertEqual(self.video.read_bytes(), BASE)
         self.assertIn("V1", args[4])
-        self.assertEqual(kwargs["sha_esperado"], self.plan["sha256"])
+        self.assertEqual(kwargs["sha_esperado"], sha)
+        self.assertEqual(kwargs["origen"], self.plan["sha256"])
 
     def test_aprobar_v1_no_autoriza_publicar_ni_da_por_revisada_la_musica(self):
-        self.abrir.return_value.execute.return_value.fetchone.return_value = ("aprobada",)
+        self.abrir.return_value.execute.return_value.fetchone.return_value = dict(estado="aprobada", sha=self.plan["sha256"])
         self.assertIn("aprobada", self.ejecutar("cerrar").lower())
         self.api.assert_not_called()
         self.enviar.assert_not_called()

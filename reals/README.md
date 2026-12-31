@@ -2,6 +2,10 @@
 
 Este paquete conserva el [simulador](../guias/simulador.md), las pruebas compartidas y la compatibilidad con los comandos anteriores. [envios/telegram/](../envios/telegram/README.md) gestiona los envíos automáticos de revisiones privadas, las decisiones de Julio y las opiniones del segundo chat. Las credenciales y la base real se guardan fuera del repositorio.
 
+## Producción local de los pilotos
+
+[El flujo por versión](../guias/flujo.md#producción-local-por-versión) usa [produccion.py](produccion.py) para coordinar las órdenes de cada línea. Para los capítulos narrados, [montaje.py](montaje.py) lee cortes de las voces, mezcla con NumPy, genera subtítulos ASS y exporta con FFmpeg. Las rutas específicas y la dirección de arte quedan dentro de cada agente. El comando `producir.py` termina con `--simular` y deja el envío a cargo de quien verifica la copia.
+
 ## Integración desde Python
 
 Desde la raíz de REALS, el agente marca como `FINALIZADA` una revisión autorizada al llamar a la función siguiente. **La llamada inicia el envío real a los dos chats.** Para una prueba local, usá el [ejemplo con `--simular`](../guias/flujo.md#revisión-privada).
@@ -16,7 +20,7 @@ finalizar(agente, archivo, titulo)
 - `archivo` es la ruta al MP4 dentro de `agentes/<agente>/resultados/`.
 - `titulo` identifica el episodio y la versión. El módulo añade el nombre del agente al comienzo.
 
-Guardar un archivo no activa la entrega. Para leer las respuestas a los botones, ejecutá `python -m envios.telegram atender` desde la raíz. Consultá el [procedimiento del bot](../guias/bot.md) para verificar los estados.
+Guardar un archivo no activa la entrega. El [compresor](compresion.py) prepara copias móviles de hasta 720p y 22 MB sin reemplazar el máster. Para leer las respuestas a los botones, ejecutá `python -m envios.telegram atender` desde la raíz. Agregá `--asistente` para las correcciones y la recuperación automática de subidas. Consultá el [procedimiento del bot](../guias/bot.md) para verificar los estados.
 
 ## Correcciones desde Telegram
 

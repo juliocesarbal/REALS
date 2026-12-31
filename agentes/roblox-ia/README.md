@@ -2,7 +2,7 @@
 
 [Inicio de REALS](../../README.md) · [Flujo de este agente](guias/flujo.md) · [Recursos](recursos/README.md) · [Resultados](resultados/README.md)
 
-**Dos episodios terminados · investigación en pausa.** El más reciente es [Hablar con un humano](produccion/hablar-con-un-humano/README.md), la comedia de Julio, Sheyla y los vendedores de Sofía. [Ver la V1 completa](resultados/hablar-con-un-humano/v01/revision.mp4) · [Sin música](resultados/hablar-con-un-humano/v01/voz-efectos.mp4) · [Pendientes y responsables](PENDIENTES.md).
+**Dos episodios terminados · investigación en pausa.** El más reciente es [Hablar con un humano](produccion/hablar-con-un-humano/README.md), la comedia de Julio, Sheyla y los vendedores de Sofía. [Ver la V3 completa](resultados/hablar-con-un-humano/v03/revision.mp4) · [Sin música](resultados/hablar-con-un-humano/v03/voz-efectos.mp4) · [Comparar V2 y V3](resultados/hablar-con-un-humano/control-aspecto/comparacion-v2-v3.png) · [V1 original](resultados/hablar-con-un-humano/v01/revision.mp4) · [Pendientes y responsables](PENDIENTES.md).
 
 Julio eligió **La última letra · V4 con Numbers** como referencia creativa para la serie.
 

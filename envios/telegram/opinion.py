@@ -80,6 +80,7 @@ def pie(titulo,estado):
 
 def compartir(db,api,bot,sha,detalle=None):
     from .telegram import TelegramError
+    from .subida import insistir
     titular = api.cfg["chat"]
     invitado = validar(api.cfg.get("invitado"),titular)
     chat = invitado["chat"]
@@ -102,7 +103,7 @@ def compartir(db,api,bot,sha,detalle=None):
         if not anterior["mensaje"]:
             raise ValueError("Copia sin confirmar. Revisa el chat antes de repetir.")
         return f"Copia privada ya entregada · {sha[:12]} · sin duplicar."
-    r = api("getChat",{"chat_id":chat})
+    r = insistir(lambda: api("getChat",{"chat_id":chat}), lectura=True)
     if r.get("type")!="private" or r.get("id")!=chat:
         raise ValueError("No se pudo verificar el segundo chat privado.")
     llave = secrets.token_urlsafe(16)
@@ -119,11 +120,11 @@ def compartir(db,api,bot,sha,detalle=None):
         if reserva.rowcount!=1:
             raise ValueError("Ya hay una copia reservada. No se repitió el envío.")
     try:
-        recibo = api("copyMessage",{"chat_id":chat,"from_chat_id":titular,
+        recibo = insistir(lambda: api("copyMessage",{"chat_id":chat,"from_chat_id":titular,
             "message_id":revision["mensaje"],"caption":pie(titulo,"pendiente"),
-            "reply_markup":menu(llave),"protect_content":True})
+            "reply_markup":menu(llave),"protect_content":True}))
     except TelegramError as exc:
-        if exc.rechazo:
+        if exc.rechazo or exc.previo:
             with db:
                 db.execute("UPDATE opiniones SET estado='rechazo API' WHERE llave=?",(llave,))
         raise

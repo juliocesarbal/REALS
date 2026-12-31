@@ -40,18 +40,24 @@ class Opiniones(unittest.TestCase):
         self.actualizaciones = []
 
     def responder(self, metodo, datos, video=None):
-        if metodo == "sendVideo":
-            self.assertEqual((datos["chat_id"], video), (PRINCIPAL, MP4))
-            return {
+        if metodo in ("sendMessage", "editMessageMedia"):
+            self.assertEqual(datos["chat_id"], PRINCIPAL)
+            respuesta = {
                 "message_id": ORIGINAL, "from": {"id": BOT, "is_bot": True},
-                "chat": {"id": PRINCIPAL, "type": "private"}, "video": {"duration": 12},
-                "reply_markup": datos["reply_markup"],
+                "chat": {"id": PRINCIPAL, "type": "private"},
             }
+            if metodo == "sendMessage":
+                self.assertIsNone(video)
+                return {**respuesta, "text": datos["text"]}
+            self.assertEqual((datos["message_id"], video), (ORIGINAL, MP4))
+            self.assertEqual(self.estado(), "sin confirmar")
+            return {**respuesta, "video": {"duration": 12}, "reply_markup": datos["reply_markup"]}
         if metodo == "getChat":
             self.assertEqual(datos["chat_id"], INVITADO)
             return {"id": INVITADO, "type": "private", "first_name": "Lucas"}
         if metodo == "copyMessage":
             self.assertIsNone(video)
+            self.assertEqual(self.estado(), "pendiente")
             self.assertEqual((datos["chat_id"], datos["from_chat_id"], datos["message_id"]),
                              (INVITADO, PRINCIPAL, ORIGINAL))
             return {"message_id": COPIA}
@@ -72,7 +78,7 @@ class Opiniones(unittest.TestCase):
     def preparar_revision(self):
         invitado = self.cfg.pop("invitado")
         self.enviar()
-        self.api.assert_called_once()
+        self.assertEqual([c.args[0] for c in self.api.call_args_list], ["sendMessage", "editMessageMedia"])
         self.cfg["invitado"] = invitado
         self.api.reset_mock()
 
@@ -96,13 +102,13 @@ class Opiniones(unittest.TestCase):
     def test_copia_privada_con_teclado_propio_sin_duplicar(self):
         resultado = self.enviar("Prueba\nNota editorial privada")
         self.assertEqual([c.args[0] for c in self.api.call_args_list],
-                         ["sendVideo", "getChat", "copyMessage"])
+                         ["sendMessage", "editMessageMedia", "getChat", "copyMessage"])
         opciones = self.botones("copyMessage")
         fila = self.db.execute("SELECT * FROM opiniones").fetchone()
         self.assertEqual((fila["chat"], fila["mensaje"], fila["estado"]), (INVITADO, COPIA, "pendiente"))
         self.assertRegex(fila["llave"], r"^[a-zA-Z0-9_-]{22}$")
         self.assertEqual(opciones, [f"o1:{fila['llave']}:{c}" for c in "gcn"])
-        clave = self.botones("sendVideo")[0].split(":")[1]
+        clave = self.botones("editMessageMedia")[0].split(":")[1]
         copia = self.llamadas("copyMessage")[0]
         self.assertEqual(fila["revision"], clave)
         self.assertTrue(copia["protect_content"])
@@ -114,9 +120,28 @@ class Opiniones(unittest.TestCase):
         self.sin_identificadores(copia["caption"] + str(copia["reply_markup"]) + resultado)
         self.enviar()
         opinion.compartir(self.db, self.api, BOT, SHA)
-        self.assertEqual(len(self.llamadas("sendVideo")), 1)
+        self.assertEqual(len(self.llamadas("sendMessage")), 1)
+        self.assertEqual(len(self.llamadas("editMessageMedia")), 1)
         self.assertEqual(len(self.llamadas("copyMessage")), 1)
         self.assertEqual(self.db.execute("SELECT count(*) FROM opiniones").fetchone()[0], 1)
+
+    def test_video_de_otro_chat_no_habilita_copia_ni_reenvio(self):
+        def chat_incorrecto(metodo, datos, video=None):
+            respuesta = self.responder(metodo, datos, video)
+            if metodo == "editMessageMedia":
+                respuesta["chat"]["id"] = INVITADO
+            return respuesta
+
+        self.api.side_effect = chat_incorrecto
+        with self.assertRaises(telegram.TelegramError):
+            self.enviar()
+        self.assertEqual(self.estado(), "sin confirmar")
+        with self.assertRaises(ValueError):
+            opinion.compartir(self.db, self.api, BOT, SHA)
+        with self.assertRaises(ValueError):
+            self.enviar()
+        self.assertEqual([c.args[0] for c in self.api.call_args_list], ["sendMessage", "editMessageMedia"])
+        self.assertEqual(self.db.execute("SELECT count(*) FROM opiniones").fetchone()[0], 0)
 
     def test_comparte_una_entrega_anterior_sin_subir_el_video(self):
         self.preparar_revision()
@@ -185,12 +210,13 @@ class Opiniones(unittest.TestCase):
         self.api.side_effect = self.responder
         opinion.compartir(self.db, self.api, BOT, SHA)
         self.assertEqual(len(self.llamadas("copyMessage")), 2)
-        self.assertEqual(self.llamadas("sendVideo"), [])
+        self.assertEqual(self.llamadas("sendMessage"), [])
+        self.assertEqual(self.llamadas("editMessageMedia"), [])
         self.assertEqual(self.db.execute("SELECT count(*) FROM opiniones").fetchone()[0], 1)
 
     def test_rechaza_tarjeta_ajena_y_contexto_invalido(self):
         self.enviar()
-        aprobar = self.botones("sendVideo")[0]
+        aprobar = self.botones("editMessageMedia")[0]
         opinar = self.botones("copyMessage")[0]
         antes = self.db.execute("SELECT * FROM opiniones").fetchall()
         for cambio in ({"usuario": PRINCIPAL}, {"chat": PRINCIPAL}, {"tipo": "group"},
@@ -227,7 +253,7 @@ class Opiniones(unittest.TestCase):
 
     def test_opinion_posterior_visible_sin_reabrir_la_aprobacion(self):
         self.enviar()
-        q = consulta(self.botones("sendVideo")[0], usuario=PRINCIPAL, chat=PRINCIPAL, mensaje=ORIGINAL)
+        q = consulta(self.botones("editMessageMedia")[0], usuario=PRINCIPAL, chat=PRINCIPAL, mensaje=ORIGINAL)
         self.assertEqual(telegram.decidir(self.db, BOT, PRINCIPAL, q), "aprobada")
         telegram.reflejar(self.db, self.api, BOT)
         opinar = self.botones("copyMessage")[-1]
@@ -258,7 +284,7 @@ class Opiniones(unittest.TestCase):
 
     def test_consulta_mixta_acusa_solo_las_dos_respuestas_autorizadas(self):
         self.enviar()
-        aprobar = self.botones("sendVideo")[0]
+        aprobar = self.botones("editMessageMedia")[0]
         opinar = self.botones("copyMessage")[0]
         consultas = [
             consulta(aprobar, identificador="ajena"),

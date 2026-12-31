@@ -15,14 +15,14 @@ MENSAJE = 73
 MP4 = b"\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom"
 
 
-def mp4_con_metadatos(version):
+def mp4_con_metadatos(version, ancho=1080, alto=1920):
     def caja(tipo, contenido):
         return struct.pack(">I4s", 8 + len(contenido), tipo) + contenido
 
     # 12,8 s con escala de 1000 unidades/s, dimensiones en formato fijo 16.16.
     tiempos = struct.pack(">QQIQ" if version else ">IIII", 0, 0, 1000, 12800)
     mvhd = caja(b"mvhd", bytes([version]) + bytes(3) + tiempos + bytes(80))
-    tkhd = caja(b"tkhd", bytes(76) + struct.pack(">II", 1080 << 16, 1920 << 16))
+    tkhd = caja(b"tkhd", bytes(76) + struct.pack(">II", ancho << 16, alto << 16))
     return MP4 + caja(b"moov", mvhd + caja(b"trak", tkhd))
 
 
@@ -32,12 +32,16 @@ def configuracion():
     })
 
 
-def acuse(metodo, datos, video):
-    return {
+def acuse(metodo, datos, video=None):
+    respuesta = {
         "message_id": MENSAJE, "from": {"id": BOT, "is_bot": True},
-        "chat": {"id": CHAT, "type": "private"}, "video": {"duration": 12},
-        "reply_markup": datos["reply_markup"],
+        "chat": {"id": CHAT, "type": "private"},
     }
+    if metodo in ("sendMessage", "editMessageText"):
+        return {**respuesta, "text": datos["text"]}
+    if metodo in ("editMessageMedia", "editMessageCaption"):
+        return {**respuesta, "video": {"duration": 12}, "reply_markup": datos["reply_markup"]}
+    raise AssertionError(f"Método inesperado: {metodo}")
 
 
 class Entregas(unittest.TestCase):
@@ -62,6 +66,9 @@ class Entregas(unittest.TestCase):
     def decisiones(self):
         return [r[0] for r in self.db.execute("SELECT accion FROM decisiones ORDER BY id")]
 
+    def metodos(self):
+        return [c.args[0] for c in self.api.call_args_list]
+
     def consulta(self, accion, *, usuario=CHAT, chat=CHAT, tipo="private",
                  bot=BOT, mensaje=MENSAJE, llave=None):
         llave = llave or self.entrega()["llave"]
@@ -82,22 +89,31 @@ class Entregas(unittest.TestCase):
         fila = self.entrega()
         self.assertEqual((fila["mensaje"], fila["estado"], fila["visible"]), (MENSAJE, "pendiente", 1))
         self.assertIn("3 botones", resultado)
-        metodo, datos = self.api.call_args.args
-        self.assertEqual((metodo, datos["chat_id"]), ("sendVideo", CHAT))
+        self.assertEqual(self.metodos(), ["sendMessage", "editMessageMedia"])
+        reserva, edicion = self.api.call_args_list
+        self.assertEqual(reserva.args[1]["chat_id"], CHAT)
+        self.assertTrue(reserva.args[1]["protect_content"])
+        self.assertNotIn("video", reserva.kwargs)
+        self.assertNotIn("reply_markup", reserva.args[1])
+        datos = edicion.args[1]
+        self.assertEqual((datos["chat_id"], datos["message_id"]), (CHAT, MENSAJE))
+        self.assertEqual(datos["media"], {"type": "video", "media": "attach://video", "supports_streaming": True,
+                                          "caption": telegram.leyenda("Prueba", "pendiente")})
         self.assertEqual(self.api.call_args.kwargs["video"], MP4)
         botones = datos["reply_markup"]["inline_keyboard"][0]
         self.assertEqual([b["callback_data"] for b in botones],
                          [f"r1:{fila['llave']}:{a}" for a in "aed"])
         self.assertEqual(self.decidir("a"), "aprobada")
         self.enviar("Otro título")
-        self.api.assert_called_once()
+        self.assertEqual(self.metodos(), ["sendMessage", "editMessageMedia"])
         self.assertEqual(self.entrega()["estado"], "aprobada")
         self.assertEqual(self.entrega()["titulo"], "Prueba")
 
     def test_envia_metadatos_del_mp4_y_recupera_duracion_si_telegram_devuelve_cero(self):
-        def sin_duracion(metodo, datos, video):
+        def sin_duracion(metodo, datos, video=None):
             respuesta = acuse(metodo, datos, video)
-            respuesta["video"]["duration"] = 0
+            if metodo == "editMessageMedia":
+                respuesta["video"]["duration"] = 0
             return respuesta
 
         esperado = {"duration": 13, "width": 1080, "height": 1920}
@@ -106,7 +122,7 @@ class Entregas(unittest.TestCase):
                 self.assertEqual(telegram.campos_mp4(mp4_con_metadatos(version)), esperado)
         self.api.side_effect = sin_duracion
         resultado = self.enviar(contenido=mp4_con_metadatos(1))
-        datos = self.api.call_args.args[1]
+        datos = self.api.call_args.args[1]["media"]
         self.assertEqual({k: datos[k] for k in esperado}, esperado)
         self.assertIn("13 s", resultado)
 
@@ -115,16 +131,21 @@ class Entregas(unittest.TestCase):
             self.assertEqual(telegram.campos_mp4(contenido), {})
 
     def comprobar_reparacion_menu(self, menu):
-        self.api.side_effect = None
-        respuesta = acuse("sendVideo", {"reply_markup": menu}, MP4)
-        if menu is None:
-            del respuesta["reply_markup"]
-        self.api.return_value = respuesta
+        def menu_incorrecto(metodo, datos, video=None):
+            respuesta = acuse(metodo, datos, video)
+            if metodo == "editMessageMedia":
+                if menu is None:
+                    del respuesta["reply_markup"]
+                else:
+                    respuesta["reply_markup"] = menu
+            return respuesta
+
+        self.api.side_effect = menu_incorrecto
         self.enviar()
         fila = self.entrega()
         self.assertEqual((fila["mensaje"], fila["visible"]), (MENSAJE, 0))
         self.enviar()
-        self.api.assert_called_once()
+        self.assertEqual(self.metodos(), ["sendMessage", "editMessageMedia"])
         telegram.reflejar(self.db, self.api, BOT)
         metodo, datos = self.api.call_args.args
         self.assertEqual((metodo, datos["message_id"]), ("editMessageCaption", MENSAJE))
@@ -148,15 +169,64 @@ class Entregas(unittest.TestCase):
         self.api.assert_called_once()
 
     def test_acuse_de_otro_chat_no_confirma_ni_permite_duplicar(self):
-        self.api.side_effect = None
-        self.api.return_value = {"message_id": MENSAJE, "video": {"duration": 12},
-                                 "chat": {"id": CHAT + 1, "type": "private"}}
+        def otro_chat(metodo, datos, video=None):
+            respuesta = acuse(metodo, datos, video)
+            respuesta["chat"]["id"] = CHAT + 1
+            return respuesta
+
+        self.api.side_effect = otro_chat
         with self.assertRaises(telegram.TelegramError):
             self.enviar()
         self.assertIsNone(self.entrega()["mensaje"])
         with self.assertRaises(ValueError):
             self.enviar()
         self.api.assert_called_once()
+
+    def test_acuse_de_otro_video_no_confirma_ni_permite_otra_reserva(self):
+        def otro_mensaje(metodo, datos, video=None):
+            respuesta = acuse(metodo, datos, video)
+            if metodo == "editMessageMedia":
+                respuesta["message_id"] += 1
+            return respuesta
+
+        self.api.side_effect = otro_mensaje
+        with self.assertRaises(telegram.TelegramError):
+            self.enviar()
+        self.assertIsNone(self.entrega()["mensaje"])
+        self.assertEqual(self.entrega()["estado"], "sin confirmar")
+        fila = self.db.execute("SELECT mensaje,estado FROM subidas").fetchone()
+        self.assertEqual(tuple(fila), (MENSAJE, "revisar"))
+        with self.assertRaises(ValueError):
+            self.enviar()
+        self.assertEqual(self.metodos(), ["sendMessage", "editMessageMedia"])
+
+    def carga_sin_acuse(self, recibida):
+        def responder(metodo, datos, video=None):
+            if metodo != "sendMessage":
+                self.assertEqual((datos["chat_id"], datos["message_id"]), (CHAT, MENSAJE))
+            if metodo == "editMessageMedia" and self.metodos().count(metodo) == 1:
+                raise telegram.TelegramError("Se perdió la respuesta de la carga.")
+            if metodo == "editMessageText" and recibida:
+                raise telegram.TelegramError("La tarjeta ya no es de texto.", rechazo=True, codigo=400)
+            return acuse(metodo, datos, video)
+
+        self.api.side_effect = responder
+        with patch("envios.telegram.subida.time.sleep"):
+            self.enviar()
+        self.assertEqual((self.entrega()["mensaje"], self.entrega()["estado"]), (MENSAJE, "pendiente"))
+        self.assertEqual(self.db.execute("SELECT estado FROM subidas").fetchone()[0], "confirmada")
+        self.enviar()
+
+    def test_recupera_video_del_pie_sin_repetir_carga_si_se_perdio_el_acuse(self):
+        self.carga_sin_acuse(recibida=True)
+        self.assertEqual(self.metodos(), ["sendMessage", "editMessageMedia", "editMessageText", "editMessageCaption"])
+        self.assertEqual(self.api.call_args.args[1]["reply_markup"], telegram.menu(self.entrega()["llave"]))
+        self.assertNotIn("video", self.api.call_args.kwargs)
+
+    def test_repite_carga_en_el_mismo_mensaje_solo_si_sigue_siendo_texto(self):
+        self.carga_sin_acuse(recibida=False)
+        self.assertEqual(self.metodos(), ["sendMessage", "editMessageMedia", "editMessageText", "editMessageMedia"])
+        self.assertEqual(self.api.call_args_list[1], self.api.call_args_list[3])
 
     def test_rechazo_explicito_permite_otro_intento(self):
         self.api.side_effect = telegram.TelegramError("Rechazado", rechazo=True)
@@ -165,7 +235,7 @@ class Entregas(unittest.TestCase):
         self.assertEqual(self.entrega()["estado"], "rechazo API")
         self.api.side_effect = acuse
         self.enviar()
-        self.assertEqual(self.api.call_count, 2)
+        self.assertEqual(self.metodos(), ["sendMessage", "sendMessage", "editMessageMedia"])
         self.assertEqual(self.entrega()["estado"], "pendiente")
 
     def test_descarta_archivo_invalido_y_titulo_con_credencial_antes_del_envio(self):

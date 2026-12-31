@@ -1,12 +1,28 @@
 # Hablar con un humano
 
-**Julio y Sheyla · V1 · 2:00 · Comedia de oficina · 31 de diciembre de 2026 UTC**
+**Julio y Sheyla · V3 · 2:00 · Comedia de oficina · 31 de diciembre de 2026 UTC**
 
-[Ver la revisión privada](../../resultados/hablar-con-un-humano/v01/revision.mp4) · [Abrir la base sin música](../../resultados/hablar-con-un-humano/v01/voz-efectos.mp4) · [Copia de Telegram](../../resultados/hablar-con-un-humano/v01/telegram.mp4) · [Ver quince fotogramas](../../resultados/hablar-con-un-humano/v01/control/oficina.jpg)
+[Ver la revisión privada](../../resultados/hablar-con-un-humano/v03/revision.mp4) · [Abrir la base sin música](../../resultados/hablar-con-un-humano/v03/voz-efectos.mp4) · [Copia de Telegram](../../resultados/hablar-con-un-humano/v03/telegram.mp4) · [Ver 24 fotogramas](../../resultados/hablar-con-un-humano/control-aspecto/final.png)
 
 Julio prometió que el bot de reclamos de Sofía iba a ahorrarles la caminata a los vendedores. Al primero que toca «Hablar con un humano», el mapa le marca el escritorio de Julio. Faltan tres metros.
 
 [Guion aprobado](guion.md) · [Subtítulos SRT](subtitulos.srt) · [Locución](locucion.json) · [Decisiones de música](../musica/hablar-con-un-humano-v1.md)
+
+## V3 · Las salteñas y el pelo de Julio
+
+[Comparar V2 y V3](../../resultados/hablar-con-un-humano/control-aspecto/comparacion-v2-v3.png) · [Revisión original V1](../../resultados/hablar-con-un-humano/v01/revision.mp4) · [Fotogramas de la V1](../../resultados/hablar-con-un-humano/v01/control/oficina.jpg)
+
+Julio lleva el pelo negro desde la primera escena hasta el cierre. Se conserva el brillo de los mechones y se actualiza su avatar en el mapa. La [salteña](../../reals/reencuadre/saltena.js) tiene una nueva malla con repulgue diagonal, masa dorada y pequeñas marcas de horno. La pieza se integra en la mano, en el escritorio, durante el vuelo y en el plano de la caída. Los [ajustes de aspecto](../../reals/reencuadre/aspecto.js) conservan el movimiento de los objetos y la manicura de la V2.
+
+El [control de exportación](../../resultados/hablar-con-un-humano/v03/control/exportacion.json) registra 3.600 cuadros a 30 fps, 120 segundos, un máster de 1080 × 1920 y una copia de 720 × 1280 de 20.955.364 bytes. Las pistas AAC del máster y de la copia móvil coinciden con la V2.
+
+## V2 · La mano de Sheyla
+
+[Ver el máster V2](../../resultados/hablar-con-un-humano/v02/revision.mp4) · [Copia móvil V2](../../resultados/hablar-con-un-humano/v02/telegram.mp4) · [Comparar las uñas de V1 y V2](../../resultados/hablar-con-un-humano/control-manicura/v01-v02-manicura.png)
+
+En la primera toma de la lima, los cuatro esmaltes se ven sobre uñas almendradas. El cambio abarca los cuadros 2402 a 2433 de los 3.600 cuadros a 30 fps. Cuando Sheyla pide «Cuadraditas, porfa», las dos tomas siguientes conservan la forma cuadrada. El diálogo, los subtítulos, la mezcla y la duración son los de la V1.
+
+La [geometría](../../reals/reencuadre/manicura.js) se aplica en una copia de la escena 3D. La copia para Telegram pesa 20.954.850 bytes y conserva el audio AAC del máster de 1080 × 1920. El [control local](../../resultados/hablar-con-un-humano/v02/control/exportacion.json) registra las tres exportaciones y sus huellas.
 
 ## Continuidad visual
 

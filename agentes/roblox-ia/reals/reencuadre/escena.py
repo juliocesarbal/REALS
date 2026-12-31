@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from .. import motor
-from . import COMEDIA, CUADROS, LETRA
+from . import COLORES, COMEDIA, CUADROS, LETRA, FueraDePlano
 
 
 ADAPTADOR = Path(__file__).resolve().parent
@@ -18,7 +18,9 @@ _INICIO_OFICINA = """window.pelicula={en};
  const elenco = Object.fromEntries(people.map(a => [
    a.name.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase(), a
  ]));
- instalar(window.pelicula,n,elenco,data.ajustes,data.cuadros);
+ const manicura = data.ajustes.some(a => a.unas === 'almendradas') ? prepararManicura(T,sal) : null;
+ const aspecto = prepararAspecto(T,s,data.ajustes,data.colores);
+ instalar(window.pelicula,n,elenco,data.ajustes,data.cuadros,manicura,aspecto);
  window.pelicula.en(0)"""
 
 
@@ -104,6 +106,26 @@ def _adaptar_telefono(texto):
     return "import {globo} from './mensajes.js';\n" + texto
 
 
+def _avatares(texto):
+    # El mapa lleva dos fotos de Julio. La miniatura de la llamada pertenece a Sheyla.
+    texto = _unico(texto, "function avatar(c,x,y,s,bot){", "function avatar(c,x,y,s,bot,modo){")
+    texto = _unico(texto, "'#51251c'", "colorAvatar(modo)")
+    texto = _unico(texto, "mode!=='llamar'&&mode!=='mapa');", "mode!=='llamar'&&mode!=='mapa',mode);")
+    texto = _unico(texto, "399+up*5,1.31,false)", "399+up*5,1.31,false,mode)")
+    original = "return printed(p,.55,.974,0,-.006,.071,(c,w,h)=>screen(c,w,h,t,mode),720,1280,true)"
+    texto = _unico(texto, original, """const dibujar=(c,w,h)=>screen(c,w,h,t,mode);
+ const panel=printed(p,.55,.974,0,-.006,.071,dibujar,720,1280,true);
+ if(mode==='mapa'||mode==='llamar'){
+  panel.userData.contacto=mode;
+  panel.redibujarContacto=()=>panel.material.map.volverADibujar(dibujar);
+ }
+ return panel""")
+    texto = _unico(texto, "return (mode,t,k=0)=>{", """root.userData.inserto=true;
+ return (mode,t,k=0)=>{
+  root.userData.modo=mode;""")
+    return "import {colorAvatar} from './aspecto.js';\n" + texto
+
+
 def _oficina(raiz, origen, ajustes):
     # El renderizador original escribe en v01. Esa carpeta existe únicamente en la copia temporal.
     salida = raiz / "resultados" / COMEDIA / "v01"
@@ -111,26 +133,42 @@ def _oficina(raiz, origen, ajustes):
     ritmo = _datos(origen / "ritmo.json")
     if not ritmo.get("dialogos") or type(ritmo.get("boca")) is not list or len(ritmo["boca"]) != CUADROS[COMEDIA]:
         raise ValueError("Faltan los diálogos o la apertura de boca de la oficina.")
-    ritmo.update(ajustes=ajustes, cuadros=CUADROS[COMEDIA])
+    ritmo.update(ajustes=ajustes, cuadros=CUADROS[COMEDIA], colores=COLORES)
     (salida / "ritmo.json").write_text(json.dumps(ritmo, allow_nan=False), encoding="utf-8")
 
     historia = Path("motor/4-historias") / COMEDIA
     arte = raiz / "produccion" / historia
-    for nombre in ("elenco.js", "lugares.js", "taller.js", "desenlace.js"):
+    for nombre in ("lugares.js", "desenlace.js"):
         _copiar(PRODUCCION / historia / nombre, arte / nombre)
+    reparto = _archivo(PRODUCCION / historia / "elenco.js").read_text("utf-8")
+    taller = _archivo(PRODUCCION / historia / "taller.js").read_text("utf-8")
     telefono = _archivo(PRODUCCION / historia / "pantalla.js").read_text("utf-8")
+    if any(a.get("aspecto") for a in ajustes):
+        # Marcar antes de clonar la cabeza del desenlace y de crear las cuatro salteñas.
+        reparto = _unico(reparto, "a.name=names[id];", """a.name=names[id];
+ h.userData.cabello={nombre:a.name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase(),base:pelo};""")
+        taller = _unico(taller, "const g=group(p,x,y,z);ball(g,glossy('#e18726')",
+                        "const g=group(p,x,y,z);g.userData.saltena=true;ball(g,glossy('#e18726')")
+        bigote = "ball(h,pelo,.147,.046,.054,s*.11,.414,.654,0,0,-.21*s)"
+        reparto = _unico(reparto, bigote, bigote + ".userData.bigote=true")
+        telefono = _avatares(telefono)
+    (arte / "elenco.js").write_text(reparto, encoding="utf-8")
+    (arte / "taller.js").write_text(taller, encoding="utf-8")
     (arte / "pantalla.js").write_text(_adaptar_telefono(telefono), encoding="utf-8")
     # Las frases modificadas traen su propia división en grupos de palabras.
     subtitulos = _archivo(PRODUCCION / historia / "subtitulos.js").read_text("utf-8")
     subtitulos = _unico(subtitulos, "longitudes[d.id]", "(d.grupos ?? longitudes[d.id])")
     (arte / "subtitulos.js").write_text(subtitulos, encoding="utf-8")
-    _copiar(ADAPTADOR / "reencuadre.js", arte / "reencuadre.js")
-    _copiar(ADAPTADOR / "mensajes.js", arte / "mensajes.js")
+    for modulo in ("reencuadre.js", "mensajes.js", "manicura.js", "aspecto.js", "saltena.js"):
+        _copiar(ADAPTADOR / modulo, arte / modulo)
     tomas = _archivo(PRODUCCION / historia / "tomas.js").read_text("utf-8")
     datos = "const data=await (await fetch('/ritmo.json')).json();"
     tomas = _unico(tomas, datos, datos + "\n registrarMensajes(data.dialogos);")
     tomas = _unico(tomas, "window.pelicula={en};en(0)", _INICIO_OFICINA)
-    cabecera = "import {instalar} from './reencuadre.js';\nimport {registrarMensajes} from './mensajes.js';\n"
+    cabecera = ("import {instalar} from './reencuadre.js';\n"
+                "import {registrarMensajes} from './mensajes.js';\n"
+                "import {prepararAspecto} from './aspecto.js';\n"
+                "import {prepararManicura} from './manicura.js';\n")
     (arte / "tomas.js").write_text(cabecera + tomas, encoding="utf-8")
     render = Path("produccion") / COMEDIA / "render.mjs"
     (raiz / render).parent.mkdir()
@@ -228,8 +266,12 @@ def grabar(episodio, destino, ajustes, renovar_dialogos):
             subprocess.run([node, *argumentos], cwd=raiz, env=entorno, timeout=7200,
                            check=True, stdin=subprocess.DEVNULL, capture_output=True)
         except subprocess.CalledProcessError as error:
+            if b"El elemento no aparece" in (error.stderr or b""):
+                raise FueraDePlano("El elemento no aparece en el intervalo elegido.") from None
+            if b"La mano de Sheyla no aparece" in (error.stderr or b""):
+                raise FueraDePlano("La mano de Sheyla no aparece en el intervalo elegido.") from None
             if b"El personaje no act" in (error.stderr or b""):
-                raise ValueError("El personaje no aparece en el intervalo elegido.") from None
+                raise FueraDePlano("El personaje no aparece en el intervalo elegido.") from None
             raise ValueError("El motor 3D no pudo completar la revisión.") from None
         except subprocess.TimeoutExpired:
             raise ValueError("El render superó las dos horas disponibles por intento.") from None

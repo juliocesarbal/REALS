@@ -20,15 +20,19 @@ from . import opinion
 ACCIONES = {"a": ("✅ Aprobar", "aprobada"), "e": ("⏸ En espera", "en espera"),
             "d": ("❌ Denegar", "denegada")}
 FINALES = ("aprobada", "denegada")
-METODOS = {"getMe", "getWebhookInfo", "getChat", "sendVideo", "copyMessage", "getUpdates",
-           "editMessageCaption", "answerCallbackQuery", "sendMessage"}
+METODOS = {"getMe", "getWebhookInfo", "getChat", "copyMessage", "getUpdates",
+           "editMessageCaption", "answerCallbackQuery", "sendMessage", "editMessageMedia", "editMessageText"}
 
 
 class TelegramError(Exception):
     """Solo mensajes controlados. Nunca incluye URL del bot ni cuerpo de la respuesta."""
-    def __init__(self, mensaje, rechazo=False):
+    def __init__(self, mensaje, rechazo=False, *, codigo=None, espera=0, previo=False, definitivo=False):
         super().__init__(mensaje)
         self.rechazo = rechazo
+        self.codigo = codigo
+        self.espera = espera if type(espera) is int and 0 < espera <= 86400 else 0
+        self.previo = previo
+        self.temporal = not definitivo and (not rechazo or codigo == 429)
 
 
 def multipart(datos, video):
@@ -57,8 +61,11 @@ class API:
             mime, cuerpo = 'application/json',json.dumps(datos,ensure_ascii=False).encode()
         else:
             mime, cuerpo = multipart(datos,video)
-        c = http.client.HTTPSConnection('api.telegram.org', timeout=150 if video else 20+datos.get('timeout',0))
+        c = http.client.HTTPSConnection('api.telegram.org', timeout=300 if video else 20+datos.get('timeout',0))
+        conectado = False
         try:
+            c.connect()
+            conectado = True
             c.request("POST", "/bot"+self.cfg['token']+"/"+metodo, cuerpo, {'Content-Type':mime})
             resp = c.getresponse()
             d = json.loads(resp.read())
@@ -68,10 +75,13 @@ class API:
                       403:"abrí el bot y pulsá Iniciar, o comprobá el bloqueo",
                       409:"otro receptor activo", 413:"archivo demasiado grande",429:"límite temporal"}
             tipo = causas.get(resp.status, "error del servidor")
+            parametros = d.get("parameters") or {}
             raise TelegramError(f"{metodo} · HTTP {resp.status} · {tipo}",
-                                d.get('ok') is False and 400<=resp.status<500)
+                                d.get('ok') is False and 400<=resp.status<500, codigo=resp.status,
+                                espera=parametros.get("retry_after") if isinstance(parametros,dict) else 0)
         except (OSError, http.client.HTTPException, ValueError, AttributeError, TypeError):
-            raise TelegramError(f"Sin respuesta válida para {metodo}. Verifica el estado en Telegram.") from None
+            raise TelegramError(f"Sin respuesta válida para {metodo}. Verifica el estado en Telegram.",
+                                previo=not conectado) from None
         finally:
             c.close()
 
@@ -107,13 +117,25 @@ def abrir(ruta=None):
       CREATE TABLE IF NOT EXISTS cursor_bot(bot INTEGER PRIMARY KEY, desde INTEGER NOT NULL);
     """)
     opinion.instalar(db)
+    from . import subida
+    subida.instalar(db)
     return db
 
 
-def menu(llave,estado='pendiente'):
-    return {"inline_keyboard":[] if estado in FINALES else [[
+def menu(llave,estado='pendiente', *, responder=False):
+    filas = [] if estado in FINALES else [[
         {"text":v[0],"callback_data":f"r1:{llave}:{k}"} for k,v in ACCIONES.items()
-    ]]}
+    ]]
+    if responder:
+        filas.append([{"text": "↩️ Responder", "callback_data": "c1:" + llave}])
+    return {"inline_keyboard": filas}
+
+
+def _editable(db, bot, chat, sha):
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cambios'").fetchone():
+        return False
+    return bool(db.execute("""SELECT 1 FROM cambios WHERE bot=? AND chat=? AND sha_nueva=?
+                            AND resultado IS NOT NULL""", (bot, chat, sha)).fetchone())
 
 
 def leyenda(titulo,estado):
@@ -165,7 +187,8 @@ def botones(marcado):
         return []
 
 
-def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None):
+def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=None):
+    from . import subida
     if not titulo.strip() or len(titulo)>200 or api.cfg['token'] in titulo:
         raise ValueError("Revisa el título.")
     archivo = Path(archivo)
@@ -178,39 +201,36 @@ def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None):
     if sha_esperado is not None and sha_esperado!=sha:
         raise ValueError("El contenido cambió desde el control editorial.")
     chat = api.cfg['chat']
-    llave = secrets.token_urlsafe(16)
+    invitado = api.cfg.get("invitado",{}).get("chat")
+    mensaje = None
     with db:
         db.execute('BEGIN IMMEDIATE')
         anterior = db.execute("SELECT * FROM entregas WHERE bot=? AND chat=? AND sha=?",
                               (bot,chat,sha)).fetchone()
-        if anterior and anterior['estado']!='rechazo API':
-            if not anterior['mensaje']:
-                raise ValueError("Entrega sin confirmar. Verifica el chat antes de reconciliar. No se reenvió.")
+        if anterior and anterior['mensaje']:
             return f"Ya entregado · {sha[:12]} · {anterior['estado']}. Sin duplicar."
-        if anterior:
-            db.execute("DELETE FROM entregas WHERE llave=?",(anterior['llave'],))
-        db.execute("INSERT INTO entregas(llave,bot,chat,sha,titulo,estado) VALUES(?,?,?,?,?,?)",
-                   (llave,bot,chat,sha,titulo,'sin confirmar'))
+        if anterior and anterior['estado']!='rechazo API':
+            llave, titulo = anterior["llave"], anterior["titulo"]
+            mensaje = subida.retomar(db,llave,invitado)
+        else:
+            if anterior:
+                db.execute("DELETE FROM subidas WHERE llave=?",(anterior['llave'],))
+                db.execute("DELETE FROM entregas WHERE llave=?",(anterior['llave'],))
+            llave = secrets.token_urlsafe(16)
+            db.execute("INSERT INTO entregas(llave,bot,chat,sha,titulo,estado) VALUES(?,?,?,?,?,?)",
+                       (llave,bot,chat,sha,titulo,'sin confirmar'))
+            subida.reservar(db,llave,invitado,referencia,origen)
     info = campos_mp4(datos)
-    teclado = menu(llave)
-    try:
-        r = api('sendVideo',{'chat_id':chat,'caption':leyenda(titulo,'pendiente'),
-                'supports_streaming':True,'reply_markup':teclado,**info},video=datos)
-    except TelegramError as exc:
-        if exc.rechazo:
-            with db:
-                db.execute("UPDATE entregas SET estado='rechazo API' WHERE llave=?",(llave,))
-        raise
-    if not (r.get('chat',{}).get('id')==chat and r['chat'].get('type')=='private'
-            and r.get('message_id') and r.get('video')):
-        raise TelegramError("El acuse es incompleto. Revisa el chat. No se reenviará.")
+    teclado = menu(llave, responder=_editable(db,bot,chat,sha))
+    r = subida.transferir(db,api,bot,llave,mensaje,datos,info,leyenda(titulo,'pendiente'),teclado)
     ok = botones(r.get('reply_markup'))
     correcto = ok==botones(teclado)
     with db:
         db.execute("UPDATE entregas SET mensaje=?,estado='pendiente',visible=?,fecha=CURRENT_TIMESTAMP WHERE llave=?",
                    (r['message_id'],int(correcto),llave))
+        db.execute("UPDATE subidas SET estado='confirmada',proxima=0 WHERE llave=?",(llave,))
     copia = ""
-    if api.cfg.get("invitado"):
+    if invitado:
         try:
             copia = "\n" + opinion.compartir(db,api,bot,sha)
         except (ValueError,TelegramError) as error:
@@ -256,7 +276,8 @@ def reflejar(db,api,bot):
         try:
             api('editMessageCaption',{'chat_id':fila['chat'],'message_id':fila['mensaje'],
                 'caption':leyenda(fila['titulo'],estado)+opinion.resumen(db,api.cfg,fila['llave']),
-                'reply_markup':menu(fila['llave'],estado)})
+                'reply_markup':menu(fila['llave'],estado,
+                                    responder=_editable(db,bot,fila['chat'],fila['sha']))})
         except TelegramError as exc:
             print("Decisión guardada. No se confirmó la actualización del menú.",flush=True)
             if not exc.rechazo:
@@ -281,7 +302,13 @@ def consultar(db,api,bot,espera=0,*,asistente=None):
         if ultimo and u["update_id"] < ultimo["desde"]:
             continue
         q = u.get('callback_query') or {}
-        if q.get('id'):
+        if q.get('id') and (q.get('data') or '').startswith('c1:'):
+            from . import responder
+            try:
+                responder.pulsar(db,api,bot,u['update_id'],q,asistente is not None)
+            except TelegramError as exc:
+                print("Revisá el estado de la tarjeta de respuesta. "+str(exc),flush=True)
+        elif q.get('id'):
             es_opinion = (q.get('data') or '').startswith('o1:')
             estado = opinion.decidir(db,bot,api.cfg,q) if es_opinion else decidir(db,bot,api.cfg['chat'],q)
             if estado is not None:
@@ -346,10 +373,10 @@ def atender(db,api,bot,segundos,*,asistente=None):
                           asistente=asistente)
                 errores = 0
             except TelegramError as exc:
-                if exc.rechazo or errores>=7:
+                if not exc.temporal or errores>=7:
                     raise
                 errores+=1
-                time.sleep(min(60,2**errores))
+                time.sleep(max(exc.espera,min(60,2**errores)))
 
 
 def main():
@@ -364,8 +391,16 @@ def main():
     fin.add_argument('--titulo',required=True,help='Episodio y versión de la revisión.')
     fin.add_argument('--sha256',help='Huella esperada después del control de calidad.')
     fin.add_argument('--simular',action='store_true',help='Validar sin credenciales, base de datos ni red.')
+    movil = sub.add_parser('comprimir',help='Crear una copia local para Telegram sin enviarla.')
+    movil.add_argument('agente')
+    movil.add_argument('archivo', type=Path)
     sub.add_parser('estado')
     sub.add_parser('comprobar')
+    reenvio = sub.add_parser('reenviar',help='Tarjeta con botón Responder para el titular de una entrega confirmada.')
+    reenvio.add_argument('sha',help='SHA-256 completo del video entregado.')
+    reenvio.add_argument('--simular',action='store_true',help='Comprobar la copia original sin conectarse.')
+    reenvio.add_argument('--ausencia-comprobada',action='store_true',
+                         help='Recuperar una tarjeta incierta únicamente tras comprobar su ausencia en el chat.')
     inv = sub.add_parser('opinar',help='Comparte solo una revisión ya recibida con el destinatario de opinión.')
     inv.add_argument('sha',help='SHA-256 completo del video que ya recibió el titular.')
     inv.add_argument('--detalle',help='Texto del episodio para la tarjeta de opinión.')
@@ -379,9 +414,21 @@ def main():
     a = p.parse_args()
     if os.name!='nt':
         os.umask(0o077)
+    if a.accion=='reenviar':
+        from .responder import reenviar
+        print(reenviar(a.sha,simular=a.simular,ausencia_comprobada=a.ausencia_comprobada))
+        return
     if a.accion=='finalizar':
         from .despacho import finalizar
         print(finalizar(a.agente,a.archivo,a.titulo,sha_esperado=a.sha256,simular=a.simular))
+        return
+    if a.accion=='comprimir':
+        from .despacho import comprimir
+        print(comprimir(a.agente,a.archivo))
+        return
+    if a.accion=='enviar':
+        from .despacho import enviar_archivo
+        print(enviar_archivo(a.archivo,a.titulo))
         return
     asistente = None
     if a.accion=='atender':
@@ -400,6 +447,9 @@ def main():
                                    (cfg['chat'],int(cfg['token'].split(':',1)[0]))):
                 print(f"{fila['sha'][:12]} · {fila['titulo']} · {fila['estado']} · {fila['fecha']} UTC"
                       +(" · revisar menú" if fila['visible']!=1 else ""))
+                carga = db.execute("SELECT estado,intentos FROM subidas WHERE llave=?",(fila["llave"],)).fetchone()
+                if carga and carga['estado']!='confirmada':
+                    print(f"  Subida · {carga['estado']} · intentos {carga['intentos']}")
                 if cfg.get("invitado"):
                     extra = db.execute("SELECT estado,visible FROM opiniones WHERE revision=? AND chat=?",
                                        (fila["llave"],cfg["invitado"]["chat"])).fetchone()
@@ -422,8 +472,6 @@ def main():
                 print("Destinatario de opinión verificado en otro chat privado.")
         elif a.accion=='opinar':
             print(opinion.compartir(db,api,bot,a.sha,a.detalle))
-        elif a.accion=='enviar':
-            print(enviar(db,api,bot,a.archivo,a.titulo))
         else:
             atender(db,api,bot,a.segundos,asistente=asistente)
 

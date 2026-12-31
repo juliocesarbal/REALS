@@ -1,0 +1,8 @@
+# Crontab del mismo usuario que autenticó Codex y ElevenLabs en el VPS.
+# Usar la zona horaria del demonio cron o una zona admitida por su implementación.
+# Ajustar /srv/reals al directorio real. Crear el directorio resultados/lotes antes.
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+0 8 * * * /bin/sh /srv/reals/agentes/minecraft-ia/ops/ejecutar-turno.sh manana >> /srv/reals/agentes/minecraft-ia/resultados/lotes/cron.log 2>&1
+0 12 * * * /bin/sh /srv/reals/agentes/minecraft-ia/ops/ejecutar-turno.sh mediodia >> /srv/reals/agentes/minecraft-ia/resultados/lotes/cron.log 2>&1
+0 18 * * * /bin/sh /srv/reals/agentes/minecraft-ia/ops/ejecutar-turno.sh tarde >> /srv/reals/agentes/minecraft-ia/resultados/lotes/cron.log 2>&1

@@ -1,6 +1,8 @@
 # Minecraft IA · Aventuras de bloques
 
-[Elegir música y escuchar las pruebas](../../guias/musica.md) · *Still D.R.E. (Instrumental)* queda como fondo para la próxima producción del episodio. La V2 entregada mantiene *Numbers*. El diálogo en el puente se distingue en la prueba de mezcla.
+[Producción por turnos en el VPS](guias/lotes.md) · [184 referencias importadas de Roblox](investigacion/roblox/fichas/README.md) · [Prompt editorial](produccion/lotes/prompt.md)
+
+**[Abrir El último farol · FINAL.mp4](resultados/el-ultimo-farol/FINAL.mp4)** · La V3 conserva *Numbers* con la música un 20 % más baja que en la V2. Las voces y los efectos se mantienen. La [prueba local con otra canción](../../guias/musica.md) sigue disponible por separado.
 
 [Reproducir en el visor](../../guias/revision.html#el-ultimo-farol) · [Cómo editar desde Telegram](../../guias/correcciones.md) · [Controles del diseño](guias/retoques.md)
 
@@ -8,6 +10,7 @@ Nara persigue al ladrón de los faroles y descubre por qué hay una luz en cada 
 
 | Revisión de dos minutos | Archivos locales | Montaje |
 |---|---|---|
+| [El último farol · V3](resultados/el-ultimo-farol/v03/revision.mp4) | [Copia móvil](resultados/el-ultimo-farol/v03/telegram.mp4) · [MP3](resultados/el-ultimo-farol/v03/el-ultimo-farol.mp3) · [Sin música](resultados/el-ultimo-farol/v03/sin-musica.mp4) | [Guion de V2](produccion/el-ultimo-farol/v02/guion.md) · [Mezcla de V3](PENDIENTES.md) |
 | [El último farol · V2](resultados/el-ultimo-farol/v02/revision.mp4) | [Copia móvil](resultados/el-ultimo-farol/v02/telegram.mp4) · [MP3](resultados/el-ultimo-farol/v02/el-ultimo-farol.mp3) · [Sin música](resultados/el-ultimo-farol/v02/sin-musica.mp4) | [Guion](produccion/el-ultimo-farol/v02/guion.md) · [Guía](guias/aventura-v2.md) |
 
 [Planos de FinyWAR](investigacion/finywar-planos.md) · [Créditos de seis reels y 39 Shorts](investigacion/finywar-musica.md) · [Cámaras](investigacion/planos-largos.md) · [Alternativas orquestales](investigacion/musica-aventura.md)
@@ -17,8 +20,8 @@ Nara persigue al ladrón de los faroles y descubre por qué hay una luz en cada 
 Desde esta carpeta, [producir.py](producir.py) reutiliza los recursos de la edición elegida. Las órdenes siguientes verifican las copias existentes y muestran el plan para la siguiente versión. Al quitar `--plan` se genera una versión en una carpeta libre. La última operación es una simulación de Telegram.
 
 ```powershell
-python -B producir.py 2 --episodio farol --comprobar
-python -B producir.py 3 --episodio farol --plan
+python -B producir.py 3 --episodio farol --comprobar
+python -B producir.py 4 --episodio farol --solo-fondo --pista original --plan
 ```
 
 ### Piloto corto conservado

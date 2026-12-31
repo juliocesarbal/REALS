@@ -120,7 +120,14 @@ class IntegracionSeries(TestCase):
 
     def test_perfiles_y_tiempos_no_se_mezclan(self):
         revisiones = series()
-        self.assertEqual(len(revisiones), 10)
+        self.assertEqual(len(revisiones), 11)
+        farol = {v.edicion: v for v in revisiones if v.episodio == "el-ultimo-farol"}
+        self.assertEqual(set(farol), {"v01", "v02", "v03"})
+        self.assertEqual(farol["v03"].motor.material, "v02")
+        self.assertEqual(farol["v03"].motor.cortes, farol["v02"].motor.cortes)
+        self.assertEqual(farol["v03"].ficha()["intervenciones"], farol["v02"].ficha()["intervenciones"])
+        self.assertIn("80 %", farol["v03"].opciones)
+        self.assertNotIn("80 %", farol["v02"].opciones)
         boxeo = {v.edicion: v for v in revisiones if v.episodio == "el-tercer-golpe"}
         self.assertEqual(set(boxeo), {"v01", "v02", "v03"})
         self.assertEqual(boxeo["v03"].motor.material, "v02")

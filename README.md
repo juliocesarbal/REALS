@@ -10,7 +10,7 @@ Cada tipo de video tiene su propia carpeta, guías, fuentes, producción y resul
 |---|---|---|
 | [Roblox IA](agentes/roblox-ia/README.md) | Dos episodios terminados · investigación en pausa | Historias 3D de bloques, motor, voces, [visor local](agentes/roblox-ia/index.html) y [184 fichas](agentes/roblox-ia/fichas/README.md) |
 | [Historias IA](agentes/historias-ia/README.md) | Deportes · 2 × 120 s | [El tercer golpe V3 · Family Affair](guias/revision.html#el-tercer-golpe) y [La última curva V1](guias/revision.html#la-ultima-curva) · [Guiones de montaña y senderismo](agentes/historias-ia/investigacion/montana-relatos.md) |
-| [Minecraft IA](agentes/minecraft-ia/README.md) | Aventura 3D · 120 s | [El último farol V2](guias/revision.html#el-ultimo-farol) · Un rescate en un valle de bloques con dos voces |
+| [Minecraft IA](agentes/minecraft-ia/README.md) | Aventura 3D · 120 s | [El último farol V3](guias/revision.html#el-ultimo-farol) · [Abrir el MP4 final](agentes/minecraft-ia/resultados/el-ultimo-farol/FINAL.mp4) |
 | [Anime Tech IA](agentes/anime-tech-ia/README.md) | Aula de vóxeles · 120 s | [¿Dónde quedó mi dibujo? V2](guias/revision.html#donde-quedo-mi-dibujo) · La RAM explicada con un dibujo y un gato |
 | [ASCII IA](agentes/ascii-ia/README.md) | Apertura musical · 120 s | [El tren de la lluvia V1](guias/revision.html#el-tren-de-la-lluvia) · Dos viajeros y un pez dorado bajo la lluvia de código |
 | [8 bits IA](agentes/8-bits-ia/README.md) | En diseño | Arte de píxeles, sprites propios, paletas y animación por cuadros |
@@ -41,6 +41,8 @@ REALS/
 Dentro de cada agente, `produccion/` reúne el material editable y `resultados/` guarda los archivos generados. Git solo conserva el README de cada carpeta de resultados. Los originales locales viven en `recursos/privados/`. La copia obtenida desde el repositorio no incluye videos, voces, recursos privados ni credenciales.
 
 ## Dónde encontrar los episodios
+
+Abrí `agentes/<agente>/resultados/<episodio>/FINAL.mp4` para ver la [versión de referencia](guias/flujo.md#revisión-privada). Queda junto a las carpetas de versiones después de una entrega confirmada.
 
 La [sala de revisión](guias/revision.html) reúne cinco másteres, copias de Telegram, cuatro mezclas sin música, cortes MP3 y enlaces a los guiones. Se conservan también los [cuatro pilotos](guias/correcciones.md) y la posibilidad de pedir cambios desde su propia tarjeta.
 

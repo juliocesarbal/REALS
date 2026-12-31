@@ -49,7 +49,7 @@ Los ejemplos siguientes muestran planes. Para generar una versión local, elegí
 ```powershell
 python -B agentes/historias-ia/producir.py 4 --episodio boxeo --solo-fondo --pista family-affair-instrumental --plan
 python -B agentes/historias-ia/producir.py 2 --episodio mtb --solo-fondo --plan
-python -B agentes/minecraft-ia/producir.py 3 --episodio farol --solo-fondo --pista still-dre-instrumental --plan
+python -B agentes/minecraft-ia/producir.py 4 --episodio farol --solo-fondo --pista still-dre-instrumental --plan
 python -B agentes/anime-tech-ia/producir.py 3 --episodio ram --solo-fondo --pista messages-from-the-stars --inicio-musica 2 --plan
 python -B agentes/ascii-ia/producir.py 2 --episodio tren --pista nanana --plan
 ```

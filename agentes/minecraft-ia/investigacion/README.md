@@ -1,5 +1,11 @@
 # Minecraft IA · Estudio de referencias
 
+## Aventuras por turnos
+
+[184 fichas importadas de Roblox](roblox/fichas/README.md) · [Dirección editorial](../produccion/lotes/prompt.md) · [Producción por turnos](../guias/lotes.md)
+
+El catálogo aporta preguntas, conflictos y decisiones de montaje. El lote registra una ficha de referencia junto al guion original de cada episodio.
+
 ## Ampliación del 31 de diciembre de 2026
 
 [Planos de FinyWAR](finywar-planos.md) · [Créditos de seis reels y 39 Shorts](finywar-musica.md) · [Cámaras](planos-largos.md) · [Alternativas orquestales](musica-aventura.md)

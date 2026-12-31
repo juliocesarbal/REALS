@@ -164,6 +164,7 @@ class DespachoTest(unittest.TestCase):
                 patch.object(despacho.subida, "ahora", return_value=100) as reloj:
             with self.assertRaises(bot.TelegramError):
                 finalizar("8-bits-ia", self.mp4, "Prueba · V1", sha_esperado=huella)
+            self.assertFalse((self.mp4.parent.parent / "FINAL.mp4").exists())
             self.assertEqual(despacho.estado(huella), "sin confirmar")
             reloj.return_value = 219
             with self.assertRaisesRegex(ValueError, "sin confirmar"):
@@ -174,6 +175,7 @@ class DespachoTest(unittest.TestCase):
             self.assertIn("Sin duplicar", finalizar("8-bits-ia", self.mp4, "Prueba · V1"))
             convertir.assert_called_once()
         self.assertEqual(self.mp4.read_bytes(), original)
+        self.assertEqual((self.mp4.parent.parent / "FINAL.mp4").read_bytes(), original)
         self.assertEqual(despacho.estado(huella), "pendiente")
         self.assertEqual(despacho.estado(self.sha), "pendiente")
         self.assertEqual([c.args[0] for c in self.api.call_args_list],

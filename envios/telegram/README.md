@@ -18,6 +18,8 @@ Devuelve dimensiones, segundos redondeados y huella SHA-256. Indica si hace falt
 
 ## Copia móvil y recuperación
 
+Con el acuse del titular, [finales.py](finales.py) mantiene un solo `FINAL.mp4` en `resultados/<episodio>/` para entregas desde `vNN/`. Prioriza la última aprobación y, si no la hay, la última entrega pendiente o en espera. Usa el máster vinculado a la copia móvil y verifica sus bytes. [Criterios y ubicación del registro local](../../guias/flujo.md#revisión-privada).
+
 La [compresión común](../../reals/compresion.py) conserva el máster. Para preparar una copia local de un MP4 en los resultados del agente usá `python -B -m envios.telegram comprimir AGENTE ARCHIVO`. Produce `<nombre>-720p.mp4` si hace falta reducir la imagen o el peso. Evita sobrescribir archivos y no envía nada.
 
 `finalizar` aplica la misma reducción cuando se le entrega un máster grande. El MP4 móvil usa H.264, audio AAC, índice al principio, hasta 720 × 1280 en vertical y hasta 22 MB. Se verifican los cuadros, las dimensiones, el audio y la duración. Si la pista original es AAC se copian sus paquetes y se comprueba su huella. El registro asocia el máster y la copia transmitida para evitar duplicados.
@@ -46,7 +48,7 @@ Para añadir el botón sobre un original confirmado, comprobá primero la huella
 python -B -m envios.telegram habilitar-respuesta HUELLA_COMPLETA --simular
 ```
 
-Con autorización y tras revisar el estado local, el mismo comando sin `--simular` usa [editMessageReplyMarkup](https://core.telegram.org/bots/api#editmessagereplymarkup) sobre el mensaje del titular. Comprueba bot, chat, tarjeta y acuse. Se mantienen pie, video, estado y opinión. El modo real también admite revisiones derivadas mediante su registro privado. Ante un resultado incierto, verificá el mensaje antes de repetir. [Las simulaciones de los ejemplos](simulacion.py) usan las diez versiones de las cuatro series y los dos originales de Roblox sin abrir la base de entregas.
+Con autorización y tras revisar el estado local, el mismo comando sin `--simular` usa [editMessageReplyMarkup](https://core.telegram.org/bots/api#editmessagereplymarkup) sobre el mensaje del titular. Comprueba bot, chat, tarjeta y acuse. Se mantienen pie, video, estado y opinión. El modo real también admite revisiones derivadas mediante su registro privado. Ante un resultado incierto, verificá el mensaje antes de repetir. [Las simulaciones de los ejemplos](simulacion.py) usan las versiones registradas de las cuatro series y los dos originales de Roblox sin abrir la base de entregas.
 
 ### Copia adicional solicitada
 

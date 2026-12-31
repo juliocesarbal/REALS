@@ -125,7 +125,7 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, dest
         privados.append(str(cfg["invitado"]["chat"]))
     if any(valor in encabezado for valor in privados):
         raise ValueError("Quitá los datos privados del título.")
-    fuente = _origen_controlado(ruta, origen) if destino_esperado is not None else origen
+    fuente = _origen_controlado(ruta, origen)
     with closing(bot.abrir()) as db:
         anterior = _entrega(db, cfg, origen)
         if not anterior and fuente != origen:

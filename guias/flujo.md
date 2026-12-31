@@ -35,7 +35,7 @@ Las cuatro líneas nuevas tienen un `producir.py` que usa las tomas guardadas en
 
 ```powershell
 python -B agentes/historias-ia/producir.py 1 --episodio mtb --comprobar
-python -B agentes/minecraft-ia/producir.py 3 --episodio farol --plan
+python -B agentes/minecraft-ia/producir.py 4 --episodio farol --plan
 ```
 
 Para generar el MP4 de una versión nueva, usá el número libre y omití `--plan`. El [ejecutor común](../reals/produccion.py) llama a los pasos de la línea y termina con una simulación local. Desde la carpeta de Minecraft IA se puede comprobar una copia con `python -B producir.py 2 --episodio farol --comprobar`. Instalá las dependencias de cada guía y restaurá los originales privados. Los selectores actuales son `boxeo`, `mtb`, `farol`, `ram` y `tren`. Con `--episodio piloto` se conserva el montaje corto de cada agente. En ASCII se admite `--musica` con un WAV de 120 segundos para el tren o de 20 segundos para el piloto. Los cinco montajes largos se pueden comparar en la [sala de revisión](revision.html).
@@ -43,6 +43,10 @@ Para generar el MP4 de una versión nueva, usá el número libre y omití `--pla
 Los episodios narrados conservan el guion, las palabras con sus tiempos y los cortes de las tomas de ElevenLabs. En `montaje.json`, cada número de `bloques` indica cuántas palabras se muestran juntas. Los reencuadres permiten mover los subtítulos por intervalos. El [montaje local](../reals/montaje.py) prepara las pistas de voz, efectos mezclados con voz, mezcla musical y subtítulos. Conservá el máster de imagen. Si cambiás el relato, adaptá primero las escenas, las tomas de voz y sus marcas. Repetir el render usa el mismo guion y evita gastar créditos.
 
 ## Revisión privada
+
+**El video de referencia se llama `FINAL.mp4`** y queda en `resultados/<episodio>/`, junto a `v01/`, `v02/` y las demás versiones. Al confirmar una entrega o registrar una decisión del titular, el [módulo de envío](../envios/telegram/finales.py) selecciona la última versión aprobada. Si todavía no hay una, elige la entrega confirmada más reciente que siga pendiente o en espera. Si se deniegan todas, retira únicamente la copia de referencia.
+
+Se usa el máster verificado cuando se puede vincular con el envío. En los demás casos se conserva el MP4 enviado. La fuente y las huellas quedan en `control/final.json`. Las pruebas locales, las simulaciones y las opiniones del invitado no cambian la selección. Cada versión conserva sus propios archivos.
 
 Guardar un MP4 en `resultados/` no envía nada. Cuando la revisión esté autorizada y supere los controles de su agente, marcarla como `FINALIZADA` mediante `finalizar` inicia el envío automático. [El módulo común de Telegram](../envios/telegram/README.md) entrega la revisión al titular y copia el mensaje al segundo chat. Julio decide y el invitado puede opinar por separado.
 

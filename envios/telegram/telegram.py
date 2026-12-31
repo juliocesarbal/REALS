@@ -202,7 +202,7 @@ def botones(marcado):
 
 
 def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=None):
-    from . import subida
+    from . import finales, subida
     if not titulo.strip() or len(titulo)>200 or api.cfg['token'] in titulo:
         raise ValueError("Revisa el título.")
     archivo = Path(archivo)
@@ -243,6 +243,7 @@ def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=
         db.execute("UPDATE entregas SET mensaje=?,estado='pendiente',visible=?,fecha=CURRENT_TIMESTAMP WHERE llave=?",
                    (r['message_id'],int(correcto),llave))
         db.execute("UPDATE subidas SET estado='confirmada',proxima=0 WHERE llave=?",(llave,))
+    finales.actualizar(db, llave)
     copia = ""
     if invitado:
         try:
@@ -258,6 +259,7 @@ def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=
 
 
 def decidir(db,bot,chat,q):
+    from . import finales
     msg = q.get('message') or {}
     obj = msg.get('chat') or {}
     m = re.fullmatch(r'r1:([a-zA-Z0-9_-]{22}):([aed])',q.get('data') or '')
@@ -280,7 +282,9 @@ def decidir(db,bot,chat,q):
         nuevo = ACCIONES[accion][1]
         db.execute("UPDATE entregas SET estado=?,fecha=CURRENT_TIMESTAMP,visible=0 WHERE llave=?",(nuevo,llave))
         db.execute("INSERT INTO decisiones(llave,accion) VALUES(?,?)",(llave,nuevo))
-        return nuevo
+    if nuevo in FINALES:
+        finales.actualizar(db, llave)
+    return nuevo
 
 
 def reflejar(db,api,bot):

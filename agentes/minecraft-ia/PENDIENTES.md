@@ -1,5 +1,27 @@
 # Minecraft IA · Seguimiento
 
+## El último farol · V3 · 31 de diciembre de 2026
+
+- [x] Preparar la [V3](resultados/el-ultimo-farol/v03/revision.mp4) desde la V2 entregada con *Numbers* mediante `--solo-fondo --pista original`. El fondo mide el 80 % de la amplitud anterior (−1,94 dB) en los 120 intervalos de un segundo antes del compresor. Mezcla final de −14,3 LUFS y −2,2 dBTP.
+- [x] Verificar los 3.600 cuadros de cada copia, los subtítulos, las voces, los efectos y el MP4 sin música contra la V2. Revisar el rescate y escuchar la advertencia de Nara en estéreo y la cuenta de los bloques en mono.
+- [x] Simular el envío del [MP4 móvil](resultados/el-ultimo-farol/v03/telegram.mp4) de 20.464.259 bytes. Misma pista AAC que el máster de 79.372.452 bytes.
+- Máster · SHA-256 `c4d8f4113a3c3ab1bae8f6e3eacd3812959f091e08be6b4f662e9146ddf9a2fd`.
+- Telegram · SHA-256 `5ee5790d820ce09474cb9a553d3c6d7b2686a1ad1375b80e97403968540e285e`.
+- [x] Verificar que [FINAL.mp4](resultados/el-ultimo-farol/FINAL.mp4) sea idéntico al máster de la V3 al entregar. Se conservan todas las versiones en sus carpetas.
+- [x] Telegram confirmó la revisión del titular con cuatro botones y la copia de opinión, en un solo intento de subida. Las correcciones de V3 mantienen el fondo reducido y el guion de V2.
+- [x] Comprobar la [selección del MP4 final](../../guias/flujo.md#revisión-privada), los diez recursos del visor y el receptor local único. Pasaron 247 pruebas comunes y 33 de Minecraft IA.
+- [ ] Registrar por separado la decisión del titular y la opinión del invitado.
+
+## Aventuras por turnos
+
+- [x] Importar las [184 fichas de Roblox](investigacion/roblox/fichas/README.md), sus fuentes y las exportaciones del catálogo.
+- [x] Preparar [los tres turnos](guias/lotes.md), el [prompt editable](produccion/lotes/prompt.md) y el [cron de ejemplo](ops/crontab.example). GPT‑6.2 Sol redacta las ideas. GPT‑6 Luna revisa los fotogramas de cada tanda y devuelve observaciones para los próximos guiones.
+- [x] Comprobar las dos conexiones y la recuperación de tomas largas con ElevenLabs. El registro de cada toma protege contra peticiones duplicadas.
+- [x] Verificar localmente los 3.600 cuadros y la exportación móvil de *El cristal en el hueco*. La copia con nivel corregido mide −16,1 LUFS y −2,5 dBTP. Un ensayo adicional de compresión móvil en un pase produjo 21.167.510 bytes en 47,7 s y pasó el control de formato.
+- [x] Exportar [El cristal en el hueco · V5](resultados/lote-2026-12-31-piloto-01/v05/telegram.mp4) y [Una campana para salir juntas · V2](resultados/lote-2026-12-31-piloto-02/v02/telegram.mp4). Ambos duran 120 s y usan las tomas de Brian CM ya generadas. Los picos finales son −4,8 y −3,7 dBTP. Pasaron 33 pruebas de la línea.
+- [x] Revisar ambas copias y [guardar las observaciones para el turno siguiente](resultados/lotes/2026-12-31-piloto/revision.md). Queda por aclarar el traspaso del cristal y el desplazamiento con la campana. La primera revisión conjunta usó 7.924 tokens de entrada y 253 de salida.
+- [ ] Medir el rendimiento del VPS e instalar cron cuando Julio retome el despliegue. Los horarios planeados son 08:00, 12:00 y 18:00, con tres, tres y cuatro episodios respectivamente.
+
 ## Biblioteca de música · 31 de diciembre de 2026
 
 - [x] Verificar el [MP4 local](resultados/el-ultimo-farol/control/prueba-musica/previa.mp4) de 3.600 cuadros. En el [visor](../../guias/revision.html#el-ultimo-farol), el botón «Prueba local» carga el instrumental. La frase de Nara empieza a los 71,05 s.

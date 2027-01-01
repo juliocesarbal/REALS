@@ -7,7 +7,8 @@
 - [ ] Validar en el VPS el perfil privado de Postiz y su MCP con la cuenta del servicio. Medir una primera publicación solo tras la aprobación de una tarjeta nueva que anuncie los tres canales. Verificar el resultado de cada red antes de repetir cualquier envío dudoso.
 - [ ] Revisión de Julio de [El cielo a sus pies · Año Nuevo 2027](resultados/el-cielo-a-sus-pies/v01/telegram.mp4). La V1 ya verificada sigue local.
 - [ ] Conservar por separado decisiones del titular y opiniones del invitado sobre las ediciones de [El último farol](resultados/README.md). Consultar cada acuse antes de retomar entregas.
-- [ ] Antes del traslado autorizado, rotar el token, actualizar las credenciales activas y trasladar en privado la base, los perfiles, la música y los medios pendientes. Mantener un solo receptor.
+- [ ] Trasladar la [biblioteca privada por SSH](ops/README.md#transferir-la-música-desde-la-pc) y comprobar el acuse de las pistas, incluida la de Farol. Los MP3 siguen fuera de Git.
+- [ ] Antes del traslado autorizado, rotar el token, actualizar las credenciales activas y trasladar en privado la base, los perfiles y los medios pendientes. Mantener un solo receptor.
 - [ ] Cuando Julio suba y clone el proyecto, medir un único piloto en el servidor. Revisar la apertura en movimiento, sincronía, textura de los escenarios, voces y costo del render. Confirmar el margen del instituto antes de considerar el modo continuo.
 
 ## Serie · 1 de enero de 2027

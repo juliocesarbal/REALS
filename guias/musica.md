@@ -23,7 +23,9 @@ En [Roblox](../agentes/roblox-ia/produccion/musica/README.md) sigue elegida *Num
 
 ## Catálogo local de Julio
 
-Hay diez MP3 en `musica/` y nueve contenidos distintos. Las dos copias de *Tokyo Drift X Gypsy Woman* tienen la misma huella. El instalador conserva los originales. Cada motor lee las copias de su propia carpeta `recursos/privados/musica/`. Las huellas completas están en el [inventario](../reals/biblioteca.py). Estos archivos son aportes de Julio para trabajar en el proyecto. La etiqueta «Audio original» de un Reel no identifica ninguna de estas grabaciones.
+En la PC hay doce MP3 en `musica/` y once contenidos distintos. Las dos copias de *Tokyo Drift X Gypsy Woman* tienen la misma huella. A las nueve pistas de la tabla se suman dos versiones de *Numbers*. La [transferencia privada al VPS](../agentes/minecraft-ia/ops/README.md#transferir-la-música-desde-la-pc) reconoce el instrumental de Farol (3:05) por su huella y lo separa de la otra versión (2:06). Los MP3 quedan fuera de Git.
+
+El [instalador local](../reals/biblioteca.py) conserva los originales y prepara las copias en `recursos/privados/musica/` de cada agente. Estos archivos son aportes de Julio para trabajar en el proyecto. La etiqueta «Audio original» de un Reel no identifica ninguna de estas grabaciones.
 
 | Nombre para `--pista` | Duración aproximada | Cuándo probarla |
 |---|---:|---|

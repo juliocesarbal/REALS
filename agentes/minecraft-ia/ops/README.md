@@ -26,7 +26,21 @@ La [prueba de circuito](../tests/test_circuito_serie.py) recorre cinco entregas 
 
 Autenticá [Codex CLI](https://learn.chatgpt.com/docs/auth) como la cuenta que ejecutará el servicio. En un servidor sin navegador usá `codex login --device-auth` si lo ofrece `codex login --help`. Comprobá que [Sol](https://developers.openai.com/api/docs/guides/model-selection) con nivel medio y visión esté disponible, y que el MCP de ElevenLabs esté conectado en esa misma cuenta. El flujo usa la sesión de ChatGPT y el MCP. Los créditos de voz son independientes. No copies sesiones de la PC al repositorio.
 
-**Archivos privados fuera del clon.** Trasladá por vía privada el perfil `agentes/minecraft-ia/recursos/privados/el-ultimo-farol/v02/voces.json` y la copia aportada de *Numbers* instrumental `agentes/minecraft-ia/recursos/privados/el-ultimo-farol/v02/numbers.mp3`. El alias `numbers-farol` puede sustituirse por una [composición propia registrada o de biblioteca](../recursos/README.md#fondos-de-la-serie). Conservá las rutas relativas dentro de la línea. Para continuar una serie anterior conservá juntos `resultados/lotes/`, los editables `produccion/lote-…/`, los medios de cada versión y las tomas con sus recibos. El historial evita repetir diseños o cobrar otra toma.
+### Transferir la música desde la PC
+
+En PowerShell, desde la raíz de REALS en la PC que tiene los MP3, usá el [asistente de copia](subir_musica.py). Reemplazá el destino y la ruta del ejemplo por los de tu conexión SSH. Podés añadir `--simular` para verificar el inventario sin conectar o `--puerto 2222` si usás ese puerto.
+
+```powershell
+python -B .\agentes\minecraft-ia\ops\subir_musica.py reals@vps.ejemplo /srv/reals
+```
+
+Solo viajan los MP3 directamente dentro de `musica/`, una vez por huella SHA-256. El clon de destino necesita Python 3 y `agentes/minecraft-ia/ops/serie.json`. Puede recibir la música aunque aún no tenga el asistente. La conexión SSH conserva su autenticación habitual. No pongas contraseñas en el comando.
+
+El servidor verifica los archivos y conserva una copia en `musica/` y otra en los recursos privados del agente. Identifica *Numbers* instrumental por su huella y la instala en `agentes/minecraft-ia/recursos/privados/el-ultimo-farol/v02/numbers.mp3`. Las demás pistas se guardan por alias en `recursos/privados/musica/`. Al repetir la copia se vuelven a transferir los datos, se conservan las coincidencias y se detiene la instalación si un archivo existente difiere. El mensaje final indica cuántas pistas se verificaron y cuántos archivos nuevos se instalaron.
+
+### Completar los recursos privados
+
+Trasladá por separado el perfil `agentes/minecraft-ia/recursos/privados/el-ultimo-farol/v02/voces.json`. El alias `numbers-farol` puede sustituirse por una [composición propia registrada o de biblioteca](../recursos/README.md#fondos-de-la-serie). Conservá las rutas relativas dentro de la línea. Para continuar una serie anterior conservá juntos `resultados/lotes/`, los editables `produccion/lote-…/`, los medios de cada versión y las tomas con sus recibos. El historial evita repetir diseños o cobrar otra toma.
 
 ```sh
 .venv/bin/python -B agentes/minecraft-ia/orquestar.py --comprobar

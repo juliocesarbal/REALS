@@ -20,7 +20,8 @@ class Finales(TestCase):
         self.enterContext(patch.object(telegram, "cargar", return_value=configuracion()))
         self.db = self.enterContext(closing(telegram.abrir()))
         self.carpeta = raiz / "prueba" / "resultados" / "corto"
-        self.final = self.carpeta / "FINAL.mp4"
+        self.final = self.carpeta / "final.mp4"
+        self.musica = self.carpeta / "final_musica.mp4"
         self.registro = self.carpeta / "control" / "final.json"
         self.mensaje = 0
         self.api = Mock(cfg=configuracion(), side_effect=self.responder)
@@ -30,24 +31,39 @@ class Finales(TestCase):
     def responder(self, metodo, datos, video=None):
         return dict(acuse(metodo, datos, video), message_id=self.mensaje)
 
-    def entregar(self, version, *, movil=False, simular=False, episodio="corto"):
+    def entregar(self, version, *, movil=False, simular=False, episodio="corto",
+                 limpia="sin-musica.mp4", alterar=False):
         self.mensaje += 1
         carpeta = self.carpeta.parent / episodio / f"v{version:02d}"
         carpeta.mkdir(parents=True)
         master = carpeta / "revision.mp4"
         master.write_bytes(mp4_con_metadatos(0, 720, 1280) + bytes([self.mensaje]))
+        sha = sha256(master.read_bytes()).hexdigest()
+        filas = [dict(archivo=master.name, sha256=sha)]
+        if limpia:
+            base = carpeta / limpia
+            base.write_bytes(master.read_bytes() + b"voces y efectos")
+            filas.append(dict(archivo=limpia, sha256=sha256(base.read_bytes()).hexdigest()))
+            if alterar:
+                base.write_bytes(b"otra version")
         archivo = master
         if movil:
             archivo = carpeta / "telegram.mp4"
             archivo.write_bytes(master.read_bytes() + b"movil")
-            sha = sha256(master.read_bytes()).hexdigest()
-            (carpeta / "control").mkdir()
-            (carpeta / "control/exportacion.json").write_text(json.dumps([
-                dict(archivo=master.name, sha256=sha),
-                dict(archivo=archivo.name, sha256=sha256(archivo.read_bytes()).hexdigest(),
-                     sha256_master=sha)]))
+            filas.append(dict(archivo=archivo.name, sha256=sha256(archivo.read_bytes()).hexdigest(),
+                              sha256_master=sha))
+        (carpeta / "control").mkdir()
+        (carpeta / "control/exportacion.json").write_text(json.dumps(filas))
         despacho.finalizar("prueba", archivo, "Corto", simular=simular)
         return master
+
+    def comprobar(self, master, limpia="sin-musica.mp4"):
+        self.assertEqual({p.name for p in self.carpeta.glob("*.mp4")}, {"final.mp4", "final_musica.mp4"})
+        archivos = json.loads(self.registro.read_text())["archivos"]
+        for copia, fuente in ((self.final, master.with_name(limpia)), (self.musica, master)):
+            self.assertEqual(copia.read_bytes(), fuente.read_bytes())
+            self.assertEqual(archivos[copia.name]["archivo"], fuente.relative_to(self.carpeta).as_posix())
+            self.assertEqual(archivos[copia.name]["sha256"], sha256(fuente.read_bytes()).hexdigest())
 
     def decidir(self, mensaje, accion):
         llave, = self.db.execute("SELECT llave FROM entregas WHERE mensaje=?", (mensaje,)).fetchone()
@@ -59,27 +75,26 @@ class Finales(TestCase):
     def test_ultima_entrega_y_ultima_aprobacion_son_independientes(self):
         uno = self.entregar(1)
         dos = self.entregar(2, movil=True)
-        self.assertEqual(self.final.read_bytes(), dos.read_bytes())
-        self.assertEqual(json.loads(self.registro.read_text())["archivo"], "v02/revision.mp4")
+        self.comprobar(dos)
         self.decidir(1, "a")
         tres = self.entregar(3)
-        self.assertEqual(self.final.read_bytes(), uno.read_bytes())
+        self.comprobar(uno)
         self.decidir(3, "a")
-        self.assertEqual(self.final.read_bytes(), tres.read_bytes())
+        self.comprobar(tres)
         self.decidir(2, "a")
-        self.assertEqual(self.final.read_bytes(), dos.read_bytes())
-        self.assertEqual(list(self.carpeta.glob("*.mp4")), [self.final])
+        self.comprobar(dos)
         self.assertTrue(all(p.is_file() for p in (uno, dos, tres)))
 
     def test_denegar_restaurar_y_retirar_solo_la_copia(self):
         uno = self.entregar(1)
         dos = self.entregar(2)
         self.decidir(1, "e")
-        self.assertEqual(self.final.read_bytes(), dos.read_bytes())
+        self.comprobar(dos)
         self.decidir(2, "d")
-        self.assertEqual(self.final.read_bytes(), uno.read_bytes())
+        self.comprobar(uno)
         self.decidir(1, "d")
         self.assertFalse(self.final.exists())
+        self.assertFalse(self.musica.exists())
         self.assertFalse(self.registro.exists())
         self.assertTrue(uno.is_file() and dos.is_file())
 
@@ -92,7 +107,7 @@ class Finales(TestCase):
         self.api.side_effect = telegram.TelegramError("Sin acuse")
         with self.assertRaises(telegram.TelegramError):
             self.entregar(4)
-        self.assertEqual(self.final.read_bytes(), inicial.read_bytes())
+        self.comprobar(inicial)
 
     def test_protege_cambios_manuales_y_conserva_el_acuse(self):
         self.entregar(1)
@@ -101,19 +116,19 @@ class Finales(TestCase):
             self.entregar(2)
             self.decidir(2, "d")
         self.assertEqual(self.final.read_bytes(), b"edicion local")
-        self.assertIn("FINAL.mp4", salida.getvalue())
+        self.assertIn("final.mp4", salida.getvalue())
         self.assertEqual(self.db.execute("SELECT count(*) FROM subidas WHERE estado='confirmada'").fetchone()[0], 2)
 
     def test_no_reemplaza_con_una_copia_incompleta_ni_un_master_alterado(self):
         inicial = self.entregar(1)
         with redirect_stdout(StringIO()), patch.object(finales.shutil, "copyfile", side_effect=OSError):
             segunda = self.entregar(2, movil=True)
-        self.assertEqual(self.final.read_bytes(), inicial.read_bytes())
+        self.comprobar(inicial)
         segunda.write_bytes(b"cambiado")
         with redirect_stdout(StringIO()) as salida:
             self.decidir(2, "a")
-        self.assertIn("FINAL.mp4", salida.getvalue())
-        self.assertEqual(self.final.read_bytes(), inicial.read_bytes())
+        self.assertIn("final.mp4", salida.getvalue())
+        self.comprobar(inicial)
 
     def test_edicion_manual_mientras_se_copia(self):
         self.entregar(1)
@@ -126,3 +141,52 @@ class Finales(TestCase):
         with redirect_stdout(StringIO()), patch.object(finales.shutil, "copyfile", side_effect=editar):
             self.entregar(2)
         self.assertEqual(self.final.read_bytes(), b"cambios durante la copia")
+
+    def test_migra_el_unico_final_anterior_sin_confundir_su_audio(self):
+        master = self.entregar(1, movil=True)
+        datos = json.loads(self.registro.read_text())
+        vieja = datos["archivos"]["final_musica.mp4"]
+        vieja["sha256_telegram"] = datos["sha256_telegram"]
+        self.registro.write_text(json.dumps(vieja))
+        self.final.unlink()
+        self.musica.rename(self.carpeta / "FINAL.mp4")
+        self.decidir(1, "a")
+        self.comprobar(master)
+
+    def test_falta_o_cambio_de_la_mezcla_limpia_conserva_ambos_videos(self):
+        master = self.entregar(1, movil=True)
+        with redirect_stdout(StringIO()) as avisos:
+            self.entregar(2, movil=True, alterar=True)
+            self.comprobar(master)
+            self.entregar(3, limpia=None)
+            self.comprobar(master)
+        self.assertEqual(avisos.getvalue().count("final_musica.mp4"), 2)
+
+    def test_un_fallo_al_instalar_el_segundo_mp4_revierte_el_primero(self):
+        master = self.entregar(1)
+        reemplazar = Path.replace
+        def interrumpir(origen, destino):
+            if destino == self.final and origen.parent.name != "anteriores":
+                raise PermissionError("Ocupado")
+            return reemplazar(origen, destino)
+        with patch.object(Path, "replace", interrumpir), redirect_stdout(StringIO()) as avisos:
+            segundo = self.entregar(2, movil=True)
+        self.assertIn("PermissionError", avisos.getvalue())
+        self.comprobar(master)
+        self.decidir(2, "a")
+        self.comprobar(segundo)
+
+    def test_base_voz_efectos_y_reparacion_de_una_copia_faltante(self):
+        master = self.entregar(1, movil=True, limpia="voz-efectos.mp4")
+        self.comprobar(master, "voz-efectos.mp4")
+        self.final.unlink()
+        self.decidir(1, "a")
+        self.comprobar(master, "voz-efectos.mp4")
+
+    def test_si_editan_el_master_local_tampoco_se_reemplaza_la_mezcla_limpia(self):
+        inicial = self.entregar(1)
+        self.musica.write_bytes(b"otra edicion")
+        with redirect_stdout(StringIO()):
+            self.entregar(2)
+        self.assertEqual(self.musica.read_bytes(), b"otra edicion")
+        self.assertEqual(self.final.read_bytes(), inicial.with_name("sin-musica.mp4").read_bytes())

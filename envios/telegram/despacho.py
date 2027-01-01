@@ -43,22 +43,34 @@ def _reducir(ruta, campos):
     return ancho > 720 or alto > 1280 or ruta.stat().st_size > compresion.TOPE
 
 
-def _origen_controlado(ruta, huella):
-    """Relacionar la copia previamente comprimida por el motor con su máster comprobado."""
+def _control_exportacion(ruta):
     control = ruta.parent / "control" / "exportacion.json"
-    if ruta.name != "telegram.mp4" or not control.is_file():
-        return huella
+    if not control.is_file():
+        return {}
     if control.resolve() != control or control.stat().st_size > 65536:
         raise ValueError("Control de exportación no válido.")
     filas = json.loads(control.read_text(encoding="utf-8"))
-    copia = [f for f in filas if f["archivo"] == ruta.name and f["sha256"] == huella]
-    if len(copia) != 1:
+    if not isinstance(filas, list) or not all(
+            isinstance(fila, dict) and isinstance(fila.get("archivo"), str) for fila in filas):
+        raise ValueError("Control de exportación no válido.")
+    archivos = {fila["archivo"]: fila for fila in filas}
+    if not filas or len(archivos) != len(filas):
+        raise ValueError("Control de exportación vacío o con archivos repetidos.")
+    return archivos
+
+
+def _origen_controlado(ruta, huella):
+    """Relacionar la copia previamente comprimida por el motor con su máster comprobado."""
+    if ruta.name != "telegram.mp4" or not (archivos := _control_exportacion(ruta)):
+        return huella
+    copia = archivos.get(ruta.name, {})
+    if copia.get("sha256") != huella:
         raise ValueError("La copia no coincide con el control de exportación.")
-    fuente = copia[0].get("sha256_master")
+    fuente = copia.get("sha256_master")
     if not fuente:  # Versiones que todavía no registraban la huella del máster.
         return huella
     master = ruta.parent / "revision.mp4"
-    if (not any(f["archivo"] == master.name and f["sha256"] == fuente for f in filas)
+    if (archivos.get(master.name, {}).get("sha256") != fuente
             or master.resolve() != master or not master.is_file() or _datos(master)[0] != fuente):
         raise ValueError("No se pudo vincular la copia de Telegram con el máster verificado.")
     return fuente

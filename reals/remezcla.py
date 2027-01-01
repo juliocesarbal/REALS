@@ -3,6 +3,9 @@ import argparse
 import re
 import shutil
 import subprocess
+import wave
+
+import imageio_ffmpeg
 
 from . import montaje
 from .biblioteca import huella
@@ -24,6 +27,26 @@ def _unir(origen, destino, sonido, codificar):
     ], check=True)
     if _video(origen) != _video(destino):
         raise ValueError("El cambio de música alteró la pista de imagen.")
+
+
+def quitar_fondo(master, destino, *, instrumental=False):
+    """Conservar la imagen de un piloto sin MP4 limpio o de una apertura musical."""
+    if instrumental:
+        subprocess.run([montaje.FF, "-v", "error", "-nostdin", "-n", "-xerror",
+                        "-protocol_whitelist", "file", "-i", str(master), "-map", "0:v:0",
+                        "-c:v", "copy", "-an", "-movflags", "+faststart", str(destino)], check=True)
+        if _video(master) != _video(destino):
+            raise ValueError("Cambió la imagen de la apertura.")
+        return
+    base = master.with_name("base.wav")
+    if base.resolve() != base or not base.is_file():
+        raise ValueError("Falta la base de voces y efectos.")
+    with wave.open(str(base), "rb") as wav:
+        cuadros, segundos = imageio_ffmpeg.count_frames_and_secs(str(master))
+        if (not cuadros or wav.getparams()[:3] != (2, 2, montaje.HZ)
+                or abs(wav.getnframes() / montaje.HZ - segundos) > .04):
+            raise ValueError("La duración o el formato de la base no coincide con el video.")
+    _unir(master, destino, base, True)
 
 
 def remezclar(agente, episodio, version, edicion, pista=None, inicio=None):

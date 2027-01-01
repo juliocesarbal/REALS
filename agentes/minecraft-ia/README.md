@@ -2,7 +2,9 @@
 
 [Producción por turnos en el VPS](guias/lotes.md) · [184 referencias importadas de Roblox](investigacion/roblox/fichas/README.md) · [Prompt editorial](produccion/lotes/prompt.md)
 
-**[Abrir El último farol · FINAL.mp4](resultados/el-ultimo-farol/FINAL.mp4)** · La V3 conserva *Numbers* con la música un 20 % más baja que en la V2. Las voces y los efectos se mantienen. La [prueba local con otra canción](../../guias/musica.md) sigue disponible por separado.
+**El último farol** · [TikTok · final.mp4](resultados/el-ultimo-farol/final.mp4) · [Otras tres plataformas · final_musica.mp4](resultados/el-ultimo-farol/final_musica.mp4)
+
+Ambos videos mantienen las voces, los efectos y los subtítulos. El segundo incluye *Numbers* con el volumen un 20 % más bajo que en la V2. La [prueba local con otra canción](../../guias/musica.md) sigue disponible por separado.
 
 [Reproducir en el visor](../../guias/revision.html#el-ultimo-farol) · [Cómo editar desde Telegram](../../guias/correcciones.md) · [Controles del diseño](guias/retoques.md)
 

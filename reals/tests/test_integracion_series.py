@@ -64,6 +64,9 @@ class IntegracionSeries(TestCase):
             self.assertEqual(len(revision["visuales"]), n)
             self.assertEqual(sim.llamadas.count("copyMessage"), n)
             nuevo = correcciones.identificar(revision["sha"], sim.ultimo()["resultado"])
+            carpeta = nuevo.verificar().parent
+            for final, fuente in (("final.mp4", "sin-musica.mp4"), ("final_musica.mp4", "revision.mp4")):
+                self.assertEqual((carpeta.parent / final).read_bytes(), (carpeta / fuente).read_bytes())
             self.assertEqual(nuevo.motor.base, v)
             self.assertEqual(nuevo.fin, v.fin)
             self.assertEqual(telegram._editable(sim.db, casos.BOT, casos.CHAT, nuevo.sha), True)
@@ -96,10 +99,7 @@ class IntegracionSeries(TestCase):
         destino = nueva.raiz / nueva.archivo
         self.assertFalse(destino.exists())
         destino.write_bytes(casos.mp4_con_metadatos(0, ancho=720, alto=1280) + bytes(10 + nueva.version))
-        control = destino.parent / "control"
-        control.mkdir()
-        (control / "exportacion.json").write_text(json.dumps([{
-            "archivo": "telegram.mp4", "sha256": sha256(destino.read_bytes()).hexdigest()}]))
+        casos.exportacion_simulada(destino, "sin-musica.mp4")
         return Mock(returncode=0)
 
     def test_cada_sugerencia_del_boton_es_valida_y_local(self):

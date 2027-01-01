@@ -1,5 +1,11 @@
 # Minecraft IA · Seguimiento
 
+## El último farol · Copias por plataforma · 1 de enero de 2027
+
+- [x] Dejar [final.mp4](resultados/el-ultimo-farol/final.mp4) para TikTok con voces y efectos, y [final_musica.mp4](resultados/el-ultimo-farol/final_musica.mp4) con la mezcla completa para las otras tres plataformas, junto a las carpetas de versiones.
+- [x] Verificar los mismos 3.600 cuadros en los dos videos de 120 s. El AAC de TikTok coincide con la codificación de `v03/base.wav`. La mezcla completa conserva *Numbers* al 80 % del nivel de la V2.
+- [x] Activar la selección conjunta para las entregas y aprobaciones siguientes. Probar el cambio de versión, la migración de la copia anterior, la recuperación ante fallos y la protección de ediciones manuales. Pasaron 252 pruebas comunes y 33 del agente.
+
 ## El último farol · V3 · 31 de diciembre de 2026
 
 - [x] Preparar la [V3](resultados/el-ultimo-farol/v03/revision.mp4) desde la V2 entregada con *Numbers* mediante `--solo-fondo --pista original`. El fondo mide el 80 % de la amplitud anterior (−1,94 dB) en los 120 intervalos de un segundo antes del compresor. Mezcla final de −14,3 LUFS y −2,2 dBTP.
@@ -7,7 +13,7 @@
 - [x] Simular el envío del [MP4 móvil](resultados/el-ultimo-farol/v03/telegram.mp4) de 20.464.259 bytes. Misma pista AAC que el máster de 79.372.452 bytes.
 - Máster · SHA-256 `c4d8f4113a3c3ab1bae8f6e3eacd3812959f091e08be6b4f662e9146ddf9a2fd`.
 - Telegram · SHA-256 `5ee5790d820ce09474cb9a553d3c6d7b2686a1ad1375b80e97403968540e285e`.
-- [x] Verificar que [FINAL.mp4](resultados/el-ultimo-farol/FINAL.mp4) sea idéntico al máster de la V3 al entregar. Se conservan todas las versiones en sus carpetas.
+- [x] Verificar que la copia con música sea idéntica al [máster de la V3](resultados/el-ultimo-farol/v03/revision.mp4) al entregar. Se conservan todas las versiones en sus carpetas.
 - [x] Telegram confirmó la revisión del titular con cuatro botones y la copia de opinión, en un solo intento de subida. Las correcciones de V3 mantienen el fondo reducido y el guion de V2.
 - [x] Comprobar la [selección del MP4 final](../../guias/flujo.md#revisión-privada), los diez recursos del visor y el receptor local único. Pasaron 247 pruebas comunes y 33 de Minecraft IA.
 - [ ] Registrar por separado la decisión del titular y la opinión del invitado.

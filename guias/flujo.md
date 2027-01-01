@@ -44,9 +44,14 @@ Los episodios narrados conservan el guion, las palabras con sus tiempos y los co
 
 ## Revisión privada
 
-**El video de referencia se llama `FINAL.mp4`** y queda en `resultados/<episodio>/`, junto a `v01/`, `v02/` y las demás versiones. Al confirmar una entrega o registrar una decisión del titular, el [módulo de envío](../envios/telegram/finales.py) selecciona la última versión aprobada. Si todavía no hay una, elige la entrega confirmada más reciente que siga pendiente o en espera. Si se deniegan todas, retira únicamente la copia de referencia.
+**Los dos videos finales quedan en `resultados/<episodio>/`**, junto a `v01/`, `v02/` y las demás versiones.
 
-Se usa el máster verificado cuando se puede vincular con el envío. En los demás casos se conserva el MP4 enviado. La fuente y las huellas quedan en `control/final.json`. Las pruebas locales, las simulaciones y las opiniones del invitado no cambian la selección. Cada versión conserva sus propios archivos.
+- Para TikTok usá **`final.mp4`**. Conserva la imagen, los subtítulos, las voces y los efectos. La música se puede agregar en la aplicación. En una pieza exclusivamente instrumental queda solo la imagen.
+- Para las otras tres plataformas usá **`final_musica.mp4`**. Contiene la mezcla completa del máster de la misma versión.
+
+Al confirmar una entrega o registrar una decisión del titular, el [módulo de envío](../envios/telegram/finales.py) selecciona la última versión aprobada. Si todavía no hay una, elige la entrega confirmada más reciente que siga pendiente o en espera. Si se deniegan todas, retira únicamente las copias de referencia. Las pruebas locales, las simulaciones y las opiniones del invitado no cambian la selección.
+
+Las fuentes y huellas de ambas copias quedan en `control/final.json`. Si falta la base limpia, falla una verificación o alguien editó un archivo final a mano, se conservan los videos anteriores y el receptor muestra un aviso. Cada versión conserva sus propios archivos.
 
 Guardar un MP4 en `resultados/` no envía nada. Cuando la revisión esté autorizada y supere los controles de su agente, marcarla como `FINALIZADA` mediante `finalizar` inicia el envío automático. [El módulo común de Telegram](../envios/telegram/README.md) entrega la revisión al titular y copia el mensaje al segundo chat. Julio decide y el invitado puede opinar por separado.
 

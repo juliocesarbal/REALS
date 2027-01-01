@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout
 from hashlib import sha256
 from io import StringIO
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -103,7 +104,11 @@ class DespachoTest(unittest.TestCase):
         self.sin_contacto()
 
     def test_una_entrega_dos_menus_y_ningun_duplicado_al_renombrar(self):
-        recibo = finalizar("8-bits-ia", self.mp4, "Puerta · V1\nNota privada", sha_esperado=self.sha)
+        # Incluso sin una base limpia el acuse se conserva y se avisa del problema local.
+        with redirect_stdout(StringIO()) as avisos:
+            recibo = finalizar("8-bits-ia", self.mp4, "Puerta · V1\nNota privada", sha_esperado=self.sha)
+        self.assertIn("final.mp4", avisos.getvalue())
+        self.assertFalse(list(self.mp4.parent.parent.glob("*.mp4")))
         self.assertIn("copia privada", recibo)
         self.assertEqual(despacho.estado(self.sha), "pendiente")
         otra = self.mp4.rename(self.mp4.with_name("otra.MP4"))
@@ -142,6 +147,12 @@ class DespachoTest(unittest.TestCase):
         original = mp4_con_metadatos(0)
         self.mp4.write_bytes(original)
         huella = sha256(original).hexdigest()
+        limpia = self.mp4.with_name("sin-musica.mp4")
+        limpia.write_bytes(original + b"base")
+        control = self.mp4.parent / "control/exportacion.json"
+        control.parent.mkdir()
+        control.write_text(json.dumps([dict(archivo=self.mp4.name, sha256=huella),
+                                       dict(archivo=limpia.name, sha256=sha256(limpia.read_bytes()).hexdigest())]))
 
         def comprimir(origen, destino):
             self.assertEqual(origen, self.mp4)
@@ -164,7 +175,7 @@ class DespachoTest(unittest.TestCase):
                 patch.object(despacho.subida, "ahora", return_value=100) as reloj:
             with self.assertRaises(bot.TelegramError):
                 finalizar("8-bits-ia", self.mp4, "Prueba · V1", sha_esperado=huella)
-            self.assertFalse((self.mp4.parent.parent / "FINAL.mp4").exists())
+            self.assertFalse(list(self.mp4.parent.parent.glob("*.mp4")))
             self.assertEqual(despacho.estado(huella), "sin confirmar")
             reloj.return_value = 219
             with self.assertRaisesRegex(ValueError, "sin confirmar"):
@@ -175,7 +186,8 @@ class DespachoTest(unittest.TestCase):
             self.assertIn("Sin duplicar", finalizar("8-bits-ia", self.mp4, "Prueba · V1"))
             convertir.assert_called_once()
         self.assertEqual(self.mp4.read_bytes(), original)
-        self.assertEqual((self.mp4.parent.parent / "FINAL.mp4").read_bytes(), original)
+        self.assertEqual((self.mp4.parent.parent / "final_musica.mp4").read_bytes(), original)
+        self.assertEqual((self.mp4.parent.parent / "final.mp4").read_bytes(), limpia.read_bytes())
         self.assertEqual(despacho.estado(huella), "pendiente")
         self.assertEqual(despacho.estado(self.sha), "pendiente")
         self.assertEqual([c.args[0] for c in self.api.call_args_list],

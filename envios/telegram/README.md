@@ -18,7 +18,7 @@ Devuelve dimensiones, segundos redondeados y huella SHA-256. Indica si hace falt
 
 ## Copia móvil y recuperación
 
-Con el acuse del titular, [finales.py](finales.py) mantiene un solo `FINAL.mp4` en `resultados/<episodio>/` para entregas desde `vNN/`. Prioriza la última aprobación y, si no la hay, la última entrega pendiente o en espera. Usa el máster vinculado a la copia móvil y verifica sus bytes. [Criterios y ubicación del registro local](../../guias/flujo.md#revisión-privada).
+Con el acuse del titular, [finales.py](finales.py) mantiene `final.mp4` para TikTok y `final_musica.mp4` para las otras tres plataformas en `resultados/<episodio>/`. Toma ambas mezclas de la misma versión `vNN/` y comprueba sus huellas antes de reemplazar las copias locales. Prioriza la última aprobación y, si no la hay, la última entrega pendiente o en espera. [Criterios y ubicación del registro local](../../guias/flujo.md#revisión-privada).
 
 La [compresión común](../../reals/compresion.py) conserva el máster. Para preparar una copia local de un MP4 en los resultados del agente usá `python -B -m envios.telegram comprimir AGENTE ARCHIVO`. Produce `<nombre>-720p.mp4` si hace falta reducir la imagen o el peso. Evita sobrescribir archivos y no envía nada.
 

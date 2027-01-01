@@ -1,6 +1,13 @@
 # Resultados locales
 
-**[Abrir el video final de El último farol](el-ultimo-farol/FINAL.mp4)**. En cada carpeta de episodio, `FINAL.mp4` conserva el máster de la última versión aprobada. Mientras no haya aprobación, toma la última entrega confirmada que siga en revisión. La ruta de origen y las huellas quedan en `control/final.json`.
+## El último farol
+
+| Destino | Video | Audio |
+|---|---|---|
+| TikTok | [final.mp4](el-ultimo-farol/final.mp4) | Voces y efectos. Podés elegir la música en TikTok. |
+| Otras tres plataformas | [final_musica.mp4](el-ultimo-farol/final_musica.mp4) | Voces, efectos y música de fondo. |
+
+Los dos MP4 están junto a las carpetas de versiones. Corresponden a la última revisión aprobada o, mientras no haya aprobación, a la última entrega confirmada que siga en revisión. Las fuentes y las huellas quedan en `control/final.json`.
 
 ## Entregas de dos minutos
 

@@ -36,6 +36,19 @@ def plan():
     return {"pregunta": "", "visuales": [ajuste()], "dialogos": []}
 
 
+def exportacion_simulada(movil, nombre_base):
+    """Simular las tres salidas verificadas del motor sin codificar medios."""
+    master = movil.with_name("revision.mp4")
+    base = movil.with_name(nombre_base)
+    master.write_bytes(movil.read_bytes() + b"master")
+    base.write_bytes(movil.read_bytes() + b"base")
+    filas = [dict(archivo=p.name, sha256=sha256(p.read_bytes()).hexdigest()) for p in (master, base, movil)]
+    filas[-1]["sha256_master"] = filas[0]["sha256"]
+    control = movil.parent / "control" / "exportacion.json"
+    control.parent.mkdir()
+    control.write_text(json.dumps(filas))
+
+
 def origen(id_mensaje):
     return {"message_id": id_mensaje, "from": {"id": BOT, "is_bot": True},
             "chat": {"id": CHAT, "type": "private"}}
@@ -137,9 +150,7 @@ class Asistente(unittest.TestCase):
         ruta = self.v.raiz / v["archivo"]
         self.assertFalse(ruta.exists())
         ruta.write_bytes(mp4_con_metadatos(0, ancho=720, alto=1280) + bytes(v["version"]))
-        control = ruta.parent / "control" / "exportacion.json"
-        control.parent.mkdir()
-        control.write_text(json.dumps([{"archivo": ruta.name, "sha256": sha256(ruta.read_bytes()).hexdigest()}]))
+        exportacion_simulada(ruta, "voz-efectos.mp4")
         return Mock(returncode=0)
 
     def recibir(self, *eventos):

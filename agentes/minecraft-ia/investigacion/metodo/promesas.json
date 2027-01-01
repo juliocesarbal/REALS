@@ -1,0 +1,497 @@
+[
+  {
+    "id": "7707298692637707542",
+    "principio": "prohibicion",
+    "palanca": "Un espacio de tránsito cotidiano queda fuera de los límites"
+  },
+  {
+    "id": "7718091160564010262",
+    "principio": "competencia",
+    "palanca": "Una prueba física promete quitarte una obligación de por vida"
+  },
+  {
+    "id": "7722620378643926274",
+    "principio": "escala",
+    "palanca": "Una multitud coordina sus gestos para parecer un solo ser"
+  },
+  {
+    "id": "7708052323787951382",
+    "principio": "inversion",
+    "palanca": "Una comunidad guarda lo gastado como si acabara de estrenarlo"
+  },
+  {
+    "id": "7722929915481443606",
+    "principio": "plazo",
+    "palanca": "Una señal visible del cuerpo anuncia cuánto tiempo queda"
+  },
+  {
+    "id": "7715222217558166804",
+    "principio": "excepcion",
+    "palanca": "Una tarea de todos recae en una sola persona"
+  },
+  {
+    "id": "7703250635612753174",
+    "principio": "pista",
+    "palanca": "Un cambio en el cuerpo anticipa que alguien dejará de estar"
+  },
+  {
+    "id": "7710482587533266189",
+    "principio": "excepcion",
+    "palanca": "Un límite imperceptible divide dos climas durante generaciones"
+  },
+  {
+    "id": "7722104883209325825",
+    "principio": "escala",
+    "palanca": "Un gesto diminuto pone en peligro un asentamiento entero"
+  },
+  {
+    "id": "7724520305716202759",
+    "principio": "inversion",
+    "palanca": "Tener la mejor suerte del vecindario te convierte en su blanco"
+  },
+  {
+    "id": "7723445629829106951",
+    "principio": "escala",
+    "palanca": "Un espacio íntimo a tamaño humano alberga una comunidad entera"
+  },
+  {
+    "id": "7719762825127677185",
+    "principio": "pista",
+    "palanca": "Una ausencia de varias generaciones invita a averiguar qué queda afuera"
+  },
+  {
+    "id": "7711648140729863457",
+    "principio": "competencia",
+    "palanca": "El prestigio depende de superar a otros en una exhibición cotidiana"
+  },
+  {
+    "id": "7716181553772104999",
+    "principio": "prohibicion",
+    "palanca": "Una norma impide destacar y obliga a definir qué cuenta como hacerlo"
+  },
+  {
+    "id": "7710542955001433376",
+    "principio": "escala",
+    "palanca": "Un sistema de medición gigantesco vuelve visible el peso de lo cotidiano"
+  },
+  {
+    "id": "7711439401645067553",
+    "principio": "eleccion",
+    "palanca": "Una segunda oportunidad obliga a escoger qué momento rehacer"
+  },
+  {
+    "id": "7718727644996472085",
+    "principio": "escala",
+    "palanca": "Un rasgo físico desproporcionado es la medida normal de toda una ciudad"
+  },
+  {
+    "id": "7718036071551864065",
+    "principio": "intercambio",
+    "palanca": "Una ventaja económica anuncia un costo que todavía se desconoce"
+  },
+  {
+    "id": "7712021710190447892",
+    "principio": "vinculo",
+    "palanca": "La reciprocidad de un sentimiento deja una prueba visible"
+  },
+  {
+    "id": "7719118882862271745",
+    "principio": "inversion",
+    "palanca": "El lugar que alguien quiere ocupar se reserva el derecho de aceptarlo"
+  },
+  {
+    "id": "7712973046767783186",
+    "principio": "pista",
+    "palanca": "La ausencia de una marca habitual se convierte en la primera evidencia"
+  },
+  {
+    "id": "7721210975906548998",
+    "principio": "escala",
+    "palanca": "Una tarea colectiva mantiene en alto una amenaza de tamaño geográfico"
+  },
+  {
+    "id": "7710487407614758164",
+    "principio": "excepcion",
+    "palanca": "Una actividad absorbe a toda la comunidad salvo a alguien sin identificar"
+  },
+  {
+    "id": "DhgsMWKR3tf",
+    "principio": "escala",
+    "palanca": "Un límite físico del entorno vuelve peligroso crecer"
+  },
+  {
+    "id": "DhgsSn9R2Yy",
+    "principio": "vinculo",
+    "palanca": "Un obsequio humilde promete revelar el valor que le da quien lo recibe"
+  },
+  {
+    "id": "DhgsFz-Ra2V",
+    "principio": "perspectiva",
+    "palanca": "Un objeto diario vive la llegada de otro como una amenaza a su sitio"
+  },
+  {
+    "id": "Dhgr80GRJkx",
+    "principio": "perspectiva",
+    "palanca": "Algo que se perdió de vista cuenta cómo es quedar fuera de alcance"
+  },
+  {
+    "id": "DhjEtzkCQYw",
+    "principio": "escala",
+    "palanca": "La anatomía de un ser colosal se reparte entre muchos participantes"
+  },
+  {
+    "id": "DhgsT4axg-Q",
+    "principio": "perspectiva",
+    "palanca": "Una pieza de colección ve su clasificación como un asunto de vivienda"
+  },
+  {
+    "id": "Dhgr9_jx2nv",
+    "principio": "perspectiva",
+    "palanca": "Algo despreciado por su valor aparente toma la palabra"
+  },
+  {
+    "id": "DhjNT5sFrCb",
+    "principio": "eleccion",
+    "palanca": "Una división entre vecinos deja a una persona sin lado evidente"
+  },
+  {
+    "id": "DhlWpDTMn1R",
+    "principio": "escala",
+    "palanca": "Un vecindario entero depende de la quietud de un soporte vivo"
+  },
+  {
+    "id": "DhjzPTxBX8m",
+    "principio": "escala",
+    "palanca": "La geografía de una comunidad forma parte de otro cuerpo"
+  },
+  {
+    "id": "DhUla6CoGKb",
+    "principio": "excepcion",
+    "palanca": "Alguien deja de cambiar mientras sus pares atraviesan etapas reconocibles"
+  },
+  {
+    "id": "DgEkmPRjj__",
+    "principio": "poder",
+    "palanca": "Una capacidad extraordinaria tiene muy pocos usos disponibles"
+  },
+  {
+    "id": "Dg-xEi7twmk",
+    "principio": "pista",
+    "palanca": "Un signo repetido vincula hechos que parecían separados"
+  },
+  {
+    "id": "DhBLwIrNMTT",
+    "principio": "pista",
+    "palanca": "Un cambio visible en el paisaje delata lo que la gente oculta"
+  },
+  {
+    "id": "DhizrgBID0_",
+    "principio": "vinculo",
+    "palanca": "Un lazo cercano provoca una reacción física que pone distancia"
+  },
+  {
+    "id": "DhO00doh3Js",
+    "principio": "intercambio",
+    "palanca": "Una parte de los recursos cotidianos se destina a un receptor invisible"
+  },
+  {
+    "id": "DhgNTxauWGo",
+    "principio": "poder",
+    "palanca": "Una acción verbal repetida modifica el alcance físico del hablante"
+  },
+  {
+    "id": "Dhk399foH84",
+    "principio": "inversion",
+    "palanca": "La sinceridad constante resulta desconcertante en vez de tranquilizadora"
+  },
+  {
+    "id": "Dhi6hcSqncA",
+    "principio": "prohibicion",
+    "palanca": "Una palabra corriente queda vetada para un uso que antes era automático"
+  },
+  {
+    "id": "DhRZjB6OrLH",
+    "principio": "plazo",
+    "palanca": "Una entrega obligatoria tiene una hora fija aunque su motivo siga oculto"
+  },
+  {
+    "id": "DhfuxXMOxh_",
+    "principio": "excepcion",
+    "palanca": "Una casa queda fuera de un reparto que parece llegar a todas"
+  },
+  {
+    "id": "DhiuJRmK2YS",
+    "principio": "poder",
+    "palanca": "Un objeto ceremonial puede determinar una característica del cuerpo"
+  },
+  {
+    "id": "Dhk3CruxT08",
+    "principio": "vinculo",
+    "palanca": "Una promesa deja una atadura material entre quienes la comparten"
+  },
+  {
+    "id": "DhdxEWXu18s",
+    "principio": "inversion",
+    "palanca": "Un duelo promete sorprender al quitarle la velocidad esperada"
+  },
+  {
+    "id": "DhgrOoIu1Sn",
+    "principio": "poder",
+    "palanca": "La fuerza varía con una señal física que cambia según el entorno"
+  },
+  {
+    "id": "DhkksA9ueQj",
+    "principio": "prohibicion",
+    "palanca": "Un instrumento de uso rutinario llega acompañado de una advertencia"
+  },
+  {
+    "id": "DhjVA0MuhZE",
+    "principio": "plazo",
+    "palanca": "Una torpeza cotidiana pone en marcha un margen de reacción mínimo"
+  },
+  {
+    "id": "DhjfyE8hcIx",
+    "principio": "escala",
+    "palanca": "Una intervención al alcance de una persona altera un entorno inmenso"
+  },
+  {
+    "id": "DhjOzMDJzJi",
+    "principio": "inversion",
+    "palanca": "Una figura familiar gana autoridad sobre las faltas del vecindario"
+  },
+  {
+    "id": "Dhav4rMhx79",
+    "principio": "pista",
+    "palanca": "Una barrera marcada invita a preguntar qué esconde"
+  },
+  {
+    "id": "DhawxQphWoK",
+    "principio": "escala",
+    "palanca": "Una figura enorme altera la relación de fuerzas en un umbral"
+  },
+  {
+    "id": "DhaxWd2Pzvd",
+    "principio": "pista",
+    "palanca": "Un indicador acumulativo permite imaginar cuántos secretos faltan"
+  },
+  {
+    "id": "Dg1nVRboxmG",
+    "principio": "prohibicion",
+    "palanca": "Un gesto involuntario amenaza con hacer público un afecto"
+  },
+  {
+    "id": "Dhdu61EBX7O",
+    "principio": "plazo",
+    "palanca": "Un reloj visible convierte un umbral en una pregunta de tiempo"
+  },
+  {
+    "id": "Dhdsw8SsnFa",
+    "principio": "pista",
+    "palanca": "Una marca recurrente aparece en un rasgo físico inesperado"
+  },
+  {
+    "id": "DhjXhlzBS7B",
+    "principio": "pista",
+    "palanca": "Una indicación destaca un accesorio corriente en una prueba de alto riesgo"
+  },
+  {
+    "id": "Dg0HI_3IBjH",
+    "principio": "vinculo",
+    "palanca": "La permanencia de alguien depende de que otra persona lo recuerde"
+  },
+  {
+    "id": "Dg2lPA-BOcI",
+    "principio": "plazo",
+    "palanca": "La acción repetida alcanza un umbral con una consecuencia irreversible"
+  },
+  {
+    "id": "Dg2Jpruo0ao",
+    "principio": "inversion",
+    "palanca": "Alterar el orden de un hábito vuelve visible lo arbitrario de la costumbre"
+  },
+  {
+    "id": "DhjNe_iNVn8",
+    "principio": "escala",
+    "palanca": "Una estructura doméstica alcanza las proporciones de un edificio"
+  },
+  {
+    "id": "Dhh0GVqhUgX",
+    "principio": "poder",
+    "palanca": "Una característica de nacimiento asigna una capacidad de desplazamiento"
+  },
+  {
+    "id": "DhkZFwmhygd",
+    "principio": "pista",
+    "palanca": "Una espera multitudinaria deja sin revelar qué espera cada persona"
+  },
+  {
+    "id": "DhhlDr6vk6_",
+    "principio": "perspectiva",
+    "palanca": "Un papel público extraordinario se observa desde el entorno doméstico"
+  },
+  {
+    "id": "DhiJuBMMSOE",
+    "principio": "escala",
+    "palanca": "Una forma que domina el cielo cambia la medida de lo que una ciudad afronta"
+  },
+  {
+    "id": "DhiASuqBKlO",
+    "principio": "poder",
+    "palanca": "Los atributos de un héroe abren la pregunta de qué es capaz"
+  },
+  {
+    "id": "DhjkAwTvY2D",
+    "principio": "excepcion",
+    "palanca": "Una expectativa colectiva de heroísmo deja lugar para quien queda al margen"
+  },
+  {
+    "id": "DhkJF6-BYyy",
+    "principio": "vinculo",
+    "palanca": "Un homenaje colectivo plantea qué unía a una figura con su comunidad"
+  },
+  {
+    "id": "Dhj3mjvB9aS",
+    "principio": "inversion",
+    "palanca": "Una multitud permite mirar el heroísmo como una expectativa pública"
+  },
+  {
+    "id": "DhlyVqqPcPi",
+    "principio": "eleccion",
+    "palanca": "Un recurso indivisible obliga a decidir a quién beneficiar"
+  },
+  {
+    "id": "7715867772495957270",
+    "principio": "escala",
+    "palanca": "Una tarea repetida enfrenta un problema que desborda esfuerzos individuales"
+  },
+  {
+    "id": "7716983972764355862",
+    "principio": "intercambio",
+    "palanca": "Restablecer un vínculo exige renunciar a un recuerdo propio"
+  },
+  {
+    "id": "7722948640163073302",
+    "principio": "escala",
+    "palanca": "Un cambio corporal altera qué parte de un lugar sigue siendo habitable"
+  },
+  {
+    "id": "7717817850945211671",
+    "principio": "poder",
+    "palanca": "Un trayecto corriente tiene el efecto de cambiar la edad"
+  },
+  {
+    "id": "7711656237921733927",
+    "principio": "prohibicion",
+    "palanca": "Una acción continua se vuelve obligatoria aunque el cuerpo pida detenerse"
+  },
+  {
+    "id": "7724710549136641319",
+    "principio": "prohibicion",
+    "palanca": "Una tentación inmediata choca con un veto que todos reconocen"
+  },
+  {
+    "id": "7722981927661112609",
+    "principio": "prohibicion",
+    "palanca": "Una restricción convierte la comunicación más sencilla en un problema"
+  },
+  {
+    "id": "7725089438157622567",
+    "principio": "prohibicion",
+    "palanca": "Un objeto corriente se vuelve un sitio al que está vedado entrar"
+  },
+  {
+    "id": "7711092768604540193",
+    "principio": "pista",
+    "palanca": "La advertencia sobre una figura de confianza invita a mirar qué la delata"
+  },
+  {
+    "id": "7723378478610910497",
+    "principio": "competencia",
+    "palanca": "Una desventaja ante casi cualquier rival pone en duda cómo competir"
+  },
+  {
+    "id": "7723281620534431015",
+    "principio": "prohibicion",
+    "palanca": "Sentir una emoción difícil de contener se convierte en la conducta vedada"
+  },
+  {
+    "id": "7724653749116882209",
+    "principio": "excepcion",
+    "palanca": "Una persona parece carecer de aquello con lo que los demás se definen"
+  },
+  {
+    "id": "7725044653313051937",
+    "principio": "poder",
+    "palanca": "Escapar a un límite vital abre la pregunta de qué implica vivir sin él"
+  },
+  {
+    "id": "7715378969498996007",
+    "principio": "pista",
+    "palanca": "Una advertencia nombra un peligro físico y deja abierta su causa"
+  },
+  {
+    "id": "7721812740091809045",
+    "principio": "intercambio",
+    "palanca": "Un agresor exige una intervención verbal a cambio de dejarte a salvo"
+  },
+  {
+    "id": "7719960934294342932",
+    "principio": "eleccion",
+    "palanca": "Un don extraordinario obliga a pensar a quién beneficiar"
+  },
+  {
+    "id": "7723273769417985301",
+    "principio": "eleccion",
+    "palanca": "Llegar a cierta edad obliga a escoger entre dos referentes"
+  },
+  {
+    "id": "7722961029847600405",
+    "principio": "eleccion",
+    "palanca": "Una obligación colectiva deja a cada persona decidir qué dejar de sí"
+  },
+  {
+    "id": "7710636493324225814",
+    "principio": "prohibicion",
+    "palanca": "Una señal visual distingue las superficies que quedan fuera de uso"
+  },
+  {
+    "id": "7710636813035080982",
+    "principio": "prohibicion",
+    "palanca": "Un rasgo visible vuelve riesgoso un desplazamiento por lo demás corriente"
+  },
+  {
+    "id": "7710959091778161953",
+    "principio": "prohibicion",
+    "palanca": "La advertencia recae sobre lo que alguien podría llegar a ser"
+  },
+  {
+    "id": "7711389256962428193",
+    "principio": "excepcion",
+    "palanca": "Una declaración de fragilidad cuestiona la resistencia que otros suponen"
+  },
+  {
+    "id": "7711439232161631521",
+    "principio": "excepcion",
+    "palanca": "Alguien se define por el límite de lo que su cuerpo puede aguantar"
+  },
+  {
+    "id": "7714126843858701590",
+    "principio": "prohibicion",
+    "palanca": "Un destino entero se presenta como un lugar que conviene evitar"
+  },
+  {
+    "id": "7710599121475734817",
+    "principio": "prohibicion",
+    "palanca": "Una prohibición convierte la mirada directa en el riesgo principal"
+  },
+  {
+    "id": "7711040952600628512",
+    "principio": "prohibicion",
+    "palanca": "Una advertencia trata un cambio de condición como algo que hay que evitar"
+  },
+  {
+    "id": "7710637013925432598",
+    "principio": "prohibicion",
+    "palanca": "Una superficie transitable impone una restricción por cómo se ve"
+  }
+]

@@ -33,7 +33,8 @@ def episodio():
 class Turnos(unittest.TestCase):
     def test_fichas_y_cupos(self):
         self.assertEqual(len(ideas.leer(ideas.FICHAS)),184)
-        self.assertEqual(sum(cli.TURNOS[k] for k in ("manana","mediodia","tarde")),10)
+        with self.assertRaisesRegex(ValueError, "un reel"):
+            cli.preparar(BASE, 2, "prueba", BASE)
 
     def test_continuidad_del_objeto(self):
         ficha=episodio()
@@ -48,7 +49,7 @@ class Turnos(unittest.TestCase):
             carpeta=base/"resultados"/"lotes"/"2027-01-01-piloto"
             lista=[episodio()]
             cli.guardar(carpeta/"ideas.json",lista)
-            with patch.object(ideas,"escribir") as escribir:
+            with patch.object(ideas,"consultar") as escribir:
                 resultado,_=cli.preparar(carpeta,1,"prueba",base)
                 self.assertEqual(lista,resultado)
                 escribir.assert_not_called()

@@ -31,30 +31,61 @@ def sin_musica(carpeta, cuadros):
                    cwd=carpeta, check=True)
 
 
-def exportar(carpeta, *, instrumental=False, verificar=False, cuadros=3600):
+def modalidad(filas):
+    """Distinguir los controles históricos de una exportación con música original."""
+    if not isinstance(filas, list) or any(not isinstance(fila, dict) for fila in filas):
+        raise ValueError("El control no contiene un registro válido de exportación")
+    archivos = [fila.get("archivo") for fila in filas]
+    dos_copias = ["revision.mp4", "telegram.mp4"]
+    if any("musica_original" in fila for fila in filas):
+        if archivos != dos_copias or not all(fila.get("musica_original") is True for fila in filas):
+            raise ValueError("El control contiene una modalidad de música original incoherente")
+        return "original"
+    if archivos == dos_copias:
+        return "instrumental"
+    if archivos == [*dos_copias, "sin-musica.mp4"]:
+        return "separada"
+    raise ValueError("El control contiene un conjunto de copias desconocido")
+
+
+def exportar(carpeta, *, instrumental=False, musica_original=False, verificar=False, cuadros=3600):
+    if instrumental and musica_original:
+        raise ValueError("Elegí una sola modalidad de exportación")
     master = carpeta / "revision.mp4"
     movil = carpeta / "telegram.mp4"
+    limpia = carpeta / "sin-musica.mp4"
     control = carpeta / "control" / "exportacion.json"
-    if control.exists() and not verificar:
+    if (control.exists() or control.is_symlink()) and not verificar:
         raise FileExistsError("Versión cerrada. Usá --verificar para comprobar las copias.")
-    if verificar and not control.is_file():
-        raise FileNotFoundError("La versión no dispone de control de exportación")
+    elegida = "original" if musica_original else "instrumental" if instrumental else "separada"
+    if verificar:
+        if not control.is_file():
+            raise FileNotFoundError("La versión no dispone de control de exportación")
+        original = json.loads(control.read_text("utf-8"))
+        registrada = modalidad(original)
+        if (instrumental or musica_original) and elegida != registrada:
+            raise ValueError("La modalidad solicitada difiere de la registrada")
+        if registrada == "instrumental" and not instrumental and (limpia.exists() or limpia.is_symlink()):
+            raise ValueError("Faltan datos para distinguir el instrumental de una exportación incompleta")
+        elegida = registrada
+    pista = carpeta / (carpeta.parent.name + ".mp3")
+    if elegida == "original" and any(f.exists() or f.is_symlink() for f in (pista, limpia)):
+        raise FileExistsError("La versión con música original contiene copias auxiliares")
     huella = compresion._huella(master)
     if not verificar:
-        if not instrumental:
-            pista = carpeta.parent.name + ".mp3"
-            if not (carpeta / pista).exists():
+        if elegida == "separada":
+            if not pista.exists():
                 subprocess.run([FF, "-nostdin", "-v", "error", "-n", "-i", "musica.wav",
-                                "-b:a", "256k", pista], cwd=carpeta, check=True)
+                                "-b:a", "256k", pista.name], cwd=carpeta, check=True)
         if not movil.exists():
             compresion.comprimir(master, movil)
-        if not instrumental:
+        if elegida == "separada":
             sin_musica(carpeta, cuadros)
     if movil.stat().st_size > compresion.TOPE:
         raise ValueError("La copia supera el tope móvil")
     medios = [master, movil]
-    if not instrumental:
-        medios.append(carpeta / "sin-musica.mp4")
+    if elegida == "separada":
+        medios.append(limpia)
     filas = []
     for ruta in medios:
         info = compresion._leer(FF, ruta)
@@ -63,11 +94,13 @@ def exportar(carpeta, *, instrumental=False, verificar=False, cuadros=3600):
                      cuadros=info.cuadros, segundos=info.segundos, audio=info.huella_audio)
         if ruta == movil:
             ficha["sha256_master"] = huella
+        if elegida == "original":
+            ficha["musica_original"] = True
         filas.append(ficha)
     if huella != filas[0]["sha256"]:
         raise ValueError("El máster cambió durante la exportación")
     if verificar:
-        if json.loads(control.read_text("utf-8")) != filas:
+        if original != filas or json.loads(control.read_text("utf-8")) != original:
             raise ValueError("Los archivos no coinciden con su registro original")
     else:
         control.parent.mkdir(exist_ok=True)
@@ -82,14 +115,17 @@ def main():
     cli.add_argument("agente")
     cli.add_argument("episodio")
     cli.add_argument("version")
-    cli.add_argument("--instrumental", action="store_true")
+    modos = cli.add_mutually_exclusive_group()
+    modos.add_argument("--instrumental", action="store_true")
+    modos.add_argument("--musica-original", action="store_true")
     cli.add_argument("--verificar", action="store_true")
     a = cli.parse_args()
     base = BASE / nombre(a.agente) / "resultados"
     carpeta = base / nombre(a.episodio) / nombre(a.version)
     if not carpeta.resolve().is_relative_to(base.resolve()):
         cli.error("La carpeta debe estar dentro de los resultados del agente")
-    for fila in exportar(carpeta, instrumental=a.instrumental, verificar=a.verificar):
+    for fila in exportar(carpeta, instrumental=a.instrumental, musica_original=a.musica_original,
+                         verificar=a.verificar):
         print(fila["archivo"], fila["bytes"], fila["sha256"])
 
 

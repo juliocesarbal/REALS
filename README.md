@@ -1,5 +1,7 @@
 # REALS · Agentes de video con IA
 
+**Prioridad · [Serie de Minecraft IA](agentes/minecraft-ia/README.md)**. Un reel por vez, hasta tres revisiones abiertas en Telegram. [Guía de las 184 fichas](agentes/minecraft-ia/investigacion/metodo/README.md) · [Orquestación](agentes/minecraft-ia/guias/lotes.md) · [Piloto futuro en el VPS](agentes/minecraft-ia/ops/README.md)
+
 **[Arquitectura y diseño](ARQUITECTURA.md)** · [Envíos por Telegram](envios/telegram/README.md) · [Guía del bot](guias/bot.md) · [Corregir desde Telegram](guias/correcciones.md)
 
 **[Abrir los cinco videos de dos minutos](guias/revision.html)** · [Biblioteca y pruebas de música](guias/musica.md) · [Investigación por canal](guias/referencias.md) · [Ejemplos para ↩️ Responder](guias/correcciones.md#qué-podés-pedir-en-cada-diseño)

@@ -1,5 +1,5 @@
 """Pruebas del cierre común con archivos sintéticos y una API local de dos chats."""
-from contextlib import redirect_stdout
+from contextlib import closing, redirect_stdout
 from hashlib import sha256
 from io import StringIO
 import json
@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
-from envios.telegram import despacho, finalizar, telegram as bot
+from envios.telegram import consulta_entrega, despacho, finalizar, revisiones, sello_destino, telegram as bot
 from reals.tests.test_telegram import BOT, CHAT, configuracion, mp4_con_metadatos
 
 
@@ -211,3 +211,201 @@ class DespachoTest(unittest.TestCase):
             finalizar("8-bits-ia", self.mp4, "Prueba · V1")
         self.api.assert_not_called()
         self.assertEqual(despacho.estado(self.sha), "sin entregar")
+
+    def registrar(self, db, numero, estado, *, agente="minecraft-ia", identidad=BOT, chat=CHAT,
+                  master=None, tarjeta=None):
+        llave = str(numero)
+        sha = f"{numero:064x}"
+        with db:
+            db.execute("""INSERT INTO entregas(llave,bot,chat,sha,titulo,estado,mensaje)
+                          VALUES(?,?,?,?,?,?,?)""",
+                       (llave, identidad, chat, sha, "Prueba", estado,
+                        None if estado in ("sin confirmar", "rechazo API") else numero))
+            db.execute("""INSERT INTO subidas(llave,agente,archivo,origen,invitado,mensaje,estado,proxima)
+                          VALUES(?,?,?,?,?,?,?,?)""",
+                       (llave, agente, f"prueba-{numero}/v01/telegram.mp4", master, CHAT+1, tarjeta,
+                        "reintentar" if estado == "sin confirmar" else "confirmada", 100))
+        return sha
+
+    def test_sello_fija_el_destino_y_no_consulta_configuracion_en_simulacion(self):
+        sello = sello_destino()
+        self.assertRegex(sello, r"^[0-9a-f]{64}$")
+        self.assertEqual(sello_destino(), sello)
+        with redirect_stdout(StringIO()):
+            finalizar("8-bits-ia", self.mp4, "Prueba", sello_esperado=sello)
+        self.red.reset_mock()
+        self.config.return_value = {**self.cfg, "invitado": {**self.cfg["invitado"], "chat": CHAT+2}}
+        self.assertNotEqual(sello_destino(), sello)
+        with self.assertRaisesRegex(ValueError, "destinatarios"):
+            finalizar("8-bits-ia", self.mp4, "Prueba", sello_esperado=sello)
+        self.red.assert_not_called()
+        self.config.reset_mock()
+        finalizar("8-bits-ia", self.mp4, "Prueba", sello_esperado=sello, simular=True)
+        self.config.assert_not_called()
+
+    def test_sello_conserva_bandeja_al_rotar_token_del_mismo_bot(self):
+        sello = sello_destino()
+        rotada = {**self.cfg, "token": f"{BOT}:rotacion-sintetica"}
+        self.config.return_value = rotada
+        self.api.cfg = rotada
+        self.assertEqual(sello_destino(), sello)
+        with redirect_stdout(StringIO()):
+            finalizar("8-bits-ia", self.mp4, "Prueba", sello_esperado=sello)
+        self.assertEqual(consulta_entrega(self.sha, sello_esperado=sello)["estado"], "pendiente")
+        self.assertEqual(revisiones("8-bits-ia", sello_esperado=sello)[0]["sha"], self.sha)
+        with closing(bot.abrir()) as db:
+            clave, = db.execute("SELECT clave FROM identidad_bandeja WHERE id=1").fetchone()
+            self.assertIsInstance(clave, bytes)
+            self.assertEqual(len(clave), 32)
+        for destino in (
+            {**rotada, "token": f"{BOT+1}:otro-bot-ficticio"},
+            {**rotada, "chat": CHAT+10},
+            {k: v for k, v in rotada.items() if k != "invitado"},
+        ):
+            self.config.return_value = destino
+            with self.subTest(destino=next(k for k in rotada if destino.get(k) != rotada[k])):
+                self.assertNotEqual(sello_destino(), sello)
+                with self.assertRaisesRegex(ValueError, "bandeja o los destinatarios"):
+                    consulta_entrega(self.sha, sello_esperado=sello)
+
+    def test_sqlite_reemplazada_cambia_sello_y_bloquea_lectura_y_reserva(self):
+        sello = sello_destino()
+        directorio = self.raiz/"estado"
+        (directorio/"entregas.sqlite3").rename(directorio/"respaldo.sqlite3")
+        with self.assertRaisesRegex(ValueError, "Cambió la bandeja"):
+            consulta_entrega(self.sha, sello_esperado=sello)
+        with self.assertRaisesRegex(ValueError, "Cambió la bandeja"):
+            revisiones("8-bits-ia", sello_esperado=sello)
+        with self.assertRaisesRegex(ValueError, "Cambió la bandeja"):
+            finalizar("8-bits-ia", self.mp4, "Prueba", sello_esperado=sello)
+        self.red.assert_not_called()
+        with closing(bot.abrir()) as db:
+            self.assertIsNone(db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='identidad_bandeja'",
+            ).fetchone())
+            self.assertEqual(db.execute("SELECT count(*) FROM entregas").fetchone()[0], 0)
+        nuevo = sello_destino()
+        self.assertNotEqual(sello, nuevo)
+        self.assertEqual(sello_destino(), nuevo)
+        with redirect_stdout(StringIO()):
+            finalizar("8-bits-ia", self.mp4, "Prueba", sello_esperado=nuevo)
+        self.assertEqual(consulta_entrega(self.sha, sello_esperado=nuevo)["estado"], "pendiente")
+
+    def test_reserva_revalida_sello_tras_la_comprobacion_del_bot(self):
+        sello = sello_destino()
+
+        def cambiar_identidad():
+            with closing(bot.abrir()) as db, db:
+                db.execute("UPDATE identidad_bandeja SET clave=? WHERE id=1", (b"c"*32,))
+            return BOT
+
+        self.api.comprobar.side_effect = cambiar_identidad
+        with self.assertRaisesRegex(ValueError, "Cambió la bandeja"):
+            finalizar("8-bits-ia", self.mp4, "Prueba", sello_esperado=sello)
+        self.api.comprobar.assert_called_once()
+        self.api.assert_not_called()
+        self.assertEqual(despacho.estado(self.sha), "sin entregar")
+
+    def test_consulta_resuelve_otra_copia_movil_y_aisla_la_identidad(self):
+        master = "a" * 64
+        with closing(bot.abrir()) as db:
+            recibida = self.registrar(db, 21, "en espera", master=master)
+            self.registrar(db, 22, "pendiente", master=master, chat=CHAT+3)
+            self.registrar(db, 23, "pendiente", master=master, identidad=BOT+1)
+        self.assertEqual(consulta_entrega(self.sha, master),
+                         {"sha": recibida, "estado": "en espera", "reanudable": False})
+        self.assertEqual(consulta_entrega(self.sha),
+                         {"sha": self.sha, "estado": "sin entregar", "reanudable": False})
+        self.assertEqual(revisiones("minecraft-ia"), [
+            {"sha": recibida, "estado": "en espera", "archivo": "prueba-21/v01/telegram.mp4"}])
+        self.assertEqual(revisiones("roblox-ia"), [])
+        self.config.side_effect = ValueError
+        self.assertEqual(consulta_entrega(self.sha),
+                         {"sha": self.sha, "estado": "sin configurar", "reanudable": False})
+        self.red.assert_not_called()
+
+    def test_consulta_solo_permite_recuperar_la_tarjeta_conocida_y_vencida(self):
+        with closing(bot.abrir()) as db:
+            recuperable = self.registrar(db, 21, "sin confirmar", master="a" * 64, tarjeta=12)
+            perdida = self.registrar(db, 22, "sin confirmar", master="b" * 64)
+        with patch.object(despacho.subida, "ahora", return_value=99) as reloj:
+            self.assertFalse(consulta_entrega(self.sha, "a" * 64)["reanudable"])
+            reloj.return_value = 100
+            self.assertEqual(consulta_entrega(self.sha, "a" * 64),
+                             {"sha": recuperable, "estado": "sin confirmar", "reanudable": True})
+            self.assertEqual(consulta_entrega(self.sha, "b" * 64),
+                             {"sha": perdida, "estado": "sin confirmar", "reanudable": False})
+            self.config.return_value = {**self.cfg, "invitado": {**self.cfg["invitado"], "chat": CHAT+2}}
+            self.assertFalse(consulta_entrega(self.sha, "a" * 64)["reanudable"])
+        self.red.assert_not_called()
+
+    def test_cupo_cuenta_las_notas_en_espera_y_reservas_y_no_afecta_otros_agentes(self):
+        video = self.archivo("minecraft-ia")
+        with closing(bot.abrir()) as db:
+            self.registrar(db, 21, "pendiente")
+            self.registrar(db, 22, "en espera")
+            self.registrar(db, 23, "sin confirmar")
+            self.registrar(db, 24, "rechazo API")
+            self.registrar(db, 25, "pendiente", agente="roblox-ia")
+            self.registrar(db, 26, "pendiente", identidad=BOT+1)
+            self.registrar(db, 27, "pendiente", chat=CHAT+2)
+            with self.assertRaisesRegex(ValueError, "tres revisiones"):
+                finalizar("minecraft-ia", video, "Prueba")
+            self.api.assert_not_called()
+            self.assertEqual(len(revisiones("minecraft-ia")), 4)
+            with db:
+                db.execute("UPDATE entregas SET estado='denegada' WHERE llave='22'")
+        with redirect_stdout(StringIO()):
+            finalizar("minecraft-ia", video, "Prueba")
+            self.assertIn("Sin duplicar", finalizar("minecraft-ia", video, "Prueba"))
+        # Una línea distinta puede abrir otra reserva aunque Minecraft ya haya llenado su cupo.
+        variante = self.mp4.read_bytes() + b"variante"
+        self.mp4.write_bytes(variante)
+        self.api.side_effect = bot.TelegramError("Acuse simulado incompleto")
+        with self.assertRaises(bot.TelegramError):
+            finalizar("8-bits-ia", self.mp4, "Otra revisión")
+        self.assertEqual(consulta_entrega(sha256(variante).hexdigest())["estado"], "sin confirmar")
+
+    def test_reserva_ocupa_cupo_antes_del_acuse_y_bloquea_otro_productor(self):
+        video = self.archivo("minecraft-ia")
+        competidor = video.with_name("otro.mp4")
+        competidor.write_bytes(self.datos + b"otro")
+        with closing(bot.abrir()) as db:
+            self.registrar(db, 21, "pendiente")
+            self.registrar(db, 22, "en espera")
+
+        def confirmar(metodo, parametros, video=None):
+            if metodo == "sendMessage":
+                with self.assertRaisesRegex(ValueError, "tres revisiones"):
+                    finalizar("minecraft-ia", competidor, "Competidor")
+            return self.responder(metodo, parametros, video)
+
+        self.api.side_effect = confirmar
+        with redirect_stdout(StringIO()):
+            finalizar("minecraft-ia", video, "Primero")
+        self.assertEqual(sum(c.args[0] == "sendMessage" for c in self.api.call_args_list), 1)
+        self.assertEqual(len(revisiones("minecraft-ia")), 3)
+
+    def test_se_revalida_el_master_al_reservar_contra_otra_copia_incierta(self):
+        master = self.archivo("minecraft-ia")
+        master.write_bytes(self.datos + b"master")
+        huella_master = sha256(master.read_bytes()).hexdigest()
+        movil = master.with_name("telegram.mp4")
+        movil.write_bytes(self.datos)
+        control = master.parent / "control" / "exportacion.json"
+        control.parent.mkdir()
+        control.write_text(json.dumps([
+            {"archivo": master.name, "sha256": huella_master},
+            {"archivo": movil.name, "sha256": self.sha, "sha256_master": huella_master},
+        ]), encoding="utf-8")
+
+        def reservar_entre_consulta_y_envio():
+            with closing(bot.abrir()) as db:
+                self.registrar(db, 21, "sin confirmar", master=huella_master)
+            return BOT
+
+        self.api.comprobar.side_effect = reservar_entre_consulta_y_envio
+        with self.assertRaisesRegex(ValueError, "sin confirmar"):
+            finalizar("minecraft-ia", movil, "Prueba")
+        self.api.assert_not_called()
+        self.assertEqual(len(revisiones("minecraft-ia")), 1)

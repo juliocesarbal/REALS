@@ -241,7 +241,13 @@ def _siguiente(version, plan, numero):
 
 def producir(version, pedido, plan):
     """El motor solo recibe el plan validado. La autenticación MCP pertenece a Codex."""
+    from reals.exclusion import turno
     version.verificar()
+    with turno(version.raiz.parent):
+        return _producir(version, pedido, plan)
+
+
+def _producir(version, pedido, plan):
     validar_plan(version, version.ficha(), pedido, plan)
     if plan["pregunta"]:
         raise ValueError("Falta una aclaración.")

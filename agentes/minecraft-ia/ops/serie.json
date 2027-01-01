@@ -1,0 +1,14 @@
+{
+  "modelo": "gpt-6.2-sol",
+  "modelo_visual": "gpt-6.2-sol",
+  "pista": "numbers-farol",
+  "pendientes": 3,
+  "reels_dia_utc": 6,
+  "llamadas_por_reel": 9,
+  "caracteres_por_reel": 1900,
+  "espacio_libre_gib": 8,
+  "memoria_disponible_mib": 2048,
+  "carga_por_cpu": 0.6,
+  "consulta_segundos": 60,
+  "pausa_segundos": 300
+}

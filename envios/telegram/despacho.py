@@ -1,11 +1,13 @@
 """Último paso de una revisión autorizada. Compartido por todos los agentes."""
 from contextlib import closing
 from hashlib import sha256
+import hmac
 import json
 import mmap
 import os
 from pathlib import Path
 import re
+from secrets import token_bytes
 from tempfile import TemporaryDirectory
 
 from reals import compresion
@@ -91,11 +93,62 @@ def comprimir(agente, archivo):
             f"SHA-256 {huella} · sin envío.")
 
 
-def _entrega(db, cfg, huella):
-    return db.execute("""SELECT e.* FROM entregas e LEFT JOIN subidas s ON s.llave=e.llave
-                       WHERE e.chat=? AND e.bot=? AND (e.sha=? OR s.origen=?)
-                       ORDER BY e.sha=? DESC LIMIT 1""",
-                      (cfg["chat"], int(cfg["token"].split(":", 1)[0]), huella, huella, huella)).fetchone()
+def _destino(cfg):
+    return int(cfg["token"].split(":", 1)[0]), cfg["chat"], cfg.get("invitado", {}).get("chat")
+
+
+def _clave_bandeja(db, *, crear=False):
+    tabla = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='identidad_bandeja'").fetchone()
+    fila = db.execute("SELECT clave FROM identidad_bandeja WHERE id=1").fetchone() if tabla else None
+    if fila is None and crear:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("""CREATE TABLE IF NOT EXISTS identidad_bandeja(
+                          id INTEGER PRIMARY KEY CHECK(id=1),
+                          clave BLOB NOT NULL CHECK(typeof(clave)='blob' AND length(clave)=32))""")
+            db.execute("INSERT OR IGNORE INTO identidad_bandeja(id, clave) VALUES(1, ?)", (token_bytes(32),))
+            fila = db.execute("SELECT clave FROM identidad_bandeja WHERE id=1").fetchone()
+    if fila is None:
+        return None
+    clave = fila[0]
+    if not isinstance(clave, bytes) or len(clave) != 32:
+        raise ValueError("La identidad de la bandeja está dañada.")
+    return clave
+
+
+def _sello(db, cfg, *, crear=False):
+    clave = _clave_bandeja(db, crear=crear)
+    if clave is None:
+        return None
+    destino = json.dumps(_destino(cfg), separators=(",", ":"))
+    return hmac.new(clave, f"REALS bandeja y destino v2 {destino}".encode(), sha256).hexdigest()
+
+
+def _comprobar_sello(db, cfg, esperado):
+    if esperado is None:
+        return
+    actual = _sello(db, cfg)
+    if (actual is None or not isinstance(esperado, str) or not re.fullmatch(r"[0-9a-f]{64}", esperado)
+            or not hmac.compare_digest(esperado, actual)):
+        raise ValueError("Cambió la bandeja o los destinatarios de la revisión.")
+
+
+def sello_destino():
+    """Identificador opaco de la bandeja y los chats. No depende del token del mismo bot."""
+    cfg = bot.cargar()
+    with closing(bot.abrir()) as db:
+        return _sello(db, cfg, crear=True)
+
+
+def _entrega(db, cfg, huella, master=None):
+    bot_id, chat, _ = _destino(cfg)
+    hashes = (huella,) if master is None or master == huella else (huella, master)
+    marcas = ",".join("?" for _ in hashes)
+    return db.execute(f"""SELECT e.*, s.agente, s.archivo FROM entregas e
+                       LEFT JOIN subidas s ON s.llave=e.llave
+                       WHERE e.chat=? AND e.bot=? AND (e.sha IN ({marcas}) OR s.origen IN ({marcas}))
+                       ORDER BY e.estado='rechazo API', e.sha=? DESC, e.rowid DESC LIMIT 1""",
+                      (chat, bot_id, *hashes, *hashes, huella)).fetchone()
 
 
 def _estado(db, cfg, huella):
@@ -113,7 +166,40 @@ def estado(huella):
         return _estado(db, cfg, huella)
 
 
-def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, destino_esperado=None):
+def consulta_entrega(sha, master=None, *, sello_esperado=None):
+    """Consulta local. Devuelve la huella móvil efectiva y si se puede retomar su tarjeta."""
+    try:
+        cfg = bot.cargar()
+    except (ValueError, OSError):
+        return {"sha": sha, "estado": "sin configurar", "reanudable": False}
+    with closing(bot.abrir()) as db, db:
+        if sello_esperado is not None:
+            db.execute("BEGIN")
+            _comprobar_sello(db, cfg, sello_esperado)
+        fila = _entrega(db, cfg, sha, master)
+        if not fila:
+            return {"sha": sha, "estado": "sin entregar", "reanudable": False}
+        reanudable = (fila["estado"] == "sin confirmar" and fila["agente"] and fila["archivo"]
+                      and subida.reanudable(db, fila["llave"], _destino(cfg)[2]))
+        return {"sha": fila["sha"], "estado": fila["estado"], "reanudable": bool(reanudable)}
+
+
+def revisiones(agente, *, sello_esperado=None):
+    """Solo archivos y estados del titular. Los identificadores se quedan en este módulo."""
+    cfg = bot.cargar()
+    with closing(bot.abrir()) as db, db:
+        if sello_esperado is not None:
+            db.execute("BEGIN")
+            _comprobar_sello(db, cfg, sello_esperado)
+        filas = db.execute("""
+            SELECT s.archivo, e.sha, e.estado FROM entregas e JOIN subidas s ON s.llave=e.llave
+            WHERE e.bot=? AND e.chat=? AND s.agente=? ORDER BY e.fecha DESC,e.rowid DESC
+        """, (int(cfg["token"].split(":", 1)[0]), cfg["chat"], agente))
+        return [dict(fila) for fila in filas]
+
+
+def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, destino_esperado=None,
+              sello_esperado=None):
     """Valida una versión final y la entrega a los chats configurados, una sola vez."""
     ruta = _archivo(agente, archivo)
     if not isinstance(titulo, str) or not titulo.strip():
@@ -129,8 +215,8 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, dest
         return (f"Simulación local · {agente} · {campos['width']} × {campos['height']} · "
                 f"{campos['duration']} s · SHA-256 {origen} · {plan}sin envío.")
     cfg = bot.cargar()
-    if destino_esperado is not None and destino_esperado != (
-            int(cfg["token"].split(":", 1)[0]), cfg["chat"], cfg.get("invitado", {}).get("chat")):
+    destino_activo = _destino(cfg)
+    if destino_esperado is not None and destino_esperado != destino_activo:
         raise ValueError("Cambió la configuración de destinatarios durante la edición.")
     privados = [cfg["token"], str(cfg["chat"])]
     if cfg.get("invitado"):
@@ -139,15 +225,15 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, dest
         raise ValueError("Quitá los datos privados del título.")
     fuente = _origen_controlado(ruta, origen)
     with closing(bot.abrir()) as db:
-        anterior = _entrega(db, cfg, origen)
-        if not anterior and fuente != origen:
-            anterior = _entrega(db, cfg, fuente)
+        _comprobar_sello(db, cfg, sello_esperado)
+        anterior = _entrega(db, cfg, origen, fuente)
         huella = origen
         if anterior and anterior["estado"] == "sin confirmar":
-            if not subida.reanudable(db, anterior["llave"], cfg.get("invitado", {}).get("chat")):
+            if (not {"agente", "archivo", "sha"}.issubset(anterior.keys())
+                    or anterior["agente"] != agente or not anterior["archivo"]
+                    or not subida.reanudable(db, anterior["llave"], destino_activo[2])):
                 raise ValueError("Entrega sin confirmar. Comprobá el chat antes de repetir.")
-            archivo = db.execute("SELECT archivo FROM subidas WHERE llave=?", (anterior["llave"],)).fetchone()[0]
-            ruta = _archivo(agente, AGENTES / agente / "resultados" / archivo)
+            ruta = _archivo(agente, AGENTES / agente / "resultados" / anterior["archivo"])
             huella = anterior["sha"]
         elif anterior and anterior["estado"] != "rechazo API":
             return f"Sin duplicar el envío · {anterior['sha'][:12]} · {anterior['estado']}."
@@ -172,11 +258,11 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, dest
         referencia = (agente, ruta.relative_to(AGENTES / agente / "resultados").as_posix())
         api = bot.API(cfg)
         identidad = subida.insistir(api.comprobar, lectura=True)
-        if destino_esperado is not None and identidad != destino_esperado[0]:
+        if (destino_esperado is not None or sello_esperado is not None) and identidad != destino_activo[0]:
             raise ValueError("El bot de entrega no es el del pedido.")
         # enviar vuelve a verificar la huella y reserva la entrega en una transacción.
         return bot.enviar(db, api, identidad, ruta, encabezado, sha_esperado=huella,
-                          referencia=referencia, origen=fuente)
+                          referencia=referencia, origen=fuente, sello_esperado=sello_esperado)
 
 
 def enviar_archivo(archivo, titulo):

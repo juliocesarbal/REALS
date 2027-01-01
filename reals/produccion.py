@@ -7,6 +7,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from contextlib import nullcontext
+from .exclusion import turno
 
 
 @dataclass(frozen=True)
@@ -101,37 +103,38 @@ def ejecutar(archivo, episodio, titulo, pasos, *, instrumental=False,
         seleccion = ("--pista", pista) if pista else ()
         if args.inicio_musica is not None:
             seleccion += ("--inicio-musica", str(args.inicio_musica))
-        if not args.plan:
-            if instrumental and not alternativa and (not edicion or args.musica):
-                wav = args.musica or carpeta.parent / "v01" / "musica.wav"
-                if not wav.is_file() or wav.suffix.lower() != ".wav":
-                    cli.error("Indicá un WAV local con --musica.")
-            carpeta.mkdir(parents=True, exist_ok=False)
-            if instrumental and not alternativa and (not edicion or args.musica):
-                shutil.copyfile(wav, carpeta / "musica.wav")
-        montaje = ("-m", "reals.montaje", agente.name, episodio, v)
-        if edicion:
-            montaje += ("--edicion", edicion)
-        if instrumental and alternativa:
-            print(f"[{agente.name}] Apertura de {segundos} s con {origen.name}", flush=True)
+        with turno(agente) if not args.plan else nullcontext():
             if not args.plan:
-                from reals.pistas import apertura
-                apertura(origen, carpeta, segundos, args.inicio_musica or 0)
-        elif instrumental and edicion and not args.musica:
-            lanzar(agente, *audio, v, "--preparar")
-        if remezcla:
-            lanzar(raiz, "-m", "reals.remezcla", agente.name, episodio, v, "--edicion", edicion, *seleccion)
-        elif not instrumental:
-            lanzar(raiz, *montaje, "--voz")
-        for paso in (() if remezcla else pasos):
-            lanzar(agente, *(parte.format(v=v, n=args.version) for parte in paso))
-        if not instrumental and not remezcla:
-            lanzar(raiz, *montaje, *seleccion)
-        elif instrumental and edicion:
-            lanzar(agente, *audio, v, "--unir")
-        if edicion:
-            exportar = ("-m", "reals.exportar", agente.name, episodio, v)
-            lanzar(raiz, *exportar, *(("--instrumental",) if instrumental else ()))
+                if instrumental and not alternativa and (not edicion or args.musica):
+                    wav = args.musica or carpeta.parent / "v01" / "musica.wav"
+                    if not wav.is_file() or wav.suffix.lower() != ".wav":
+                        cli.error("Indicá un WAV local con --musica.")
+                carpeta.mkdir(parents=True, exist_ok=False)
+                if instrumental and not alternativa and (not edicion or args.musica):
+                    shutil.copyfile(wav, carpeta / "musica.wav")
+            montaje = ("-m", "reals.montaje", agente.name, episodio, v)
+            if edicion:
+                montaje += ("--edicion", edicion)
+            if instrumental and alternativa:
+                print(f"[{agente.name}] Apertura de {segundos} s con {origen.name}", flush=True)
+                if not args.plan:
+                    from reals.pistas import apertura
+                    apertura(origen, carpeta, segundos, args.inicio_musica or 0)
+            elif instrumental and edicion and not args.musica:
+                lanzar(agente, *audio, v, "--preparar")
+            if remezcla:
+                lanzar(raiz, "-m", "reals.remezcla", agente.name, episodio, v, "--edicion", edicion, *seleccion)
+            elif not instrumental:
+                lanzar(raiz, *montaje, "--voz")
+            for paso in (() if remezcla else pasos):
+                lanzar(agente, *(parte.format(v=v, n=args.version) for parte in paso))
+            if not instrumental and not remezcla:
+                lanzar(raiz, *montaje, *seleccion)
+            elif instrumental and edicion:
+                lanzar(agente, *audio, v, "--unir")
+            if edicion:
+                exportar = ("-m", "reals.exportar", agente.name, episodio, v)
+                lanzar(raiz, *exportar, *(("--instrumental",) if instrumental else ()))
     if edicion and (not args.comprobar or (carpeta / "telegram.mp4").is_file()):
         revision = carpeta / "telegram.mp4"
     lanzar(raiz, "-m", "envios.telegram", "finalizar", agente.name,

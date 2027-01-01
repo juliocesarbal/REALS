@@ -12,6 +12,10 @@ from reals.correcciones.servidor import FalloMCP
 from .ideas import leer
 
 
+class AlineacionIncompatible(ValueError):
+    """Las marcas confirmadas no permiten montar esta toma."""
+
+
 def escribir(archivo, valor):
     temporal=archivo.with_suffix(".tmp")
     temporal.write_text(json.dumps(valor,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -186,10 +190,17 @@ def locucion(base, carpeta, texto):
             raise FalloMCP("La narración existe pero todavía no se pudo recuperar.")
         voz_precio=(datos.get("generations") or [{}])[0].get("price") or {}
         registro["creditos_voz"]=voz_precio.get("credits")
-        inline=medios[0].get("words")
-        if inline:
-            palabras=alinear(texto,inline)
-        else:
+        medio = medios[0]
+        inline = medio.get("words")
+        palabras = None
+        if (inline and not medio.get("words_truncated")
+                and not registro.get("transcripcion_reservada") and "transcripcion" not in registro):
+            try:
+                palabras = alinear(texto, inline)
+            except (ValueError, TypeError, KeyError, AttributeError):
+                # Las marcas inline pueden abarcar solo el comienzo de una toma larga.
+                pass
+        if palabras is None:
             if "transcripcion" not in registro:
                 if registro.get("transcripcion_reservada"):
                     raise FalloMCP("La transcripción está sin confirmar. Revisá la sesión existente.")
@@ -211,9 +222,13 @@ def locucion(base, carpeta, texto):
                 if not descarga:
                     raise FalloMCP("Hay una transcripción pero no se recuperaron sus palabras.")
                 palabras_tts=json.loads(descarga)["words"]
-            palabras=alinear(texto,palabras_tts)
             precio=(lectura.get("generations") or [{}])[0].get("price") or {}
             registro["creditos_transcripcion"]=precio.get("credits")
+            try:
+                palabras = alinear(texto, palabras_tts)
+            except (ValueError, TypeError, KeyError, AttributeError) as error:
+                escribir(archivo, registro)
+                raise AlineacionIncompatible("La transcripción confirmada no se puede alinear con el guion.") from error
         escribir(archivo,registro)
         escribir(marcas,palabras)
         return voz,palabras

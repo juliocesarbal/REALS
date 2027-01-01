@@ -18,7 +18,7 @@ Para un episodio nuevo elegí un nombre corto, por ejemplo `puerta-azul`. Conser
 
 - [Roblox IA](../agentes/roblox-ia/guias/flujo.md) usa personajes 3D, tiempos por palabra, cámaras y mezcla de diálogo.
 - [Historias IA](../agentes/historias-ia/guias/flujo.md) combina boxeo y MTB con repeticiones y una pista visual que cobra sentido al final.
-- [Minecraft IA](../agentes/minecraft-ia/guias/flujo.md) anima un mundo original de bloques en WebGL y combina una narración y una segunda voz.
+- [Minecraft IA](../agentes/minecraft-ia/guias/flujo.md) anima un mundo original de bloques en WebGL. La serie usa una voz narrativa y las ediciones especiales admiten diálogos.
 - [Anime Tech IA](../agentes/anime-tech-ia/guias/flujo.md) plantea una duda, explica el mecanismo con gráficos en píxeles y lo demuestra en la escena inicial.
 - [ASCII IA](../agentes/ascii-ia/guias/flujo.md) convierte la energía de una pista en movimiento de glifos, con una vista del código que los genera.
 - [8 bits IA](../agentes/8-bits-ia/guias/flujo.md) prevé sprites propios, paleta limitada y ampliación sin suavizado.
@@ -44,14 +44,18 @@ Los episodios narrados conservan el guion, las palabras con sus tiempos y los co
 
 ## Revisión privada
 
-**Los dos videos finales quedan en `resultados/<episodio>/`**, junto a `v01/`, `v02/` y las demás versiones.
+**La selección final queda en `resultados/<episodio>/`**, junto a `v01/`, `v02/` y las demás versiones.
+
+Con [música propia registrada](../agentes/minecraft-ia/recursos/README.md#fondos-de-la-serie), la serie de Minecraft IA conserva solo **`final.mp4`** con la mezcla completa para las cuatro plataformas. Los dos registros de exportación, máster y móvil, deben indicar `musica_original` y coincidir con sus archivos.
+
+En el resto de las mezclas se mantienen las dos opciones.
 
 - Para TikTok usá **`final.mp4`**. Conserva la imagen, los subtítulos, las voces y los efectos. La música se puede agregar en la aplicación. En una pieza exclusivamente instrumental queda solo la imagen.
 - Para las otras tres plataformas usá **`final_musica.mp4`**. Contiene la mezcla completa del máster de la misma versión.
 
 Al confirmar una entrega o registrar una decisión del titular, el [módulo de envío](../envios/telegram/finales.py) selecciona la última versión aprobada. Si todavía no hay una, elige la entrega confirmada más reciente que siga pendiente o en espera. Si se deniegan todas, retira únicamente las copias de referencia. Las pruebas locales, las simulaciones y las opiniones del invitado no cambian la selección.
 
-Las fuentes y huellas de ambas copias quedan en `control/final.json`. Si falta la base limpia, falla una verificación o alguien editó un archivo final a mano, se conservan los videos anteriores y el receptor muestra un aviso. Cada versión conserva sus propios archivos.
+Las fuentes y huellas de la selección quedan en `control/final.json`. Si falta una base limpia requerida, falla una verificación o alguien editó un archivo final a mano, se conservan los videos anteriores y el receptor muestra un aviso. Cada versión conserva sus propios archivos.
 
 Guardar un MP4 en `resultados/` no envía nada. Cuando la revisión esté autorizada y supere los controles de su agente, marcarla como `FINALIZADA` mediante `finalizar` inicia el envío automático. [El módulo común de Telegram](../envios/telegram/README.md) entrega la revisión al titular y copia el mensaje al segundo chat. Julio decide y el invitado puede opinar por separado.
 

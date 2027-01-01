@@ -34,6 +34,12 @@ flowchart TD
 
 Las líneas discontinuas indican motores en diseño. El menú se actualiza sobre el mismo mensaje. Al cerrar la decisión, el titular puede iniciar una nueva versión si la huella es editable. El recorrido termina en la revisión privada. Una aprobación se vincula al contenido de esa versión y nunca activa una publicación en redes.
 
+## Serie de Minecraft IA
+
+El [orquestador local](agentes/minecraft-ia/orquestar.py) conserva una producción por vez y usa [sesiones independientes](agentes/minecraft-ia/guias/lotes.md) para concepto, arte, guion, comprobación y revisión visual. Las [lecciones de las fichas](agentes/minecraft-ia/investigacion/metodo/README.md) quedan dentro de la temática. El [bloqueo por línea](reals/exclusion.py) cubre también producción manual y correcciones. La espera y la memoria editorial residen en el agente.
+
+Telegram mantiene el destino y las decisiones. Cuenta hasta tres revisiones abiertas de Minecraft IA en la transacción de reserva. En espera ocupa un lugar y la opinión del invitado nunca lo libera. El [plan del VPS](agentes/minecraft-ia/ops/README.md) conserva un único receptor. La preparación es local.
+
 ## Del mensaje a la siguiente versión
 
 El [modo local de correcciones](guias/correcciones.md) se activa en el mismo receptor de Telegram. Los botones y sus permisos se conservan. La modalidad normal de `atender` sigue disponible. El titular inicia una edición con una respuesta al video.

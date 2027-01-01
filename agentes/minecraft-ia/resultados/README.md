@@ -1,13 +1,13 @@
 # Resultados locales
 
+La [serie](../guias/lotes.md) entrega una copia móvil por reel. La ficha de control, el dictamen y las muestras internas se guardan en `lotes/`. Preservá el historial al cambiar de servidor.
+
 ## El cielo a sus pies · Año Nuevo 2027 · V1
 
 | Para qué | Archivo local | Detalle |
 |---|---|---|
 | Revisar el reel completo | [Máster](el-cielo-a-sus-pies/v01/revision.mp4) · [Móvil](el-cielo-a-sus-pies/v01/telegram.mp4) | 120 s, 720 × 1280, 30 fps. Las dos versiones conservan la misma mezcla de voces, música y efectos. |
 | Elegir otra música | [Voces y efectos](el-cielo-a-sus-pies/v01/sin-musica.mp4) | Misma animación y subtítulos que el máster. |
-| Saludar en historias | [Saludo corto](el-cielo-a-sus-pies/v01/historia-2027.mp4) | 10 s, 1080 × 1920. Tres planos nuevos con el diálogo de Año Nuevo. |
-| Elegir una portada | [Retrato vertical](el-cielo-a-sus-pies/v01/portada-2027.jpg) · [Fotograma](el-cielo-a-sus-pies/v01/portada.jpg) | El retrato conserva el año y los rostros en el recorte cuadrado central. El fotograma muestra la fuente y la plaza. |
 
 [Guion y edición](../produccion/el-cielo-a-sus-pies/v01/guion.md) · [Continuidad](el-cielo-a-sus-pies/v01/control/continuidad.jpg) · [Controles de las tres copias](el-cielo-a-sus-pies/v01/control/exportacion.json). Revisión local pendiente de la decisión de Julio.
 

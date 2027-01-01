@@ -1,42 +1,45 @@
-# Diez aventuras al día
+# Un reel por vez
 
-[Dirección editorial](../produccion/lotes/prompt.md) · [Catálogo de Roblox](../investigacion/roblox/fichas/README.md) · [Cron del VPS](../ops/crontab.example)
+[Volver al agente](../README.md) · [Qué aprendemos de las fichas](../investigacion/metodo/README.md) · [Perfil editable](../ops/serie.json) · [Instalación y recuperación](../ops/README.md)
 
-| Turno en la zona del VPS | Aventuras de dos minutos |
-|---|---:|
-| 08:00 · Mañana | 3 |
-| 12:00 · Mediodía | 3 |
-| 18:00 · Tarde | 4 |
+El proceso permanente es [Python](../orquestar.py). Cada 60 s lee la bandeja local de Telegram y verifica si hay capacidad. **Si hay tres pendientes, espera sin abrir Codex, ElevenLabs, Chromium ni FFmpeg para un episodio nuevo.** En espera ocupa un lugar. La aprobación y la denegación liberan uno. También cuentan las revisiones manuales de Minecraft IA del mismo titular. La publicación sigue fuera del circuito.
 
-El comando guarda los guiones, consulta ElevenLabs para cada narración y usa el render local de Three.js. La pista predeterminada para revisión privada es *Still D.R.E. (Instrumental)*, aportada por Julio. Cada montaje valida cuadros, audio y huella y guarda el máster, la copia móvil, la versión limpia y las pistas separadas.
+## Reparto de trabajo
 
-## Qué lee cada turno
+Una sesión independiente de [GPT‑6.2 Sol](https://developers.openai.com/api/docs/guides/model-selection) por función, con esfuerzo `medium`. Las ejecuta Python en serie mediante [Codex CLI](https://learn.chatgpt.com/docs/non-interactive-mode). Cada sesión recibe un encargo corto, devuelve datos validados y termina. No puede lanzar otros agentes, comandos, búsquedas ni envíos. La revisión visual necesita un modelo con entrada de imagen.
 
-1. El [prompt editorial](../produccion/lotes/prompt.md) y las observaciones guardadas por los últimos tres turnos. Los comentarios de Julio pueden quedar en `produccion/lotes/comentarios.local.md`. Se aplican al turno siguiente.
-2. Una muestra de las 184 fichas importadas de Roblox. El turno prioriza referencias sin usar y cada guion anota su fuente. El modelo busca una técnica narrativa que pueda aplicar a una historia nueva.
-3. El estado del turno. Si cron activa dos ejecuciones simultáneas en el mismo equipo, el segundo proceso detecta el bloqueo. Volver a ejecutar la misma fecha y turno conserva sus ideas y reutiliza las voces confirmadas.
+| Etapa | Trabajo | Condición para avanzar |
+|---|---|---|
+| Python | Reserva un número y tres referencias del [catálogo](../investigacion/roblox/fichas/README.md). | Un lugar libre, estado íntegro, margen de CPU, memoria y disco. |
+| 1 · Conceptos | Propone tres ideas breves con conflictos distintos usando las lecciones elegidas. | Python elige una combinación válida y favorece cruces poco usados. Solo se desarrolla una. |
+| 2 · Reparto y arte | Define dos modelos, objeto, tema y ambiente. | Nombres y diseños nuevos, siluetas distintas. Un reintento. |
+| 3 · Guion y cámara | Escribe ocho escenas con un narrador, elige los planos de apertura y retorno, declara la regla y el giro. | Se validan acciones, posesión, lugares, originalidad, duración estimada y caracteres. |
+| 4 · Comprobador | Lee el guion, la prueba de las fichas y los últimos relatos. | Debe aprobar apertura, reparto, aprendizaje, variedad, continuidad y desenlace. Puede devolver una corrección antes de encargar la voz. |
+| Python | Recupera o pide una narración, alinea palabras, anima y exporta. | Una toma por texto. Una transcripción si faltan marcas fiables. El fondo habitual es *Numbers* instrumental, el de Farol. |
+| 5 · Revisión visual | Contrasta muestras de la copia móvil con la acción prevista y las mediciones. | Puede cambiar el encuadre de hasta dos escenas una sola vez. La nueva versión requiere otro dictamen. |
+| Python y Telegram | Contrasta dictamen, mediciones y huellas. Envía únicamente `telegram.mp4` con los botones de revisión. | Solo con dictamen listo y canal confirmado. El titular decide. |
 
-## Cómo se revisa
+En el caso normal hay **cinco consultas de modelo**. El límite de nueve cubre un segundo reparto, una segunda escritura con su comprobación y un segundo análisis visual. Se reserva cada consulta antes de ejecutarla en `consumo.json`. Los tokens que informa Codex y los créditos que informa ElevenLabs son mediciones distintas. Mantener un agente conversando durante la espera añadiría consumo innecesario.
 
-Python verifica el guion, la continuidad del objeto, las pistas, la resolución y los 3.600 cuadros. GPT‑6.2 Sol redacta el lote. GPT‑6 Luna revisa una hoja de ocho fotogramas por episodio y las mediciones de audio. El revisor puede indicar un encuadre abierto, medio o de detalle en hasta dos escenas. Python genera una segunda versión con esas indicaciones y la devuelve al revisor en otra hoja. Los problemas restantes aparecen como «Revisar» en el informe del turno.
+## Rotación narrativa y visual
 
-El primer pedido de ideas incluye las referencias del turno y el prompt breve. Si una ficha no pasa los controles, se vuelven a pedir solo las faltantes con un máximo de tres consultas en total. La revisión usa una consulta para toda la tanda. Solo los episodios reencuadrados entran en una segunda consulta visual. La voz confirmada se reutiliza en ambas versiones.
+- [Ideas](../reals/lotes/conceptos.py). Seis mundos y ocho dinámicas. Un torneo medieval puede depender de un escudo, una expedición futurista puede seguir huellas sin poderes. La dinámica reaparece con otra función en la escena 5, 6 o 7. Cambia el momento entre episodios.
+- [Suspenso de identidad y reconocimiento](../investigacion/suspenso.md). Si está disponible, una propuesta explora la ventaja del espectador sobre un personaje o un gesto que lo delata. Descansan tres historias entre ambas pautas y seis antes de repetir la misma. El revisor debe reconocer la señal, el cambio y la consecuencia. No se exige una pregunta final.
+- **Ventanas mínimas**. Descansan tres episodios la mecánica, el conflicto y el tema. Descansan dos el mundo, el ambiente, la forma de abrir y la resolución. Cambian el objeto y el lugar inicial respecto del último reel. Se bloquean recorridos de acciones repetidos entre los seis últimos y las primeras tres palabras de las doce últimas aperturas.
+- [Reparto](../reals/lotes/editorial.py). Se excluyen los nombres y las combinaciones de silueta, atuendo, detalle y paleta ya usados. Cambiar solo el tono de piel o el nombre no alcanza. No se repiten las dos siluetas del episodio anterior. Se descartan las mismas tres características principales en los seis últimos. Si faltan diseños, se amplía el catálogo.
+- **Gancho integrado**. Pregunta, alerta, consecuencia, plazo, diálogo o negación. De tres a cinco palabras. La voz empieza dentro de 0,5 s. La señal se encuadra desde el comienzo, con una muestra a los 0,8 s. El impacto llega entre 0,65 y 2,15 s y la frase se completa en 3 s. En una carrera o un rastro, explicá con la acción por qué importa esa meta o esa pisada. La toma admite un ajuste local de hasta 15 % sin superar 1,25×. Si el resultado no entra, se conserva para revisión.
+- **Control**. A los 0, 0,8, 1,8 y 2,8 s, en las ocho escenas, alrededor del traspaso o al final y al reaparecer la pista. FFmpeg recorre el MP4 para detectar negros, congelados y silencios largos. Se comprueban niveles, audio común entre móvil y máster, 120 s y 3.600 cuadros. Para declarar listo, el revisor describe qué se ve antes de un segundo y qué cambia al volver la pista. Julio conserva la revisión final.
 
-Cada turno deja `revision.md`, `revision.json`, las hojas de fotogramas y el uso de tokens informado por Codex bajo `resultados/lotes/AAAA-MM-DD-turno/`. Las observaciones se leen como datos editoriales en los turnos siguientes. El registro de voz anota caracteres y detecta solicitudes sin confirmar. Para recuperar una toma así, contrastá primero el historial del MCP.
+## Música y archivos finales
 
-## Preparar el VPS
+- **`numbers-farol`** selecciona la copia privada de *Numbers* instrumental de TEMPOREX aportada por Julio. Se verifican su huella y 120 s disponibles. Se adopta el corte y el nivel de Farol V3, con factor 0,80 una sola vez. Para esta pista o una de biblioteca, `final.mp4` conserva las voces y efectos para TikTok y `final_musica.mp4` incluye la mezcla completa para otras redes.
+- **`elevenlabs-…`** identifica una pista generada y archivada con [su declaración y huella](../recursos/README.md#fondos-de-la-serie). **`original-cielo`** usa la composición de Sound del episodio de Año Nuevo. Para ambas procedencias propias queda un único `final.mp4` con música para todas las redes. Se omiten el MP3 suelto y el MP4 sin música. El uso de ElevenLabs para la voz por sí solo no cambia la modalidad.
+- En todos los casos se conserva un máster local y se envía solo un MP4 móvil a revisión. La [selección del final](../../../guias/flujo.md#revisión-privada) se actualiza al confirmar entregas y decisiones. Las ediciones ya cerradas conservan sus controles. La clasificación del fondo es operativa y la publicación se decide por separado.
 
-En el usuario de producción instalá Python, las dependencias de [Minecraft IA](../requirements.txt), Node con `npm ci` en la carpeta del agente y Chromium o Chrome compatible con WebGL 2. Usá el mismo usuario para autenticar Codex CLI y el MCP de ElevenLabs. Restaurá desde el equipo el perfil privado del narrador Brian CM y el MP3 privado de la biblioteca. El [inventario](../../../guias/musica.md) documenta cómo instalar las copias de música.
+## Qué aprende el episodio siguiente
 
-Desde la raíz, usá el Python elegido para ese equipo.
+Respondé al MP4 en Telegram con `/nota El giro se entiende, pero acercá la mano antes de que suelte la campana`. La nota queda asociada a esa revisión en la base privada, sin respuesta pública ni cambio de decisión. Se consideran las últimas tres devoluciones útiles entre seis revisiones, hasta 500 caracteres de la última nota de cada una, y las observaciones de los últimos tres controles de producción. Una denegación sola no explica el motivo. Las notas son datos editoriales y llegan a los agentes de Codex. Evitá información privada.
 
-```sh
-.venv/bin/python -B agentes/minecraft-ia/lote.py --comprobar
-.venv/bin/python -B agentes/minecraft-ia/lote.py --turno piloto --cantidad 1
-```
+El histórico de `resultados/lotes/` conserva las fichas aprobadas por el control editorial, incluidas las que luego deniegue el titular. En cada número quedan `referencias.json`, `concepto.json`, `reparto.json`, los borradores y dictámenes, el uso y `revision.md`. Los editables viven en `produccion/lote-…/` y los medios en `resultados/lote-…/vNN/`. Ninguno de estos datos de operación entra en Git.
 
-El primer comando comprueba archivos, modelos y autenticación. El piloto produce un episodio real e informa su tiempo. El render depende del navegador y de la GPU del servidor. Medí el piloto en el VPS antes de activar cron. El intervalo más corto tiene cuatro horas para tres episodios. El turno de la tarde dispone de catorce horas hasta la mañana siguiente.
-
-Instalá las tres líneas del [crontab de ejemplo](../ops/crontab.example) para el usuario autenticado. Adaptá la ruta, la zona horaria y el Python si se instaló en otro entorno. Conservá las demás tareas del usuario. Cada corrida deja sus resultados listos para revisar y la publicación se decide fuera del lote.
-
-Referencias de operación. [Codex CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli) · [Formato de crontab](https://man7.org/linux/man-pages/man5/crontab.5.html)
+El [formato de El último farol](aventura-v2.md) y [sus controles de edición](retoques.md) se conservan para las versiones previas.

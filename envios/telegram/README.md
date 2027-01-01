@@ -4,6 +4,14 @@
 
 Todos los agentes usan este único módulo. Un motor termina sus controles, guarda su versión local y llama a `finalizar`. El bot comprueba la versión y envía la revisión al titular. Cuando Telegram confirma la recepción y hay un invitado configurado, el bot copia el mismo video al segundo chat con un saludo y un menú de opinión propios.
 
+## Devoluciones para series
+
+El titular puede responder directamente al MP4 con `/nota` y una observación editorial de hasta 1.500 caracteres. El [receptor](notas.py) valida el mensaje, la identidad y la revisión, guarda la nota en SQLite y la separa de los pedidos de edición. La nota no modifica botones, no dispara una nueva versión ni cambia el estado. Funciona con `atender` y con `atender --asistente`. El invitado conserva su menú independiente.
+
+El [productor de Minecraft IA](../../agentes/minecraft-ia/guias/lotes.md) lee las decisiones y la última nota de cada revisión reciente. La reserva de esa línea cuenta hasta tres tarjetas pendientes, en espera o con subida sin confirmar del mismo titular y bot. El límite se aplica también a los envíos manuales identificados de la línea. Las otras temáticas conservan su circuito.
+
+La interfaz compartida ofrece `revisiones(agente)`, `nota_editorial(sha)`, `sello_destino()` y `consulta_entrega(sha, master)`. La última operación identifica la copia efectiva incluso si se registró otro móvil del mismo máster. El sello vincula la identidad privada de la base SQLite, el bot y los chats. Se conserva al rotar la clave del mismo bot. `finalizar` lo comprueba antes del envío y durante la reserva. Una copia fiel de la base comparte su identidad y requiere conciliar acuses si está desactualizada. El [procedimiento del VPS](../../agentes/minecraft-ia/ops/README.md) explica cómo conservar la base y las credenciales fuera de Git.
+
 ## Probar sin enviar
 
 En Windows, [iniciar.cmd](iniciar.cmd) localiza la raíz de REALS aunque la terminal esté en otra carpeta. Desde PowerShell usá `& "ruta completa al archivo iniciar.cmd" --simular` para probar el asistente sin conexión. Si el receptor está apagado, abrí el archivo con doble clic para iniciarlo. [Guía de inicio](../../guias/correcciones.md#activar-el-receptor-local).
@@ -18,7 +26,7 @@ Devuelve dimensiones, segundos redondeados y huella SHA-256. Indica si hace falt
 
 ## Copia móvil y recuperación
 
-Con el acuse del titular, [finales.py](finales.py) mantiene `final.mp4` para TikTok y `final_musica.mp4` para las otras tres plataformas en `resultados/<episodio>/`. Toma ambas mezclas de la misma versión `vNN/` y comprueba sus huellas antes de reemplazar las copias locales. Prioriza la última aprobación y, si no la hay, la última entrega pendiente o en espera. [Criterios y ubicación del registro local](../../guias/flujo.md#revisión-privada).
+Con el acuse del titular, [finales.py](finales.py) actualiza `resultados/<episodio>/`. Cuando el máster y la copia móvil registran música original, guarda solo `final.mp4` con música. Para otras fuentes conserva `final.mp4` para TikTok y `final_musica.mp4` para las demás plataformas. Selecciona la misma versión `vNN/` y comprueba las huellas antes de reemplazar las copias locales. Prioriza la última aprobación y, si no la hay, la última entrega pendiente o en espera. [Criterios y ubicación del registro local](../../guias/flujo.md#revisión-privada).
 
 La [compresión común](../../reals/compresion.py) conserva el máster. Para preparar una copia local de un MP4 en los resultados del agente usá `python -B -m envios.telegram comprimir AGENTE ARCHIVO`. Produce `<nombre>-720p.mp4` si hace falta reducir la imagen o el peso. Evita sobrescribir archivos y no envía nada.
 
@@ -87,6 +95,7 @@ def cerrar_revision(agente, archivo, episodio, version, huella):
 | [cambios.py](cambios.py) | Respuestas del titular, vínculo con la revisión, cola, cancelación y recuperación. |
 | [modelo.py](modelo.py) y [pedido.py](pedido.py) | Lectura de la configuración de OpenAI, interpretación y validación de referencias. |
 | [asistente.py](asistente.py) | Preguntas, trabajo de edición y entrega después de los controles. |
+| [credencial.py](credencial.py) | Permite validar el `.env` general de la PC y exportar manualmente solo los tres datos del titular fuera del proyecto. |
 | [simulacion.py](simulacion.py) | Ejemplos de cambios sin credenciales ni acceso a servicios. |
 | [opinion.py](opinion.py) | Copia privada al invitado, saludo y opinión independiente. |
 | [clave_telegram.py](clave_telegram.py) | Acceso a la configuración local. Los valores quedan fuera de la carpeta. |

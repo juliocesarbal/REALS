@@ -27,7 +27,7 @@ ASSETS = {
 
 
 def browser_path():
-    for name in ("chrome", "chromium", "chromium-browser", "msedge"):
+    for name in ("chrome", "chromium", "chromium-browser", "google-chrome", "google-chrome-stable", "msedge"):
         if exe := shutil.which(name):
             return exe
     for env in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):

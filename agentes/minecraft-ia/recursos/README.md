@@ -1,5 +1,22 @@
 # Recursos de Minecraft IA
 
+## Fondos de la serie
+
+En `ops/serie.json`, `pista` elige un recurso privado. La pista inicial es `numbers-farol`, la misma copia aportada de *Numbers* de TEMPOREX que se empleó en Farol V3. La opción `original-cielo` usa la composición existente de Sound. Ver [las salidas por origen](../guias/lotes.md#música-y-archivos-finales).
+
+Para seleccionar música original ya generada en ElevenLabs, guardá el WAV o MP3 local de al menos 120 s en `privados/musica/` bajo un alias como `elevenlabs-bruma.wav`. Registrá al lado `elevenlabs-bruma.json` y usá `elevenlabs-bruma` como pista. Desde PowerShell, en la raíz, obtené la huella con `(Get-FileHash -Algorithm SHA256 -LiteralPath agentes/minecraft-ia/recursos/privados/musica/elevenlabs-bruma.wav).Hash.ToLowerInvariant()`. En Linux podés usar `sha256sum`. Sustituí el último campo del ejemplo por esa huella de 64 caracteres.
+
+```json
+{
+  "proveedor": "elevenlabs",
+  "origen": "generada",
+  "archivo": "elevenlabs-bruma.wav",
+  "sha256": "huella-del-archivo-local"
+}
+```
+
+La ficha es una declaración de procedencia de quien generó la música. La huella permite comprobar que se conserva el mismo archivo. El flujo no solicita nuevas canciones. Si la ficha falta, apunta a otra ruta o coincide con una pista conocida del catálogo anterior, el proceso se detiene. Las voces, los efectos y la música quedan separados para ajustes internos.
+
 ## Grabaciones de la edición de 120 segundos
 
 ### El cielo a sus pies · Año Nuevo 2027 · V1

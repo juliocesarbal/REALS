@@ -70,19 +70,46 @@ def guardar(d, reemplazar=False):
         tmp.rename(out)
 
 
+ENTORNO = ('REALS_TELEGRAM_TOKEN','REALS_TELEGRAM_CHAT','REALS_TELEGRAM_BOT')
+
+
+def _credencial():
+    carpeta = os.getenv("CREDENTIALS_DIRECTORY")
+    if not carpeta or any(k in os.environ for k in ENTORNO):
+        return None
+    ruta = Path(carpeta) / "telegram.json"
+    if not ruta.is_file():
+        return None
+    try:
+        if not ruta.is_absolute() or ruta.is_symlink() or ruta.stat().st_size > 8192:
+            raise ValueError
+        datos = json.loads(ruta.read_text(encoding="utf-8-sig"))
+        if not isinstance(datos, dict) or set(datos) - {"nombre","chat","token","invitado"}:
+            raise ValueError
+        return datos
+    except (OSError, ValueError):
+        raise ValueError("Revisá la credencial de Telegram del servicio.") from None
+
+
 def cargar():
-    from .opinion import leer
-    cfg = cargar_titular()
-    invitado = leer(cfg)
+    from .opinion import leer, validar as validar_opinion
+    local = _credencial()
+    cfg = validar(local) if local is not None else cargar_titular()
+    if local is not None:
+        invitado = validar_opinion(local["invitado"], cfg["chat"]) if "invitado" in local else None
+    else:
+        invitado = leer(cfg)
     if invitado:
         cfg["invitado"] = invitado
     return cfg
 
 
 def cargar_titular():
-    nombres = ('REALS_TELEGRAM_TOKEN','REALS_TELEGRAM_CHAT','REALS_TELEGRAM_BOT')
-    if any(k in os.environ for k in nombres):
-        return validar(dict(zip(('token','chat','nombre'),[os.getenv(k,'') for k in nombres])))
+    if any(k in os.environ for k in ENTORNO):
+        return validar(dict(zip(('token','chat','nombre'),[os.getenv(k,'') for k in ENTORNO])))
+    local = _credencial()
+    if local is not None:
+        return validar(local)
     ruta = directorio()/'bot.dpapi'
     if os.name != 'nt' or not ruta.is_file():
         raise ValueError("Falta configurar Telegram. Consulta guias/bot.md en la raíz de REALS.")

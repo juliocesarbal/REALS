@@ -4,11 +4,11 @@
 
 [Cómo mostrar lo que ve el gigante](ano-nuevo-2027.md) · [Guion de El cielo a sus pies](../produccion/el-cielo-a-sus-pies/v01/guion.md). El estudio reúne las fichas del catálogo, el trabajo de cámara y la geometría del reflejo de medianoche.
 
-## Aventuras por turnos
+## Referencias para la serie
 
-[184 fichas importadas de Roblox](roblox/fichas/README.md) · [Dirección editorial](../produccion/lotes/prompt.md) · [Producción por turnos](../guias/lotes.md)
+[184 fichas importadas de Roblox](roblox/fichas/README.md) · [Lectura por evidencia](metodo/README.md) · [Dirección editorial](../produccion/lotes/prompt.md) · [Producción de la serie](../guias/lotes.md)
 
-El catálogo aporta preguntas, conflictos y decisiones de montaje. El lote registra una ficha de referencia junto al guion original de cada episodio.
+Cada episodio registra tres aportes de cuentas diferentes. La técnica narrativa, la composición visual y el motivo de curiosidad guían el guion y su comprobación. Las [dos referencias adicionales de suspenso](suspenso.md) se usan en la propuesta de conceptos, la dirección y la revisión visual.
 
 ## Ampliación del 31 de diciembre de 2026
 

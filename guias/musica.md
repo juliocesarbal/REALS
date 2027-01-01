@@ -4,9 +4,11 @@
 
 **Nivel de los fondos nuevos.** La música bajo una locución queda al 80 % de la amplitud anterior, equivalente a −1,94 dB. Se aplica una sola vez después de normalizar cada canción. No cambies el volumen de la voz ni vuelvas a aplicar el descuento en las fichas. Una canción distinta puede percibirse de forma diferente aunque tenga la misma energía media.
 
+**Minecraft IA.** [La serie y Farol](../agentes/minecraft-ia/guias/lotes.md#música-y-archivos-finales) vuelven a usar *Numbers* instrumental de TEMPOREX, copia privada aportada por Julio. La prueba de *Still D.R.E.* se conserva como comparación. Para [música propia registrada](../agentes/minecraft-ia/recursos/README.md#fondos-de-la-serie) de ElevenLabs o Sound, una mezcla final con música sirve para las cuatro redes según el criterio editorial de la serie.
+
 ## Cómo suena cada combinación
 
-La primera fila es la versión enviada. Las tres siguientes son pruebas locales para la próxima producción de cada episodio. Conservan la imagen, las voces, los efectos, los subtítulos y los dos minutos del original. Los videos anteriores permanecen intactos.
+La primera fila es la versión enviada. Las tres siguientes documentan pruebas locales de mezcla. Conservan la imagen, las voces, los efectos, los subtítulos y los dos minutos del original. Los videos anteriores permanecen intactos.
 
 En la [sala de revisión](revision.html), abrí un episodio y elegí un momento clave. En boxeo alterná entre «V3 · Family Affair» y «V2 · Victory». Para los otros tres relatos, elegí «Prueba local» y «Mezcla enviada». La reproducción sigue en el mismo instante. Con la tecla M podés aislar las voces y los efectos. El archivo M4A incluye la mezcla completa de prueba. El MP3 de cada versión enviada contiene el corte de la canción.
 

@@ -2,6 +2,10 @@ import * as T from '../three.module.js';
 import {azar,lote} from '../mundo.mjs';
 import {crearActores,vecino} from '../farol_v2/actores.mjs';
 import {camara,posar} from '../farol_v2/direccion.mjs';
+import {ambientar,paleta} from './ambientes.mjs';
+import {personaje} from './reparto.mjs';
+import {situar} from './universos.mjs';
+import {dinamica} from './dinamicas.mjs';
 
 const paletas = {
   aldea: {cielo:0x8cacc7, suelo:0x506e53, camino:0xc49768, luz:0xffdbc4},
@@ -14,8 +18,8 @@ const limite = x => Math.max(0,Math.min(1,x));
 const suave = x => { const q=limite(x); return q*q*(3-2*q); };
 const pulso = (a,b,c,d,q) => suave((q-a)/(b-a))*(1-suave((q-c)/(d-c)));
 
-function decorado(nombre,semilla) {
-  const p=paletas[nombre], rng=azar(semilla), escena=new T.Scene();
+function decorado(nombre,semilla,ambiente,universo) {
+  const p=paleta(ambiente,nombre,paletas[nombre]), rng=azar(semilla), escena=new T.Scene();
   escena.background=new T.Color(p.cielo);
   escena.fog=new T.FogExp2(p.cielo,nombre==='mina'?.078:.046);
   const poner=lote(escena,new T.MeshLambertMaterial(),false);
@@ -28,7 +32,7 @@ function decorado(nombre,semilla) {
     poner(x,nivel-.55,z,1.005,1.1,1.005,tono(via?p.camino:p.suelo));
     if(!via && Math.abs(x)>2 && rng()<.18 && nombre!=='puente'){
       const h=.07+rng()*.28;
-      poner(x+.22,nivel+h/2,z-.2,.18,h,.18,tono(0x789765,.65));
+      poner(x+.22,nivel+h/2,z-.2,.18,h,.18,tono(ambiente?p.suelo:0x789765,.65));
     }
     if(!via && Math.abs(x)>5 && z<-7 && rng()<.08){
       const h=1+Math.floor(rng()*8)*.55;
@@ -53,18 +57,18 @@ function decorado(nombre,semilla) {
     }
   } else if(nombre==='bosque'){
     for(let i=0;i<57;i++){
-      const x=(3+rng()*10)*(i%2?-1:1), z=rng()*26-15, h=2.85+rng()*3.75;
+      const x=(ambiente?5.4+rng()*7.6:3+rng()*10)*(i%2?-1:1), z=rng()*26-15, h=2.85+rng()*3.75;
       poner(x,h/2,z,.43,h,.45,tono(0x654658));
       for(let n=0;n<7;n++){
         const v=rng()*1.4+.8;
         poner(x+(rng()-.5)*2,h+(rng()-.5)*2,z+(rng()-.5)*1.8,v,v*.83,v,
-              tono(i%7===0?0xb7a45d:0x4b7956,.55));
+              tono(ambiente?(i%7===0?p.luz:p.suelo):(i%7===0?0xb7a45d:0x4b7956),.55));
       }
     }
   } else if(nombre==='mina'){
     for(let i=0;i<58;i++){
-      const x=(3.2+rng()*9)*(i%2?1:-1), z=rng()*27-14, h=1.4+rng()*5.8;
-      poner(x,h/2,z,1.8,h,2,tono(0x565371,.58));
+      const x=(ambiente?5.4+rng()*6.8:3.2+rng()*9)*(i%2?1:-1), z=rng()*27-14, h=1.4+rng()*5.8;
+      poner(x,h/2,z,1.8,h,2,tono(ambiente?p.suelo:0x565371,.58));
       if(i%4===0) for(let n=0;n<3;n++){
         const a=x-Math.sign(x)*(.94+rng()*.18), y=.14+n*.23;
         poner(a,y,z+(rng()-.5),.15,.19+rng()*.32,.235,n%2?0x7a91db:0x7cdabb);
@@ -87,7 +91,6 @@ function decorado(nombre,semilla) {
       poner(x,h/2-1.2,z,1.8,h,2,tono(0x686781));
     }
   }
-  poner.cerrar();
   escena.add(new T.HemisphereLight(nombre==='mina'?0xc8c3fe:0xdbedff,0xbc8980,1.65));
   const luz=new T.DirectionalLight(p.luz,2.12);
   luz.position.set(-5.5,8.4,4.7);
@@ -95,6 +98,9 @@ function decorado(nombre,semilla) {
   const borde=new T.DirectionalLight(0xaedaff,.61);
   borde.position.set(3,2,-4);
   escena.add(borde);
+  ambientar(T,escena,{lugar:nombre,ambiente,semilla,poner,azar:rng});
+  if(universo) situar(T,escena,{lugar:nombre,universo,poner,azar:rng});
+  poner.cerrar();
   return escena;
 }
 
@@ -107,9 +113,16 @@ function objeto(tipo,nara){
   };
   const marco=new T.MeshLambertMaterial({color:0x563e54});
   if(tipo==='farol'){
-    nara.farol.removeFromParent();
-    nara.farol.scale.setScalar(.76);
-    grupo.add(nara.farol);
+    if(nara.farol){
+      nara.farol.removeFromParent();
+      nara.farol.scale.setScalar(.76);
+      grupo.add(nara.farol);
+    } else {
+      for(const y of [-.16,.16]) agregar(marco,0,y,0,.31,.053,.31);
+      for(const d of [-1,1])for(const s of [-1,1])agregar(marco,.127*d,0,.127*s,.03,.29,.03);
+      agregar(material,0,0,0,.219,.26,.219);
+      agregar(marco,0,.24,0,.13,.11,.07);
+    }
     agregar(material,0,.03,0,.17,.18,.17);
   } else if(tipo==='campana'){
     agregar(material,0,0,0,.32,.25,.32);
@@ -151,26 +164,67 @@ function sombra(escena,tamano){
   return grupo;
 }
 
+function camaraCompartida(lente,cam){
+  const local=new T.Vector3(), retroceso=new T.Vector3();
+  return (posicion,foco,fov,sujetos)=>{
+    cam(posicion,foco,fov);
+    lente.updateMatrixWorld(true);
+    const alto=Math.tan(T.MathUtils.degToRad(fov/2))*.91;
+    const ancho=alto*lente.aspect;
+    // Alejar la cámara en su eje conserva el foco y encuadra las figuras
+    // a distintas profundidades, incluida la mano que queda más cerca.
+    let margen=0;
+    for(const {punto,radio} of sujetos){
+      local.copy(punto).applyMatrix4(lente.matrixWorldInverse);
+      margen=Math.max(margen,
+        (Math.abs(local.x)+radio[0])/ancho+local.z+radio[2],
+        (Math.abs(local.y)+radio[1])/alto+local.z+radio[2]);
+    }
+    if(margen>0){
+      retroceso.fromArray(posicion).sub(local.fromArray(foco)).setLength(margen);
+      cam(retroceso.add(local.fromArray(posicion)).toArray(),foco,fov);
+    }
+  };
+}
+
 export function crear({width,height,timing,episodio,semilla}) {
   const render=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
   render.setSize(width,height,false);
   render.toneMapping = T.ACESFilmicToneMapping;
   render.toneMappingExposure=1.16;
   const lente=new T.PerspectiveCamera(47,width/height,.045,70), cam=camara(lente);
+  const compartir=camaraCompartida(lente,cam);
+  const rostros=[0,1].map(()=>({punto:new T.Vector3(),radio:[.41,.36,.34]}));
+  const manos=[0,1].map(()=>({punto:new T.Vector3(),radio:[.13,.13,.15]}));
+  const marcoObjeto={punto:new T.Vector3(),radio:[.32,.33,.25]};
+  const motivo=new T.Vector3(), mirada=new T.Vector3();
   const lugares=new Map();
+  const arte=episodio.direccion;
+  const concepto=episodio.concepto;
+  const identidad=concepto?.conflicto==='identidad';
+  const reconocimiento=concepto?.conflicto==='reconocimiento';
   for(const {lugar} of timing){
     if(lugares.has(lugar)) continue;
-    const escena=decorado(lugar,semilla+lugar.charCodeAt(0)*19);
-    const {nara,zorro}=crearActores(T);
-    const tipo=episodio.companero;
-    const otro=tipo==='zorro'?zorro:vecino(T,['carpintero','vecina','vigia'].indexOf(tipo));
+    const escena=decorado(lugar,semilla+lugar.charCodeAt(0)*19,arte?.ambiente,concepto?.universo);
+    let nara,otro;
+    if(arte){
+      nara=personaje(T,arte.protagonista,1);
+      otro=personaje(T,arte.aliado,-1);
+    } else {
+      const actores=crearActores(T);
+      nara=actores.nara;
+      otro=episodio.companero==='zorro'?actores.zorro:
+        vecino(T,['carpintero','vecina','vigia'].indexOf(episodio.companero));
+    }
     const util=objeto(episodio.objeto,nara);
-    nara.farol.visible=false;
-    if(episodio.objeto==='farol') nara.farol.visible=true;
+    if(nara.farol) nara.farol.visible=episodio.objeto==='farol';
     escena.add(nara.grupo,otro.grupo,util.grupo);
-    lugares.set(lugar,{escena,nara,otro,util,sombraN:sombra(escena,.56),sombraO:sombra(escena,.5)});
+    const accionEspecial=concepto?dinamica(T,escena,concepto.mecanica):null;
+    lugares.set(lugar,{escena,nara,otro,util,accionEspecial,sombraN:sombra(escena,.56),sombraO:sombra(escena,.5)});
   }
   const posiciones = {suelo:new T.Vector3(),nara:new T.Vector3(),companero:new T.Vector3()};
+  posiciones.protagonista=posiciones.nara;
+  posiciones.aliado=posiciones.companero;
   const punto = new T.Vector3(), frente=new T.Vector3();
   return {canvas:render.domElement,frame(t){
     const i=timing.findIndex(s=>s.fin>t);
@@ -178,30 +232,45 @@ export function crear({width,height,timing,episodio,semilla}) {
     const q=limite((t-s.inicio)/(s.fin-s.inicio)), evento=s.impacto;
     const desde=Math.max(s.inicio,evento-.62), mov=suave((t-desde)/Math.max(.2,evento-desde+.55));
     const camino=s.accion==='caminar'||s.accion==='correr'||s.accion==='saltar';
-    const paso=camino?pulso(0,.08,.77,.995,q):0;
-    const z=camino ? 2.9-(s.accion==='correr'?6.3:4.7)*suave(q) : .3;
+    const abre=!!s.gancho && t<3;
+    const retornoIdentidad=identidad&&s.activar&&!s.gancho;
+    const reaccionAliada=retornoIdentidad?.8*pulso(evento-.12,evento+.20,evento+.73,evento+1.25,t):0;
+    const posicionZ=instante=>{
+      const v=suave((instante-s.inicio)/(s.fin-s.inicio));
+      const avance=s.gancho ? .52*suave(instante/3.4)+.48*v : v;
+      return camino ? 2.9-(s.accion==='correr'?6.3:4.7)*avance : .3;
+    };
+    const paso=camino?Math.max(pulso(0,.08,.77,.995,q),abre ? .85 : 0):0;
+    const z=posicionZ(t);
     const salto=s.accion==='saltar'?.68*Math.sin(Math.PI*limite((t-evento+.35)/.7)):0;
     const mano=(s.entrada!==s.objeto||s.accion==='encender')?pulso(.02,.17,.76,1,mov):0;
-    const {escena,nara,otro,util,sombraN,sombraO}=lugares.get(s.lugar);
+    const {escena,nara,otro,util,accionEspecial,sombraN,sombraO}=lugares.get(s.lugar);
     const gesto=s.accion==='mirar'?'duda':s.accion==='entregar'?'alegre':'decidida';
-    const portaOtro=s.entrada==='companero' || (s.objeto==='companero' && mov>.72);
-    const zo=camino?(portaOtro?z-.97:-.66):-.36;
-    const portaNara=s.entrada==='nara' || (s.objeto==='nara' && mov>.72);
+    const portaOtro=s.entrada==='companero'||s.entrada==='aliado'||
+        (['companero','aliado'].includes(s.objeto)&&mov>.72);
+    const zo=camino?(portaOtro?z-.97:arte?z+.72:-.66):arte ? .07 : -.36;
+    const portaNara=s.entrada==='nara'||s.entrada==='protagonista'||
+        (['nara','protagonista'].includes(s.objeto)&&mov>.72);
+    const recoge=s.accion==='levantar'||s.accion==='colocar';
+    const recibe=s.accion==='entregar'?pulso(.12,.47,.93,1.32,mov):0;
     posar(nara,t,[-.44,salto,z],camino?Math.PI-.22:.52+mano*.42,
           {andar:paso,fase:t*(s.accion==='correr'?16:9),emocion:gesto,
-            senalar:Math.max(portaNara?.44:0,mano*.76),mirar:camino?.02:.16});
-    posar(otro,t,[.68,0,zo],camino&&portaOtro?Math.PI+.1:-.49,
-          {andar:portaOtro?paso*.86:0,fase:t*9,emocion:s.accion==='entregar'?'alegre':'duda',
-            senalar:portaOtro?.6:0});
+            senalar:Math.max(portaNara?.44:0,mano*.76),mirar:camino?.02:.16,
+            agacharse:recoge?mano:0,saltar:salto/.68,alzar:s.accion==='encender'?mano:0,
+            asombro:abre?.8:0,ojosX:.57,ojosY:recoge?-.82:0});
+    posar(otro,t,[.68,0,zo],camino&&(portaOtro||arte)?Math.PI+.1:-.49,
+          {andar:portaOtro||arte?paso*.86:0,fase:t*9,emocion:s.accion==='entregar'?'alegre':'duda',
+            recibir:recibe,senalar:portaOtro?.6:0,ojosX:identidad?0:-.66,
+            asombro:identidad?reaccionAliada:abre?.8:0});
     sombraN.position.set(-.44,.008,z);
     sombraN.scale.setScalar(1-salto*.25);
     sombraO.position.set(.68,.009,zo);
     nara.mano.getWorldPosition(posiciones.nara);
-    frente.set(0,.055,.22).applyQuaternion(nara.grupo.quaternion);
+    frente.set(0,arte?0:.055,arte?.054:.22).applyQuaternion(nara.grupo.quaternion);
     posiciones.nara.add(frente);
     if(otro.mano) {
       otro.mano.getWorldPosition(posiciones.companero);
-      frente.set(0,.035,.27).applyQuaternion(otro.grupo.quaternion);
+      frente.set(0,arte?0:.035,arte?.054:.27).applyQuaternion(otro.grupo.quaternion);
       posiciones.companero.add(frente);
     } else {
       otro.grupo.localToWorld(posiciones.companero.set(0,.49,.27));
@@ -210,13 +279,27 @@ export function crear({width,height,timing,episodio,semilla}) {
     const p0=posiciones[s.entrada],p1=posiciones[s.objeto];
     punto.copy(p0).lerp(p1,mov);
     if(p0!==p1) punto.y+=.17*Math.sin(Math.PI*mov);
+    const metaZ=posicionZ(evento);
+    const senal=accionEspecial?.({t,s:{...s,metaZ,rastroZ:s.gancho?posicionZ(s.inicio):metaZ+.7},
+      punto,protagonista:nara,aliado:otro});
+    if(senal){
+      motivo.set(0,0,0);
+      for(const referencia of senal) motivo.add(referencia.punto);
+      motivo.multiplyScalar(1/senal.length);
+      if(identidad&&(abre||reaccionAliada>0)){
+        otro.cabeza.getWorldPosition(mirada);
+        mirada.sub(motivo);
+        if(!abre) mirada.negate();
+        otro.cabeza.rotation.y=Math.atan2(mirada.x,mirada.z)-otro.grupo.rotation.y;
+      }
+    }
     util.grupo.position.copy(punto);
     util.grupo.scale.setScalar(.94+.33*pulso(evento-.95,evento-.37,evento+.88,evento+1.64,t));
     util.grupo.rotation.y=.24+Math.sin(t*1.08)*.2;
     const brillo=s.encendido?1:(s.accion==='encender'?suave((t-evento+.3)/.55):0);
     util.luz.intensity=.19+brillo*(2.8+.16*Math.sin(11*t));
     util.material.emissiveIntensity=.18+brillo*.62;
-    const otroPlano=s.plano||'auto';
+    const otroPlano=s.plano || ((abre || Math.abs(t-evento)<1.65) && s.encuadre) || 'auto';
     const corte=q<.24?0:q<.57?1:q<.83?2:3;
     const base=s.par%2?1:-1;
     const largo=otroPlano==='abierto'||(otroPlano==='auto'&&camino&&corte===0);
@@ -226,11 +309,49 @@ export function crear({width,height,timing,episodio,semilla}) {
     const altura=detalle?1.72:largo?2.77:2.03;
     const distancia=detalle?3.64:largo?6.15:4.58;
     const x=(detalle?.8:largo?1.12:1.02)*base + .32*Math.cos(q*Math.PI);
-    const frontal=camino&&(portaOtro||corte>=2);
+    const frontal=camino&&(arte||portaOtro||corte>=2);
     const foco=detalle?[punto.x*.68,Math.max(1.03,punto.y+.19),punto.z]:[.08,1.14,z-.31];
     const lateral=camino&&corte===1&&!portaOtro;
     const posicion=lateral?[2.99*base,altura,z+1.36]:[x,altura,z+(frontal?-1:1)*(distancia-.26*suave(q))];
-    cam(posicion,foco,detalle?42:47);
+    if(arte&&(abre||senal||(s.accion==='entregar'&&viendoEntrega))){
+      for(const [i,actor] of [nara,otro].entries()){
+        actor.cabeza.getWorldPosition(rostros[i].punto);
+        rostros[i].punto.y+=.32;
+        actor.mano.getWorldPosition(manos[i].punto);
+      }
+      marcoObjeto.punto.copy(punto);
+      marcoObjeto.punto.y+=.047;
+      const centroX=(rostros[0].punto.x+rostros[1].punto.x)/2;
+      const sujetos=[...rostros,...manos,marcoObjeto,...(senal??[])];
+      if(reconocimiento&&senal){
+        // El motivo mantiene peso y altura de cámara al volver en otro lugar.
+        compartir([.09,1.68,z+(camino?-1:1)*4.58],
+          [.54*motivo.x+.46*centroX,Math.max(.83,.61*motivo.y+.39*1.49),
+            .57*motivo.z+.43*z],45,sujetos);
+      } else if(abre){
+        const apertura=suave((t-.23)/2.46);
+        const y=Math.max(.94,punto.y+.1);
+        const distanciaInicial=otroPlano==='abierto'?5.22:4.1;
+        const fov=otroPlano==='detalle'?44:47;
+        compartir([.04+.53*apertura,1.56+.40*apertura,z+(camino?-1:1)*(distanciaInicial+.93*apertura)],
+          [centroX+.17*(punto.x-centroX)*(1-apertura),y+(1.10-y)*apertura,z-.12],fov,
+          sujetos);
+      } else if(senal){
+        compartir(posicion,[.60*motivo.x+.40*centroX,Math.max(.88,.58*motivo.y+.42*1.52),
+          .59*motivo.z+.41*z],otroPlano==='detalle'?44:47,sujetos);
+      } else {
+        const destino=[(punto.x+manos[0].punto.x+manos[1].punto.x)/3,
+                       Math.max(1.03,punto.y+.27),punto.z];
+        compartir(posicion,destino,otroPlano==='abierto'?47:44,
+          otroPlano==='detalle'?[...manos,marcoObjeto]:sujetos);
+      }
+    } else if(abre&&otroPlano==='auto'){
+      // La cámara empieza en la acción y abre hasta incluir la reacción de los dos.
+      const u=suave((t-.23)/2.46);
+      const y=Math.max(.81,punto.y+.22);
+      cam([-.14+.91*u,1.53+.43*u,z+(camino?-1:1)*(3.7+1.32*u)],
+          [.57*punto.x*(1-u),y+(1.09-y)*u,z-.12],44+3*u);
+    }else cam(posicion,foco,detalle?42:47);
     render.render(escena,lente);
   }};
 }

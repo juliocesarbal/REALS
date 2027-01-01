@@ -1,0 +1,247 @@
+[
+  {
+    "id": "7716275370185526548",
+    "principio": "perspectiva",
+    "tecnica": "Convertí un puesto obligado en el único lugar desde donde se puede detectar una pista que el otro personaje pasó por alto.",
+    "prueba": "¿Qué detalle del objeto ve quien está quieto que se le escapa a quien pasa?",
+    "imagen": "Encuadrá de frente al observador dentro de un marco y contrastá ese plano con el avance del otro hacia cámara."
+  },
+  {
+    "id": "7716338233642061057",
+    "principio": "intercambio",
+    "tecnica": "Dale peso físico a una deuda afectiva para que la acumulación deje rastro y revele quién la cobra.",
+    "prueba": "¿En qué momento el estado del objeto permite identificar a quien saca provecho?",
+    "imagen": "Pasá de un retrato del protagonista a un plano abierto que lo empequeñezca junto a su interlocutor."
+  },
+  {
+    "id": "7714430564216081685",
+    "principio": "vinculo",
+    "tecnica": "Dejá que un personaje interprete una ausencia como rechazo hasta que el segundo haga visible que también espera compañía.",
+    "prueba": "¿Qué gesto del segundo personaje permite corregir la lectura del primero?",
+    "imagen": "Mostrá un hueco junto al personaje sentado y recuperá el eje frontal cuando el segundo ocupe ese lugar."
+  },
+  {
+    "id": "7724035513400757535",
+    "principio": "eleccion",
+    "tecnica": "Hacé que una elección descubra el compromiso que el otro personaje adquirió tiempo atrás al tomar la misma decisión.",
+    "prueba": "¿Qué consecuencia anterior cambia lo que entendemos de la elección actual?",
+    "imagen": "Cortá de la espalda de quien decide al rostro de quien recibe la decisión, con el útil iluminado entre ambos."
+  },
+  {
+    "id": "7724440389301701918",
+    "principio": "eleccion",
+    "tecnica": "Planteá un alivio inmediato que exige trasladarle el costo al otro personaje y dejá que rechazarlo también tenga un precio.",
+    "prueba": "¿Podés señalar quién paga el costo si el protagonista entrega el objeto o se lo queda?",
+    "imagen": "Mostrá una señal roja sobre la espalda del personaje con un encuadre cerrado que la separe del fondo."
+  },
+  {
+    "id": "7720694430419733773",
+    "principio": "plazo",
+    "tecnica": "Descontá tiempo cuando el personaje decide ayudar y hacé que al llegar encuentre inutilizable su plan de siempre.",
+    "prueba": "¿Se ve cuánto tiempo costó la ayuda y qué opción perdió por ese retraso?",
+    "imagen": "Seguí de espaldas a los dos personajes con el reloj visible y cortá a un interior de luz cálida."
+  },
+  {
+    "id": "7723355980095917342",
+    "principio": "pista",
+    "tecnica": "Mostrá una marca que parezca ornamental y usala más tarde para probar que el otro personaje ya conocía ese lugar.",
+    "prueba": "¿Reconocés la misma marca antes de que alguien explique de dónde la conoce?",
+    "imagen": "Aislá al personaje inmóvil bajo una luz puntual y dejá una marca de color legible sobre su silueta."
+  },
+  {
+    "id": "7720694250630958367",
+    "principio": "inversion",
+    "tecnica": "Hacé pasar una rutina por azar hasta que una prueba material revele que uno de los dos había anticipado el resultado.",
+    "prueba": "¿Qué dato visible del objeto vuelve sospechosa la rutina establecida al principio?",
+    "imagen": "Cortá de una carrera frontal a un contrapicado quieto y destacá el suelo con una luz de color."
+  },
+  {
+    "id": "7724036293876780301",
+    "principio": "vinculo",
+    "tecnica": "Repetí una señal que daba miedo al comienzo y cambiá su procedencia para que responderla sea un gesto de confianza.",
+    "prueba": "¿Podés señalar de dónde llega cada señal y qué hace distinto el protagonista al oírla?",
+    "imagen": "Pasá de un general nocturno a un detalle cálido del objeto con la marca bien enfocada."
+  },
+  {
+    "id": "7722994388942589215",
+    "principio": "pista",
+    "tecnica": "Mostrá primero el lugar preparado para alguien ausente y dejá que su objeto revele después qué vínculo se perdió.",
+    "prueba": "¿El espacio vacío ya sugiere una ausencia antes de que el objeto aclare de quién se trata?",
+    "imagen": "Cortá de una figura en el umbral a un lugar desocupado y conservá en cuadro un objeto ordenado para quien falta."
+  },
+  {
+    "id": "7723882540620107022",
+    "principio": "poder",
+    "tecnica": "Hacé que cada uso deje un cambio visible en el objeto y que esa progresión desemboque en un problema de precisión.",
+    "prueba": "¿El último intento exige aplicar lo aprendido con precisión además de acumular fuerza?",
+    "imagen": "Pasá del general que presenta la norma al objeto en primer término, con la reacción del otro detrás."
+  },
+  {
+    "id": "7717143849570700564",
+    "principio": "plazo",
+    "tecnica": "Mostrá un plazo que afecta a los dos y dejá que al agotarse su consecuencia sea distinta para cada personaje.",
+    "prueba": "¿Se distingue quién conserva lo compartido y a quién le vuelve a correr el plazo?",
+    "imagen": "Encuadrá las manos unidas con la cuenta visible encima y abrí después para ubicar a ambos en el espacio."
+  },
+  {
+    "id": "7718143087586905345",
+    "principio": "pista",
+    "tecnica": "Hacé que el refugio parezca seguro hasta que el protagonista descubra un detalle físico que solo tendría sentido en una trampa.",
+    "prueba": "¿Qué detalle del objeto permite deducir la trampa antes de que el otro se delate?",
+    "imagen": "Ubicá el objeto desde arriba y bajá al nivel de quien debe reaccionar para pasar de la regla a sus consecuencias."
+  },
+  {
+    "id": "7724263367774375186",
+    "principio": "poder",
+    "tecnica": "Separá el progreso del prestigio haciendo que incluso una derrota deje una mejora aprovechable en el objeto.",
+    "prueba": "¿Se ve qué ganó el personaje en el objeto justo después de perder el primer desafío?",
+    "imagen": "Mostrá el objeto sostenido a la altura del torso y concentrá el destello y las partículas en el instante de activación."
+  },
+  {
+    "id": "7719606233203789077",
+    "principio": "inversion",
+    "tecnica": "Dale un uso generoso a la habilidad por la que se juzga al personaje y medí su cambio por lo que se arriesga a perder.",
+    "prueba": "¿Qué arriesga quien recupera el objeto y por qué decide hacerlo por el otro personaje?",
+    "imagen": "Ubicá a ambos pequeños en el mismo plano elevado y distinguí a cada uno con un trazo luminoso distinto."
+  },
+  {
+    "id": "7717397603054292244",
+    "principio": "poder",
+    "tecnica": "Probá el don con una acción inocua y después hacé que la demora del mismo objeto lo vuelva poco fiable.",
+    "prueba": "¿La primera prueba permite distinguir entre un poder fallido y una respuesta tardía?",
+    "imagen": "Mostrá al operador junto al objeto que enmarca al otro personaje y cortá a un plano más cerrado de su reacción."
+  },
+  {
+    "id": "7723465339001933064",
+    "principio": "perspectiva",
+    "tecnica": "Mostrá el poder desde quien quedó desplazado y dejale un indicio que también pueda comprometerlo.",
+    "prueba": "¿El objeto permite sospechar del punto de vista del protagonista sin resolver su responsabilidad?",
+    "imagen": "Filmá en contrapicado el objeto sostenido sobre la cabeza del portador y conservá su silueta para dar escala."
+  },
+  {
+    "id": "7709974467530870017",
+    "principio": "escala",
+    "tecnica": "Hacé que un gesto cotidiano sea enorme para el otro personaje y que cambiar la emoción transforme ese efecto físico.",
+    "prueba": "¿Se entiende cómo el cambio de ánimo altera el peligro para el personaje más chico?",
+    "imagen": "Poné una construcción familiar junto a la figura enorme y cortá al detalle del efecto que produce su gesto."
+  },
+  {
+    "id": "7710324499220008225",
+    "principio": "excepcion",
+    "tecnica": "Dale al personaje aislado una destreza demasiado específica y obligalo a aprender el paso previo antes de que pueda aprovecharla.",
+    "prueba": "¿Su destreza resuelve el problema final después de que vemos qué habilidad le faltaba?",
+    "imagen": "Enfilá las líneas del entorno hacia el gesto del personaje y recortalo con luz cálida contra un fondo oscuro."
+  },
+  {
+    "id": "7719997800020249895",
+    "principio": "prohibicion",
+    "tecnica": "Vinculá un color vetado con el objeto que sostiene el beneficio de quien lo prohíbe y hacé visible el costo de devolverlo.",
+    "prueba": "¿Se entiende quién se beneficia de la prohibición cuando el objeto vuelve a su dueño?",
+    "imagen": "Aislá la pieza saturada en su plano y recuperá ese color en el espacio compartido después de devolverla."
+  },
+  {
+    "id": "7723143031993404705",
+    "principio": "inversion",
+    "tecnica": "Mostrá una imitación que parece obediencia hasta que un error obligue a quien manda a pedirle instrucciones al otro.",
+    "prueba": "¿Qué hace el personaje que parecía mandar cuando el otro altera el movimiento esperado?",
+    "imagen": "Encuadrá de perfil a la figura grande y poné junto a sus pies un elemento pequeño que fije la escala."
+  },
+  {
+    "id": "7719948418457586977",
+    "principio": "excepcion",
+    "tecnica": "Enseñá cómo se interpreta una señal con un caso fácil y dejá en suspenso la del segundo personaje cuando se salga del patrón.",
+    "prueba": "¿El primer caso permite entender por qué desconcierta la segunda señal?",
+    "imagen": "Desde arriba, agrupá a los dos personajes alrededor del objeto y reservá aire para el rótulo de la señal."
+  },
+  {
+    "id": "7724414755548433703",
+    "principio": "pista",
+    "tecnica": "Usá un objeto protector para sugerir que cierto contacto sería el primero y sembrá un recuerdo que contradiga esa suposición.",
+    "prueba": "¿Al releer el primer plano se reconoce que el objeto oculta un hecho previo?",
+    "imagen": "Encuadrá de perfil el contacto de una mano con el objeto y proyectá una sombra que sitúe al otro personaje."
+  },
+  {
+    "id": "7722755864838409511",
+    "principio": "competencia",
+    "tecnica": "Definí qué ayuda está vedada en el duelo y dejá que el personaje relegado aporte apoyo físico sin ocupar el turno ajeno.",
+    "prueba": "¿Se distingue quién aporta el apoyo y quién ejecuta la acción del duelo?",
+    "imagen": "Pasá de ras de suelo a cenital al despegar el personaje y dejá visible el punto de apoyo que usa el otro."
+  },
+  {
+    "id": "7720240090181618965",
+    "principio": "prohibicion",
+    "tecnica": "Mostrá cómo una prohibición obliga a cambiar un gesto de uso diario y deja al descubierto la limitación de quien dicta la regla.",
+    "prueba": "¿El mismo objeto permite ver la incomodidad de obedecer y la ventaja de quien impuso la regla?",
+    "imagen": "Cortá de quien hace cumplir la regla a una zancada del otro personaje y sostené la palabra clave con contorno grueso."
+  },
+  {
+    "id": "7720529722156846356",
+    "principio": "escala",
+    "tecnica": "Acumulá consecuencias pequeñas hasta que el objeto impida una acción normal y la aparición del otro personaje agrave el problema.",
+    "prueba": "¿La aparición del segundo personaje empeora el efecto físico que parecía venir a resolver?",
+    "imagen": "Empezá con el personaje solo y abrí lateralmente hasta mostrar el volumen del objeto junto a su silueta."
+  },
+  {
+    "id": "7723112534907145492",
+    "principio": "vinculo",
+    "tecnica": "Volvé visible una promesa con una acción compartida y retirala cuando el don de uno de los personajes cambie sus prioridades.",
+    "prueba": "¿Qué acción deja de compartir con el otro cuando su habilidad se vuelve pública?",
+    "imagen": "Pasá de los dos juntos frente a un marco contrastado a un plano bajo que reserve aire sobre quien se eleva."
+  },
+  {
+    "id": "DhiSswrOc4K",
+    "principio": "competencia",
+    "tecnica": "Mostrá el intento en solitario y quién controla el acceso al objeto para que se entienda dónde está la desventaja.",
+    "prueba": "¿La imagen alcanza para distinguir a quien intenta progresar de quien tiene el objeto a su alcance?",
+    "imagen": "Encuadrá las manos del primero en primer término y mostrá de frente al segundo avanzando con el objeto en brazos."
+  },
+  {
+    "id": "7720316097471237396",
+    "principio": "pista",
+    "tecnica": "Dale al objeto una señal que parezca acreditar su origen y hacé que el segundo personaje demuestre que se puede imitar.",
+    "prueba": "¿En qué momento la marca deja de servir como prueba del origen del objeto?",
+    "imagen": "Separá la silueta del objeto contra un fondo despejado y reservá el brillo metálico para el detalle que lo distingue."
+  },
+  {
+    "id": "7719217649737157909",
+    "principio": "excepcion",
+    "tecnica": "Hacé que alguien excluido de una rutina entienda qué le cuesta sostenerla al otro y encuentre una forma de compartir el trabajo.",
+    "prueba": "¿El uso final del objeto muestra cómo se repartió el trabajo que antes recaía en uno solo?",
+    "imagen": "Mostrá el espacio habitual desde arriba y retrocedé al final para descubrir el equipo de trabajo dentro del cuadro."
+  },
+  {
+    "id": "7720693475137637684",
+    "principio": "competencia",
+    "tecnica": "Dale al personaje más débil el derecho de fijar la prueba y hacé que elija a partir de un rasgo que ya vimos en su rival.",
+    "prueba": "¿El rasgo encuadrado al comienzo permite entender por qué el personaje elige esa prueba?",
+    "imagen": "Abrí con un primer plano ladeado del rival y conservá en foco el rasgo físico que define la prueba."
+  },
+  {
+    "id": "7714020268825496852",
+    "principio": "eleccion",
+    "tecnica": "Hacé que un gesto de cuidado parezca un compromiso hasta que una decisión visible revele qué valoró el otro personaje.",
+    "prueba": "¿Antes de la elección se pueden distinguir las señales de afecto del gesto que la vuelve definitiva?",
+    "imagen": "Mostrá la escena desde detrás de quien decide y cerrá sobre el rostro inmóvil de quien recibe la consecuencia."
+  },
+  {
+    "id": "7723296859036372245",
+    "principio": "escala",
+    "tecnica": "Repetí una consecuencia pequeña y hacé que el intento de evitarla produzca la versión más grande.",
+    "prueba": "¿La última escalada se debe a lo que hizo el protagonista para escapar del primer efecto?",
+    "imagen": "Repetí el detalle de color del objeto en dos espacios y seguí la silueta arrastrada hacia un fondo luminoso."
+  },
+  {
+    "id": "7721064622798785812",
+    "principio": "prohibicion",
+    "tecnica": "Invalidá el uso que antes resolvió la prueba y dejá un descuido visible del otro personaje que permita improvisar.",
+    "prueba": "¿El nuevo desenlace se apoya en una pista visible después de quedar inutilizado el truco anterior?",
+    "imagen": "Mostrá la zona de juego desde arriba y recuperá el plano abierto para ubicar al jugador detrás de su rival."
+  },
+  {
+    "id": "7710568165973036321",
+    "principio": "vinculo",
+    "tecnica": "Dejá que un objeto anuncie una ayuda futura de alguien hostil y usá esa contradicción para cambiar cómo se observan los dos.",
+    "prueba": "¿La contradicción entre la imagen y el trato actual cambia una decisión inmediata del protagonista?",
+    "imagen": "Hacé aparecer una figura translúcida encima del objeto y pasá a planos medios que muestren la diferencia de altura."
+  }
+]

@@ -14,7 +14,7 @@ import time
 from contextlib import closing, contextmanager, nullcontext
 
 from .clave_telegram import cargar, cargar_titular, directorio
-from . import opinion
+from . import notas, opinion
 
 
 ACCIONES = {"a": ("✅ Aprobar", "aprobada"), "e": ("⏸ En espera", "en espera"),
@@ -127,6 +127,7 @@ def abrir(ruta=None):
     opinion.instalar(db)
     from . import subida
     subida.instalar(db)
+    notas.instalar(db)
     return db
 
 
@@ -201,7 +202,7 @@ def botones(marcado):
         return []
 
 
-def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=None):
+def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=None,sello_esperado=None):
     from . import finales, subida
     if not titulo.strip() or len(titulo)>200 or api.cfg['token'] in titulo:
         raise ValueError("Revisa el título.")
@@ -219,6 +220,9 @@ def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=
     mensaje = None
     with db:
         db.execute('BEGIN IMMEDIATE')
+        if sello_esperado is not None:
+            from .despacho import _comprobar_sello
+            _comprobar_sello(db, api.cfg, sello_esperado)
         anterior = db.execute("SELECT * FROM entregas WHERE bot=? AND chat=? AND sha=?",
                               (bot,chat,sha)).fetchone()
         if anterior and anterior['mensaje']:
@@ -227,6 +231,21 @@ def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=
             llave, titulo = anterior["llave"], anterior["titulo"]
             mensaje = subida.retomar(db,llave,invitado)
         else:
+            if origen:
+                equivalente = db.execute("""SELECT e.sha,e.estado FROM entregas e
+                    LEFT JOIN subidas s ON e.llave=s.llave WHERE e.bot=? AND e.chat=?
+                    AND (e.sha=? OR s.origen=?) AND e.estado!='rechazo API'
+                    ORDER BY e.rowid DESC LIMIT 1""", (bot,chat,origen,origen)).fetchone()
+                if equivalente:
+                    if equivalente['estado'] == 'sin confirmar':
+                        raise ValueError("Entrega sin confirmar. Comprobá el chat antes de repetir.")
+                    return f"Sin duplicar el envío · {equivalente['sha'][:12]} · {equivalente['estado']}."
+            if referencia and referencia[0] == "minecraft-ia":
+                ocupados = db.execute("""SELECT count(*) FROM entregas e JOIN subidas s ON s.llave=e.llave
+                    WHERE e.bot=? AND e.chat=? AND s.agente='minecraft-ia'
+                    AND e.estado IN ('pendiente','en espera','sin confirmar')""", (bot,chat)).fetchone()[0]
+                if ocupados >= 3:
+                    raise ValueError("La bandeja de Minecraft IA tiene tres revisiones pendientes o sin confirmar.")
             if anterior:
                 db.execute("DELETE FROM subidas WHERE llave=?",(anterior['llave'],))
                 db.execute("DELETE FROM entregas WHERE llave=?",(anterior['llave'],))
@@ -337,10 +356,12 @@ def consultar(db,api,bot,espera=0,*,asistente=None):
                 except TelegramError:
                     pass
         with db:
-            if asistente is not None and "message" in u:
-                from . import cambios
-                db.execute("BEGIN IMMEDIATE")
-                cambios.recibir(db,bot,api.cfg,u,asistente)
+            if "message" in u:
+                if asistente is not None:
+                    db.execute("BEGIN IMMEDIATE")
+                if not notas.recibir(db,bot,api.cfg,u["message"],asistente) and asistente is not None:
+                    from . import cambios
+                    cambios.recibir(db,bot,api.cfg,u,asistente)
             db.execute("""INSERT INTO cursor_bot(bot,desde) VALUES(?,?) ON CONFLICT(bot)
                           DO UPDATE SET desde=max(desde,excluded.desde)""",(bot,u['update_id']+1))
     reflejar(db,api,bot)

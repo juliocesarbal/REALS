@@ -1,8 +1,10 @@
-# Del misterio al rescate
+# Producción de aventuras
+
+La [serie actual](lotes.md) empieza por [tres referencias](../investigacion/metodo/README.md), un elenco nuevo y un gancho dentro del reel. La guía siguiente conserva el procedimiento de los pilotos de *El último farol*.
 
 ## Formato vigente de dos minutos
 
-Consultá la [guía de montaje](aventura-v2.md) y el [catálogo para corregir desde Telegram](retoques.md). Los episodios nuevos usan grabaciones musicales existentes de procedencia comprobada. La locución de ElevenLabs marca los cortes de imagen y los subtítulos. Guardá las pistas separadas y la versión sin música. [Compará las ediciones](../../../guias/revision.html#el-ultimo-farol) antes de cerrar la revisión.
+Consultá la [guía de montaje](aventura-v2.md) y el [catálogo para corregir desde Telegram](retoques.md). Los episodios nuevos usan grabaciones musicales existentes de procedencia comprobada. La locución de ElevenLabs marca los cortes de imagen y los subtítulos. Guardá las pistas separadas y usá la [modalidad de entrega de cada fondo](lotes.md#música-y-archivos-finales). [Compará las ediciones](../../../guias/revision.html#el-ultimo-farol) antes de cerrar la revisión.
 
 ## Método del piloto corto
 

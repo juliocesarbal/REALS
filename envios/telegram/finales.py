@@ -1,4 +1,4 @@
-"""Dos copias por episodio, elegidas a partir de una misma entrega confirmada."""
+"""Copias por episodio elegidas a partir de una misma entrega confirmada."""
 import json
 from pathlib import Path
 import re
@@ -13,7 +13,7 @@ from . import despacho
 
 
 _VERSION = re.compile(r"([a-z0-9]+(?:-[a-z0-9]+)*)/v[0-9]{2,8}/[^/\\:]+\.mp4")
-TIKTOK = "final.mp4"
+FINAL = "final.mp4"
 CON_MUSICA = "final_musica.mp4"
 
 
@@ -57,37 +57,59 @@ def _estado_local(ruta):
     return info.st_ino, info.st_size, info.st_mtime_ns
 
 
-def _preparar(agente, carpeta, elegida, temporal):
-    """Tomar la base limpia de la misma versión que el máster, nunca de otra entrega."""
+def _material(agente, carpeta, elegida):
     master, sha = _fuente(agente, carpeta, elegida)
     control = despacho._control_exportacion(master)
     if control and control.get(master.name, {}).get("sha256") != sha:
         raise ValueError("El máster difiere de su ficha de exportación.")
+    unica = any(fila.get("musica_original") is True for fila in control.values())
+    if unica:
+        if (master.name != "revision.mp4" or set(control) != {"revision.mp4", "telegram.mp4"}
+                or not all(fila.get("musica_original") is True for fila in control.values())
+                or control["telegram.mp4"].get("sha256_master") != sha):
+            raise ValueError("La ficha de música original no vincula el máster y la copia móvil.")
+        movil = despacho._archivo(agente, master.with_name("telegram.mp4"))
+        if huella(movil) != control["telegram.mp4"].get("sha256"):
+            raise ValueError("La copia móvil difiere de la ficha de música original.")
+    return master, sha, control, unica
+
+
+def _fuentes(agente, master, sha, control, unica, temporal):
+    if unica:
+        return {FINAL: (master, sha)}
     fuentes = {CON_MUSICA: (master, sha)}
     limpias = [n for n in ("sin-musica.mp4", "voz-efectos.mp4") if n in control]
     if len(limpias) == 1 and master.name not in limpias:
         limpia = despacho._archivo(agente, master.with_name(limpias[0]))
-        fuentes[TIKTOK] = limpia, control[limpia.name]["sha256"]
+        fuentes[FINAL] = limpia, control[limpia.name]["sha256"]
     elif limpias:
         raise ValueError("El control no permite distinguir las dos mezclas.")
     elif master.name == "revision.mp4" and (agente == "ascii-ia" or master.with_name("base.wav").is_file()):
         # Pilotos anteriores al control de exportación y aperturas sin locución.
         from reals.remezcla import quitar_fondo
-        limpia = temporal / TIKTOK
+        limpia = temporal / FINAL
         quitar_fondo(master, limpia, instrumental=agente == "ascii-ia")
         origen = master if agente == "ascii-ia" else master.with_name("base.wav")
-        fuentes[TIKTOK] = origen, huella(limpia)
+        fuentes[FINAL] = origen, huella(limpia)
     else:
         raise ValueError("Falta la mezcla sin música de esta revisión.")
+    return fuentes
+
+
+def _preparar(agente, carpeta, elegida, temporal, material):
+    master, sha, control, unica = material
     datos = {}
-    for nombre, (origen, esperada) in fuentes.items():
+    for nombre, (origen, esperada) in _fuentes(agente, master, sha, control, unica, temporal).items():
         copia = temporal / nombre
         if not copia.exists():
             shutil.copyfile(origen, copia)
         if huella(copia) != esperada:
             raise ValueError(f"El archivo de origen de {nombre} cambió.")
         datos[nombre] = dict(archivo=origen.relative_to(carpeta).as_posix(), sha256=esperada)
-    return dict(sha256_telegram=elegida["sha"], archivos=datos)
+    registro = dict(sha256_telegram=elegida["sha"], archivos=datos)
+    if unica:
+        registro["musica_original"] = True
+    return registro
 
 
 def _existentes(carpeta):
@@ -95,7 +117,7 @@ def _existentes(carpeta):
     archivos = {}
     for ruta in carpeta.iterdir():
         nombre = ruta.name.lower()
-        if nombre in (TIKTOK, CON_MUSICA):
+        if nombre in (FINAL, CON_MUSICA):
             if nombre in archivos or ruta.resolve() != ruta or not ruta.is_file():
                 raise ValueError("Hay nombres duplicados o enlaces en los videos finales.")
             archivos[nombre] = (ruta.name, _estado_local(ruta))
@@ -103,7 +125,7 @@ def _existentes(carpeta):
 
 
 def _instalar(carpeta, registro, anteriores, temporal, datos):
-    """Ante un fallo en cualquiera de los dos reemplazos, volver a la pareja anterior."""
+    """Ante un fallo de instalación, restaurar las copias administradas anteriores."""
     resguardo = temporal / "anteriores"
     resguardo.mkdir()
     guardados, instalados = [], []
@@ -147,20 +169,25 @@ def sincronizar(db, llave):
         raise ValueError("Registro local de copias inválido.")
     propios = anterior.get("archivos", {})
     if "sha256" in anterior:  # La ficha antigua identificaba el único FINAL.mp4 con música.
-        propios = {TIKTOK: anterior}
+        propios = {FINAL: anterior}
     for clave, (nombre, _) in anteriores.items():
         propia = propios.get(clave)
         if not isinstance(propia, dict) or huella(carpeta / nombre) != propia.get("sha256"):
             raise ValueError(f"{nombre} tiene cambios locales.")
     if not elegida and not anteriores and not estado:
         return
-    if (elegida and anterior.get("sha256_telegram") == elegida["sha"]
-            and {n for n, _ in anteriores.values()} == {TIKTOK, CON_MUSICA}):
-        return
+    material = _material(agente, carpeta, elegida) if elegida else None
+    if material:
+        unica = material[3]
+        esperados = {FINAL} if unica else {FINAL, CON_MUSICA}
+        if (anterior.get("sha256_telegram") == elegida["sha"] and set(propios) == esperados
+                and (anterior.get("musica_original") is True) == unica
+                and {n for n, _ in anteriores.values()} == esperados):
+            return
     registro.parent.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=registro.parent) as tmp:
         temporal = Path(tmp)
-        datos = _preparar(agente, carpeta, elegida, temporal) if elegida else None
+        datos = _preparar(agente, carpeta, elegida, temporal, material) if elegida else None
         if datos:
             (temporal / registro.name).write_text(json.dumps(datos, indent=2) + "\n", encoding="utf8")
         # No retener la base mientras se copian los videos. Una aprobación simultánea manda.

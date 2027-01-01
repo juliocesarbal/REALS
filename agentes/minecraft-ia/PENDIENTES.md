@@ -1,5 +1,15 @@
 # Minecraft IA · Seguimiento
 
+## El cielo a sus pies · Año Nuevo 2027 · V1 · 1 de enero de 2027
+
+- [x] Desarrollar una historia propia a partir del [estudio de escala, gesto y reflejos](investigacion/ano-nuevo-2027.md). Conservar el misterio de la primera imagen y su respuesta en el último plano.
+- [x] Preparar el [guion de 120 segundos](produccion/el-cielo-a-sus-pies/v01/guion.md), las tres voces, la música instrumental original, los efectos y 52 planos de cámara. Comprobar la luna, el agarre de las manoplas, el aterrizaje de Lía y la salida del agua.
+- [x] Verificar las tres copias de 120 segundos y 3.600 cuadros. El [máster](resultados/el-cielo-a-sus-pies/v01/revision.mp4) y la [copia móvil](resultados/el-cielo-a-sus-pies/v01/telegram.mp4) comparten la pista AAC de −14,9 LUFS y −0,9 dBTP. La [versión sin música](resultados/el-cielo-a-sus-pies/v01/sin-musica.mp4) conserva la imagen del máster y coincide con la codificación de `base.wav`. Sin cuadros negros ni repetidos en el barrido de luminancia.
+- [x] Revisar el [montaje](resultados/el-cielo-a-sus-pies/v01/control/continuidad.jpg), el saludo y el diálogo en mono y estéreo. Pasaron 36 pruebas del agente. Simulación local correcta con 20.459.497 bytes y SHA-256 `33f0391babd9a7c6105c4cac2a82d064564aad8506ab02897f0cfc03695613ef`. Sin envío.
+- [x] Preparar una [portada vertical](resultados/el-cielo-a-sus-pies/v01/portada-2027.jpg) de 1080 × 1920 que mantenga los rostros y el año dentro del recorte cuadrado centrado.
+- [x] Verificar el [saludo de diez segundos](resultados/el-cielo-a-sus-pies/v01/historia-2027.mp4). Son [tres planos nuevos](resultados/el-cielo-a-sus-pies/v01/control/continuidad-historia.jpg), 300 cuadros a 1080 × 1920 y audio estéreo de 48 kHz. La mezcla marca −15,5 LUFS y −3,4 dBTP.
+- [ ] Revisión editorial de Julio. Las copias de trabajo quedan en V1 hasta que se solicite una entrega.
+
 ## El último farol · Copias por plataforma · 1 de enero de 2027
 
 - [x] Dejar [final.mp4](resultados/el-ultimo-farol/final.mp4) para TikTok con voces y efectos, y [final_musica.mp4](resultados/el-ultimo-farol/final_musica.mp4) con la mezcla completa para las otras tres plataformas, junto a las carpetas de versiones.

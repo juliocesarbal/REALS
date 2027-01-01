@@ -1,0 +1,1393 @@
+{
+  "duracion": 120,
+  "frases": [
+    {
+      "inicio": 0.28,
+      "fin": 4.56,
+      "texto": "Este gigante llevaba cien años sin ver un solo fuego artificial.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 4.79,
+      "fin": 8.47,
+      "texto": "Cada Año Nuevo, el cielo estallaba justo encima de su cabeza.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 9,
+      "fin": 12.6,
+      "texto": "Y él, hecho de piedra, solo podía mirar hacia abajo.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 13,
+      "fin": 16.6,
+      "texto": "Por eso Lía se sentaba a sus pies y le contaba los colores.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 17,
+      "fin": 20.771,
+      "texto": "¡Ese fue rojo! Y ese... ¡parecía una flor azul!",
+      "voz": "lia"
+    },
+    {
+      "inicio": 21.15,
+      "fin": 22.99,
+      "texto": "Él le contestaba con un guiño.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 23.76,
+      "fin": 27.34,
+      "texto": "Pero el último día de diciembre, Lía le hizo una promesa.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 27.82,
+      "fin": 30.7,
+      "texto": "Esta noche los vas a ver. Te lo prometo.",
+      "voz": "lia"
+    },
+    {
+      "inicio": 31.3,
+      "fin": 36.58,
+      "texto": "Apiló bloques de nieve, trepó hasta su barbilla y empujó con todas sus fuerzas.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 36.96,
+      "fin": 39.576,
+      "texto": "¡Vamos, grandote! ¡Un poquito más!",
+      "voz": "lia"
+    },
+    {
+      "inicio": 40.45,
+      "fin": 41.41,
+      "texto": "Algo se movió.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 42.36,
+      "fin": 45.72,
+      "texto": "Una gotita de nieve derretida, en la punta de su nariz.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 46.43,
+      "fin": 49.47,
+      "texto": "Cayó en un charco, en el fondo de la fuente vacía.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 50.48,
+      "fin": 52.176,
+      "texto": "¿Qué hace la luna ahí abajo?",
+      "voz": "lia"
+    },
+    {
+      "inicio": 53.13,
+      "fin": 57.13,
+      "texto": "Lía miró la luna. Miró al gigante. Y salió corriendo.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 58.12,
+      "fin": 61.88,
+      "texto": "Al final del canal, dos bloques de hielo tapaban el paso del agua.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 62.52,
+      "fin": 66.12,
+      "texto": "El primero salió de un tirón. El segundo ni se movió.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 66.73,
+      "fin": 68.273,
+      "texto": "¡Ay, justo ahora!",
+      "voz": "lia"
+    },
+    {
+      "inicio": 69.23,
+      "fin": 72.75,
+      "texto": "Lía apoyó las dos botas contra el muro y tiró hacia atrás.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 73.26,
+      "fin": 74.186,
+      "texto": "¡El hielo cedió!",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 75.12,
+      "fin": 77.68,
+      "texto": "El agua corrió por el canal y llenó la fuente.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 79.27,
+      "fin": 82.39,
+      "texto": "Pero cada ola rompía la luna en mil pedacitos.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 86.4,
+      "fin": 89.36,
+      "texto": "En la torre, faltaban diez segundos para las doce.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 90.76,
+      "fin": 93.013,
+      "texto": "Dale, agüita... quedate quieta.",
+      "voz": "lia"
+    },
+    {
+      "inicio": 95,
+      "fin": 97.56,
+      "texto": "Tres. Dos. Uno.",
+      "voz": "narrador"
+    },
+    {
+      "inicio": 100.25,
+      "fin": 101.032,
+      "texto": "¡Ese fue...!",
+      "voz": "lia"
+    },
+    {
+      "inicio": 101.33,
+      "fin": 102.221,
+      "texto": "¡Dorado!",
+      "voz": "guardian"
+    },
+    {
+      "inicio": 103.12,
+      "fin": 103.88,
+      "texto": "¿Lo viste?",
+      "voz": "lia"
+    },
+    {
+      "inicio": 104.82,
+      "fin": 108.86,
+      "texto": "Sí, Lía. Ahora cerrá los ojos. Me toca contártelo a mí.",
+      "voz": "guardian"
+    },
+    {
+      "inicio": 110.82,
+      "fin": 112.569,
+      "texto": "¡Feliz Año Nuevo, grandote!",
+      "voz": "lia"
+    },
+    {
+      "inicio": 113.34,
+      "fin": 114.78,
+      "texto": "¡Feliz año, chiquita!",
+      "voz": "guardian"
+    }
+  ],
+  "palabras": [
+    {
+      "text": "Este",
+      "start": 0.28,
+      "end": 0.6
+    },
+    {
+      "text": "gigante",
+      "start": 0.64,
+      "end": 1.16
+    },
+    {
+      "text": "llevaba",
+      "start": 1.2,
+      "end": 1.64
+    },
+    {
+      "text": "cien",
+      "start": 1.72,
+      "end": 1.96
+    },
+    {
+      "text": "años",
+      "start": 2.04,
+      "end": 2.36
+    },
+    {
+      "text": "sin",
+      "start": 2.44,
+      "end": 2.52
+    },
+    {
+      "text": "ver",
+      "start": 2.6,
+      "end": 2.84
+    },
+    {
+      "text": "un",
+      "start": 2.92,
+      "end": 3.16
+    },
+    {
+      "text": "solo",
+      "start": 3.2,
+      "end": 3.4
+    },
+    {
+      "text": "fuego",
+      "start": 3.48,
+      "end": 3.72
+    },
+    {
+      "text": "artificial.",
+      "start": 3.8,
+      "end": 4.56
+    },
+    {
+      "text": "Cada",
+      "start": 4.79,
+      "end": 4.95
+    },
+    {
+      "text": "Año",
+      "start": 5.03,
+      "end": 5.19
+    },
+    {
+      "text": "Nuevo,",
+      "start": 5.27,
+      "end": 5.83
+    },
+    {
+      "text": "el",
+      "start": 5.87,
+      "end": 5.91
+    },
+    {
+      "text": "cielo",
+      "start": 6.07,
+      "end": 6.23
+    },
+    {
+      "text": "estallaba",
+      "start": 6.31,
+      "end": 6.87
+    },
+    {
+      "text": "justo",
+      "start": 6.95,
+      "end": 7.27
+    },
+    {
+      "text": "encima",
+      "start": 7.39,
+      "end": 7.67
+    },
+    {
+      "text": "de",
+      "start": 7.71,
+      "end": 7.75
+    },
+    {
+      "text": "su",
+      "start": 7.83,
+      "end": 7.91
+    },
+    {
+      "text": "cabeza.",
+      "start": 7.99,
+      "end": 8.47
+    },
+    {
+      "text": "Y",
+      "start": 9,
+      "end": 9.16
+    },
+    {
+      "text": "él,",
+      "start": 9.24,
+      "end": 9.72
+    },
+    {
+      "text": "hecho",
+      "start": 9.8,
+      "end": 9.96
+    },
+    {
+      "text": "de",
+      "start": 10.04,
+      "end": 10.12
+    },
+    {
+      "text": "piedra,",
+      "start": 10.2,
+      "end": 10.92
+    },
+    {
+      "text": "solo",
+      "start": 11,
+      "end": 11.24
+    },
+    {
+      "text": "podía",
+      "start": 11.32,
+      "end": 11.64
+    },
+    {
+      "text": "mirar",
+      "start": 11.72,
+      "end": 11.88
+    },
+    {
+      "text": "hacia",
+      "start": 11.96,
+      "end": 12.12
+    },
+    {
+      "text": "abajo.",
+      "start": 12.2,
+      "end": 12.6
+    },
+    {
+      "text": "Por",
+      "start": 13,
+      "end": 13.08
+    },
+    {
+      "text": "eso",
+      "start": 13.16,
+      "end": 13.32
+    },
+    {
+      "text": "Lía",
+      "start": 13.4,
+      "end": 13.64
+    },
+    {
+      "text": "se",
+      "start": 13.72,
+      "end": 13.8
+    },
+    {
+      "text": "sentaba",
+      "start": 13.92,
+      "end": 14.2
+    },
+    {
+      "text": "a",
+      "start": 14.24,
+      "end": 14.28
+    },
+    {
+      "text": "sus",
+      "start": 14.4,
+      "end": 14.52
+    },
+    {
+      "text": "pies",
+      "start": 14.68,
+      "end": 14.84
+    },
+    {
+      "text": "y",
+      "start": 14.92,
+      "end": 15
+    },
+    {
+      "text": "le",
+      "start": 15.04,
+      "end": 15.08
+    },
+    {
+      "text": "contaba",
+      "start": 15.16,
+      "end": 15.56
+    },
+    {
+      "text": "los",
+      "start": 15.64,
+      "end": 15.72
+    },
+    {
+      "text": "colores.",
+      "start": 15.8,
+      "end": 16.6
+    },
+    {
+      "text": "¡Ese",
+      "start": 17,
+      "end": 17.251
+    },
+    {
+      "text": "fue",
+      "start": 17.291,
+      "end": 17.411
+    },
+    {
+      "text": "rojo!",
+      "start": 17.491,
+      "end": 18.091
+    },
+    {
+      "text": "Y",
+      "start": 18.291,
+      "end": 18.371
+    },
+    {
+      "text": "ese...",
+      "start": 18.451,
+      "end": 18.931
+    },
+    {
+      "text": "¡parecía",
+      "start": 19.091,
+      "end": 19.571
+    },
+    {
+      "text": "una",
+      "start": 19.651,
+      "end": 19.731
+    },
+    {
+      "text": "flor",
+      "start": 19.891,
+      "end": 20.051
+    },
+    {
+      "text": "azul!",
+      "start": 20.131,
+      "end": 20.771
+    },
+    {
+      "text": "Él",
+      "start": 21.15,
+      "end": 21.39
+    },
+    {
+      "text": "le",
+      "start": 21.55,
+      "end": 21.63
+    },
+    {
+      "text": "contestaba",
+      "start": 21.71,
+      "end": 22.19
+    },
+    {
+      "text": "con",
+      "start": 22.27,
+      "end": 22.43
+    },
+    {
+      "text": "un",
+      "start": 22.47,
+      "end": 22.51
+    },
+    {
+      "text": "guiño.",
+      "start": 22.59,
+      "end": 22.99
+    },
+    {
+      "text": "Pero",
+      "start": 23.76,
+      "end": 23.92
+    },
+    {
+      "text": "el",
+      "start": 23.96,
+      "end": 24
+    },
+    {
+      "text": "último",
+      "start": 24.08,
+      "end": 24.4
+    },
+    {
+      "text": "día",
+      "start": 24.48,
+      "end": 24.64
+    },
+    {
+      "text": "de",
+      "start": 24.68,
+      "end": 24.72
+    },
+    {
+      "text": "diciembre,",
+      "start": 24.8,
+      "end": 25.68
+    },
+    {
+      "text": "Lía",
+      "start": 25.76,
+      "end": 26
+    },
+    {
+      "text": "le",
+      "start": 26.08,
+      "end": 26.16
+    },
+    {
+      "text": "hizo",
+      "start": 26.2,
+      "end": 26.4
+    },
+    {
+      "text": "una",
+      "start": 26.48,
+      "end": 26.56
+    },
+    {
+      "text": "promesa.",
+      "start": 26.64,
+      "end": 27.34
+    },
+    {
+      "text": "Esta",
+      "start": 27.82,
+      "end": 28.14
+    },
+    {
+      "text": "noche",
+      "start": 28.22,
+      "end": 28.54
+    },
+    {
+      "text": "los",
+      "start": 28.62,
+      "end": 28.78
+    },
+    {
+      "text": "vas",
+      "start": 28.86,
+      "end": 29.02
+    },
+    {
+      "text": "a",
+      "start": 29.1,
+      "end": 29.18
+    },
+    {
+      "text": "ver.",
+      "start": 29.3,
+      "end": 29.58
+    },
+    {
+      "text": "Te",
+      "start": 29.74,
+      "end": 29.82
+    },
+    {
+      "text": "lo",
+      "start": 29.9,
+      "end": 29.98
+    },
+    {
+      "text": "prometo.",
+      "start": 30.1,
+      "end": 30.7
+    },
+    {
+      "text": "Apiló",
+      "start": 31.3,
+      "end": 31.62
+    },
+    {
+      "text": "bloques",
+      "start": 31.7,
+      "end": 32.1
+    },
+    {
+      "text": "de",
+      "start": 32.14,
+      "end": 32.18
+    },
+    {
+      "text": "nieve,",
+      "start": 32.26,
+      "end": 32.9
+    },
+    {
+      "text": "trepó",
+      "start": 32.94,
+      "end": 33.3
+    },
+    {
+      "text": "hasta",
+      "start": 33.34,
+      "end": 33.54
+    },
+    {
+      "text": "su",
+      "start": 33.62,
+      "end": 33.7
+    },
+    {
+      "text": "barbilla",
+      "start": 33.78,
+      "end": 34.18
+    },
+    {
+      "text": "y",
+      "start": 34.34,
+      "end": 34.42
+    },
+    {
+      "text": "empujó",
+      "start": 34.54,
+      "end": 34.82
+    },
+    {
+      "text": "con",
+      "start": 34.9,
+      "end": 35.14
+    },
+    {
+      "text": "todas",
+      "start": 35.38,
+      "end": 35.62
+    },
+    {
+      "text": "sus",
+      "start": 35.7,
+      "end": 35.86
+    },
+    {
+      "text": "fuerzas.",
+      "start": 35.94,
+      "end": 36.58
+    },
+    {
+      "text": "¡Vamos,",
+      "start": 36.96,
+      "end": 37.483
+    },
+    {
+      "text": "grandote!",
+      "start": 37.589,
+      "end": 38.136
+    },
+    {
+      "text": "¡Un",
+      "start": 38.256,
+      "end": 38.416
+    },
+    {
+      "text": "poquito",
+      "start": 38.496,
+      "end": 38.976
+    },
+    {
+      "text": "más!",
+      "start": 39.056,
+      "end": 39.576
+    },
+    {
+      "text": "Algo",
+      "start": 40.45,
+      "end": 40.69
+    },
+    {
+      "text": "se",
+      "start": 40.77,
+      "end": 40.85
+    },
+    {
+      "text": "movió.",
+      "start": 40.93,
+      "end": 41.41
+    },
+    {
+      "text": "Una",
+      "start": 42.36,
+      "end": 42.52
+    },
+    {
+      "text": "gotita",
+      "start": 42.6,
+      "end": 43
+    },
+    {
+      "text": "de",
+      "start": 43.08,
+      "end": 43.12
+    },
+    {
+      "text": "nieve",
+      "start": 43.16,
+      "end": 43.4
+    },
+    {
+      "text": "derretida,",
+      "start": 43.48,
+      "end": 44.36
+    },
+    {
+      "text": "en",
+      "start": 44.4,
+      "end": 44.44
+    },
+    {
+      "text": "la",
+      "start": 44.52,
+      "end": 44.6
+    },
+    {
+      "text": "punta",
+      "start": 44.68,
+      "end": 44.92
+    },
+    {
+      "text": "de",
+      "start": 45,
+      "end": 45.04
+    },
+    {
+      "text": "su",
+      "start": 45.08,
+      "end": 45.16
+    },
+    {
+      "text": "nariz.",
+      "start": 45.24,
+      "end": 45.72
+    },
+    {
+      "text": "Cayó",
+      "start": 46.43,
+      "end": 46.67
+    },
+    {
+      "text": "en",
+      "start": 46.71,
+      "end": 46.75
+    },
+    {
+      "text": "un",
+      "start": 46.83,
+      "end": 46.91
+    },
+    {
+      "text": "charco,",
+      "start": 47.03,
+      "end": 47.63
+    },
+    {
+      "text": "en",
+      "start": 47.67,
+      "end": 47.71
+    },
+    {
+      "text": "el",
+      "start": 47.79,
+      "end": 47.95
+    },
+    {
+      "text": "fondo",
+      "start": 48.03,
+      "end": 48.27
+    },
+    {
+      "text": "de",
+      "start": 48.35,
+      "end": 48.43
+    },
+    {
+      "text": "la",
+      "start": 48.47,
+      "end": 48.51
+    },
+    {
+      "text": "fuente",
+      "start": 48.59,
+      "end": 48.91
+    },
+    {
+      "text": "vacía.",
+      "start": 49.03,
+      "end": 49.47
+    },
+    {
+      "text": "¿Qué",
+      "start": 50.48,
+      "end": 50.576
+    },
+    {
+      "text": "hace",
+      "start": 50.656,
+      "end": 50.896
+    },
+    {
+      "text": "la",
+      "start": 50.936,
+      "end": 50.976
+    },
+    {
+      "text": "luna",
+      "start": 51.056,
+      "end": 51.296
+    },
+    {
+      "text": "ahí",
+      "start": 51.376,
+      "end": 51.496
+    },
+    {
+      "text": "abajo?",
+      "start": 51.536,
+      "end": 52.176
+    },
+    {
+      "text": "Lía",
+      "start": 53.13,
+      "end": 53.45
+    },
+    {
+      "text": "miró",
+      "start": 53.53,
+      "end": 53.69
+    },
+    {
+      "text": "la",
+      "start": 53.77,
+      "end": 53.85
+    },
+    {
+      "text": "luna.",
+      "start": 53.89,
+      "end": 54.49
+    },
+    {
+      "text": "Miró",
+      "start": 54.73,
+      "end": 54.93
+    },
+    {
+      "text": "al",
+      "start": 54.97,
+      "end": 55.05
+    },
+    {
+      "text": "gigante.",
+      "start": 55.09,
+      "end": 55.69
+    },
+    {
+      "text": "Y",
+      "start": 56.01,
+      "end": 56.09
+    },
+    {
+      "text": "salió",
+      "start": 56.17,
+      "end": 56.49
+    },
+    {
+      "text": "corriendo.",
+      "start": 56.57,
+      "end": 57.13
+    },
+    {
+      "text": "Al",
+      "start": 58.12,
+      "end": 58.2
+    },
+    {
+      "text": "final",
+      "start": 58.28,
+      "end": 58.52
+    },
+    {
+      "text": "del",
+      "start": 58.6,
+      "end": 58.68
+    },
+    {
+      "text": "canal,",
+      "start": 58.76,
+      "end": 59.4
+    },
+    {
+      "text": "dos",
+      "start": 59.52,
+      "end": 59.64
+    },
+    {
+      "text": "bloques",
+      "start": 59.72,
+      "end": 59.96
+    },
+    {
+      "text": "de",
+      "start": 60.04,
+      "end": 60.12
+    },
+    {
+      "text": "hielo",
+      "start": 60.16,
+      "end": 60.44
+    },
+    {
+      "text": "tapaban",
+      "start": 60.56,
+      "end": 60.84
+    },
+    {
+      "text": "el",
+      "start": 60.92,
+      "end": 61
+    },
+    {
+      "text": "paso",
+      "start": 61.08,
+      "end": 61.32
+    },
+    {
+      "text": "del",
+      "start": 61.4,
+      "end": 61.48
+    },
+    {
+      "text": "agua.",
+      "start": 61.56,
+      "end": 61.88
+    },
+    {
+      "text": "El",
+      "start": 62.52,
+      "end": 62.6
+    },
+    {
+      "text": "primero",
+      "start": 62.68,
+      "end": 63.08
+    },
+    {
+      "text": "salió",
+      "start": 63.16,
+      "end": 63.4
+    },
+    {
+      "text": "de",
+      "start": 63.48,
+      "end": 63.52
+    },
+    {
+      "text": "un",
+      "start": 63.56,
+      "end": 63.6
+    },
+    {
+      "text": "tirón.",
+      "start": 63.64,
+      "end": 64.24
+    },
+    {
+      "text": "El",
+      "start": 64.44,
+      "end": 64.52
+    },
+    {
+      "text": "segundo",
+      "start": 64.6,
+      "end": 65.08
+    },
+    {
+      "text": "ni",
+      "start": 65.32,
+      "end": 65.48
+    },
+    {
+      "text": "se",
+      "start": 65.56,
+      "end": 65.64
+    },
+    {
+      "text": "movió.",
+      "start": 65.76,
+      "end": 66.12
+    },
+    {
+      "text": "¡Ay,",
+      "start": 66.73,
+      "end": 67.113
+    },
+    {
+      "text": "justo",
+      "start": 67.153,
+      "end": 67.553
+    },
+    {
+      "text": "ahora!",
+      "start": 67.633,
+      "end": 68.273
+    },
+    {
+      "text": "Lía",
+      "start": 69.23,
+      "end": 69.55
+    },
+    {
+      "text": "apoyó",
+      "start": 69.63,
+      "end": 69.95
+    },
+    {
+      "text": "las",
+      "start": 70.03,
+      "end": 70.11
+    },
+    {
+      "text": "dos",
+      "start": 70.19,
+      "end": 70.35
+    },
+    {
+      "text": "botas",
+      "start": 70.43,
+      "end": 70.67
+    },
+    {
+      "text": "contra",
+      "start": 70.75,
+      "end": 70.99
+    },
+    {
+      "text": "el",
+      "start": 71.03,
+      "end": 71.07
+    },
+    {
+      "text": "muro",
+      "start": 71.15,
+      "end": 71.39
+    },
+    {
+      "text": "y",
+      "start": 71.55,
+      "end": 71.63
+    },
+    {
+      "text": "tiró",
+      "start": 71.71,
+      "end": 71.95
+    },
+    {
+      "text": "hacia",
+      "start": 72.003,
+      "end": 72.11
+    },
+    {
+      "text": "atrás.",
+      "start": 72.19,
+      "end": 72.75
+    },
+    {
+      "text": "¡El",
+      "start": 73.26,
+      "end": 73.306
+    },
+    {
+      "text": "hielo",
+      "start": 73.386,
+      "end": 73.626
+    },
+    {
+      "text": "cedió!",
+      "start": 73.746,
+      "end": 74.186
+    },
+    {
+      "text": "El",
+      "start": 75.12,
+      "end": 75.2
+    },
+    {
+      "text": "agua",
+      "start": 75.28,
+      "end": 75.44
+    },
+    {
+      "text": "corrió",
+      "start": 75.52,
+      "end": 75.92
+    },
+    {
+      "text": "por",
+      "start": 76,
+      "end": 76.08
+    },
+    {
+      "text": "el",
+      "start": 76.12,
+      "end": 76.16
+    },
+    {
+      "text": "canal",
+      "start": 76.24,
+      "end": 76.56
+    },
+    {
+      "text": "y",
+      "start": 76.64,
+      "end": 76.72
+    },
+    {
+      "text": "llenó",
+      "start": 76.84,
+      "end": 77.04
+    },
+    {
+      "text": "la",
+      "start": 77.08,
+      "end": 77.12
+    },
+    {
+      "text": "fuente.",
+      "start": 77.2,
+      "end": 77.68
+    },
+    {
+      "text": "Pero",
+      "start": 79.27,
+      "end": 79.51
+    },
+    {
+      "text": "cada",
+      "start": 79.55,
+      "end": 79.83
+    },
+    {
+      "text": "ola",
+      "start": 79.91,
+      "end": 80.15
+    },
+    {
+      "text": "rompía",
+      "start": 80.27,
+      "end": 80.55
+    },
+    {
+      "text": "la",
+      "start": 80.63,
+      "end": 80.71
+    },
+    {
+      "text": "luna",
+      "start": 80.75,
+      "end": 80.95
+    },
+    {
+      "text": "en",
+      "start": 81.03,
+      "end": 81.11
+    },
+    {
+      "text": "mil",
+      "start": 81.19,
+      "end": 81.35
+    },
+    {
+      "text": "pedacitos.",
+      "start": 81.43,
+      "end": 82.39
+    },
+    {
+      "text": "En",
+      "start": 86.4,
+      "end": 86.56
+    },
+    {
+      "text": "la",
+      "start": 86.6,
+      "end": 86.64
+    },
+    {
+      "text": "torre,",
+      "start": 86.72,
+      "end": 87.2
+    },
+    {
+      "text": "faltaban",
+      "start": 87.24,
+      "end": 87.76
+    },
+    {
+      "text": "diez",
+      "start": 87.84,
+      "end": 88
+    },
+    {
+      "text": "segundos",
+      "start": 88.08,
+      "end": 88.56
+    },
+    {
+      "text": "para",
+      "start": 88.64,
+      "end": 88.72
+    },
+    {
+      "text": "las",
+      "start": 88.8,
+      "end": 88.88
+    },
+    {
+      "text": "doce.",
+      "start": 88.96,
+      "end": 89.36
+    },
+    {
+      "text": "Dale,",
+      "start": 90.76,
+      "end": 91.173
+    },
+    {
+      "text": "agüita...",
+      "start": 91.253,
+      "end": 91.933
+    },
+    {
+      "text": "quedate",
+      "start": 91.973,
+      "end": 92.373
+    },
+    {
+      "text": "quieta.",
+      "start": 92.453,
+      "end": 93.013
+    },
+    {
+      "text": "Tres.",
+      "start": 95,
+      "end": 95.53
+    },
+    {
+      "text": "Dos.",
+      "start": 96.0,
+      "end": 96.7
+    },
+    {
+      "text": "Uno.",
+      "start": 97,
+      "end": 97.56
+    },
+    {
+      "text": "¡Ese",
+      "start": 100.25,
+      "end": 100.503
+    },
+    {
+      "text": "fue...!",
+      "start": 100.583,
+      "end": 101.032
+    },
+    {
+      "text": "¡Dorado!",
+      "start": 101.33,
+      "end": 102.221
+    },
+    {
+      "text": "¿Lo",
+      "start": 103.12,
+      "end": 103.28
+    },
+    {
+      "text": "viste?",
+      "start": 103.32,
+      "end": 103.88
+    },
+    {
+      "text": "Sí,",
+      "start": 104.82,
+      "end": 105.18
+    },
+    {
+      "text": "Lía.",
+      "start": 105.22,
+      "end": 105.62
+    },
+    {
+      "text": "Ahora",
+      "start": 106.02,
+      "end": 106.26
+    },
+    {
+      "text": "cerrá",
+      "start": 106.42,
+      "end": 106.66
+    },
+    {
+      "text": "los",
+      "start": 106.74,
+      "end": 106.82
+    },
+    {
+      "text": "ojos.",
+      "start": 106.9,
+      "end": 107.38
+    },
+    {
+      "text": "Me",
+      "start": 107.54,
+      "end": 107.62
+    },
+    {
+      "text": "toca",
+      "start": 107.7,
+      "end": 107.94
+    },
+    {
+      "text": "contártelo",
+      "start": 108.06,
+      "end": 108.5
+    },
+    {
+      "text": "a",
+      "start": 108.527,
+      "end": 108.553
+    },
+    {
+      "text": "mí.",
+      "start": 108.58,
+      "end": 108.86
+    },
+    {
+      "text": "¡Feliz",
+      "start": 110.82,
+      "end": 111.049
+    },
+    {
+      "text": "Año",
+      "start": 111.129,
+      "end": 111.289
+    },
+    {
+      "text": "Nuevo,",
+      "start": 111.369,
+      "end": 111.729
+    },
+    {
+      "text": "grandote!",
+      "start": 111.769,
+      "end": 112.569
+    },
+    {
+      "text": "¡Feliz",
+      "start": 113.34,
+      "end": 113.66
+    },
+    {
+      "text": "año,",
+      "start": 113.74,
+      "end": 114.06
+    },
+    {
+      "text": "chiquita!",
+      "start": 114.1,
+      "end": 114.78
+    }
+  ]
+}

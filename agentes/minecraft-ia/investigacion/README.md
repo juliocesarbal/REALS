@@ -1,5 +1,9 @@
 # Minecraft IA · Estudio de referencias
 
+## Año Nuevo 2027
+
+[Cómo mostrar lo que ve el gigante](ano-nuevo-2027.md) · [Guion de El cielo a sus pies](../produccion/el-cielo-a-sus-pies/v01/guion.md). El estudio reúne las fichas del catálogo, el trabajo de cámara y la geometría del reflejo de medianoche.
+
 ## Aventuras por turnos
 
 [184 fichas importadas de Roblox](roblox/fichas/README.md) · [Dirección editorial](../produccion/lotes/prompt.md) · [Producción por turnos](../guias/lotes.md)

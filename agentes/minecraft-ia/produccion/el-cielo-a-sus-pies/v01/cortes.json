@@ -1,0 +1,233 @@
+[
+  {
+    "voz": "narrador",
+    "desde": 0,
+    "hasta": 4.31,
+    "inicio": 0.28,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 4.54,
+    "hasta": 8.59,
+    "inicio": 4.61,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 8.67,
+    "hasta": 12.48,
+    "inicio": 8.87,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 12.75,
+    "hasta": 16.61,
+    "inicio": 12.79,
+    "velocidad": 1
+  },
+  {
+    "voz": "lia",
+    "desde": 0,
+    "hasta": 3.88,
+    "inicio": 16.931,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 16.68,
+    "hasta": 18.85,
+    "inicio": 21.03,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 18.95,
+    "hasta": 22.7,
+    "inicio": 23.59,
+    "velocidad": 1
+  },
+  {
+    "voz": "lia",
+    "desde": 3.94,
+    "hasta": 6.99,
+    "inicio": 27.68,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 22.79,
+    "hasta": 28.42,
+    "inicio": 31.13,
+    "velocidad": 1
+  },
+  {
+    "voz": "lia",
+    "desde": 7.025,
+    "hasta": 9.92,
+    "inicio": 36.801,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 28.53,
+    "hasta": 29.88,
+    "inicio": 40.26,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 29.99,
+    "hasta": 33.72,
+    "inicio": 42.19,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 33.79,
+    "hasta": 37.19,
+    "inicio": 46.3,
+    "velocidad": 1
+  },
+  {
+    "voz": "lia",
+    "desde": 9.96,
+    "hasta": 11.76,
+    "inicio": 50.376,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 37.32,
+    "hasta": 41.72,
+    "inicio": 52.93,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 41.76,
+    "hasta": 45.78,
+    "inicio": 57.96,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 45.86,
+    "hasta": 49.79,
+    "inicio": 62.38,
+    "velocidad": 1
+  },
+  {
+    "voz": "lia",
+    "desde": 11.79,
+    "hasta": 13.625,
+    "inicio": 66.463,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 49.85,
+    "hasta": 53.62,
+    "inicio": 69,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 53.68,
+    "hasta": 54.981,
+    "inicio": 73.066,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 55.02,
+    "hasta": 57.88,
+    "inicio": 74.94,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 57.91,
+    "hasta": 61.145,
+    "inicio": 79.18,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 61.17,
+    "hasta": 64.43,
+    "inicio": 86.29,
+    "velocidad": 1
+  },
+  {
+    "voz": "lia",
+    "desde": 13.66,
+    "hasta": 16.08,
+    "inicio": 90.593,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 64.49,
+    "hasta": 65.35,
+    "inicio": 94.783,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 65.63,
+    "hasta": 66.54,
+    "inicio": 95.81,
+    "velocidad": 1
+  },
+  {
+    "voz": "narrador",
+    "desde": 66.943,
+    "hasta": 67.76,
+    "inicio": 96.743,
+    "velocidad": 1
+  },
+  {
+    "voz": "lia",
+    "desde": 16.115,
+    "hasta": 17.089,
+    "inicio": 100.058,
+    "velocidad": 1
+  },
+  {
+    "voz": "guardian",
+    "desde": 0,
+    "hasta": 1.22,
+    "inicio": 101.261,
+    "velocidad": 1
+  },
+  {
+    "voz": "lia",
+    "desde": 17.125,
+    "hasta": 18.042,
+    "inicio": 102.965,
+    "velocidad": 1
+  },
+  {
+    "voz": "guardian",
+    "desde": 1.28,
+    "hasta": 5.65,
+    "inicio": 104.58,
+    "velocidad": 1
+  },
+  {
+    "voz": "lia",
+    "desde": 18.078,
+    "hasta": 20.08,
+    "inicio": 110.567,
+    "velocidad": 1
+  },
+  {
+    "voz": "guardian",
+    "desde": 5.69,
+    "hasta": 7.76,
+    "inicio": 112.71,
+    "velocidad": 1
+  }
+]

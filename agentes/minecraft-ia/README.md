@@ -2,6 +2,12 @@
 
 [Producción por turnos en el VPS](guias/lotes.md) · [184 referencias importadas de Roblox](investigacion/roblox/fichas/README.md) · [Prompt editorial](produccion/lotes/prompt.md)
 
+**El cielo a sus pies · Año Nuevo 2027** · [Reel de dos minutos](resultados/el-cielo-a-sus-pies/v01/revision.mp4) · [Copia móvil](resultados/el-cielo-a-sus-pies/v01/telegram.mp4) · [Sin música](resultados/el-cielo-a-sus-pies/v01/sin-musica.mp4)
+
+El guardián de la plaza lleva cien años oyendo los fuegos artificiales sin poder verlos. Esta vez Lía le promete que a medianoche va a ver los colores. La V1 queda en revisión local.
+
+[Saludo de diez segundos](resultados/el-cielo-a-sus-pies/v01/historia-2027.mp4) · [Portada para redes](resultados/el-cielo-a-sus-pies/v01/portada-2027.jpg) · [Fotograma del cierre](resultados/el-cielo-a-sus-pies/v01/portada.jpg) · [Guion y texto para acompañar el reel](produccion/el-cielo-a-sus-pies/v01/guion.md) · [Referencias](investigacion/ano-nuevo-2027.md)
+
 **El último farol** · [TikTok · final.mp4](resultados/el-ultimo-farol/final.mp4) · [Otras tres plataformas · final_musica.mp4](resultados/el-ultimo-farol/final_musica.mp4)
 
 Ambos videos mantienen las voces, los efectos y los subtítulos. El segundo incluye *Numbers* con el volumen un 20 % más bajo que en la V2. La [prueba local con otra canción](../../guias/musica.md) sigue disponible por separado.
@@ -22,6 +28,8 @@ Nara persigue al ladrón de los faroles y descubre por qué hay una luz en cada 
 Desde esta carpeta, [producir.py](producir.py) reutiliza los recursos de la edición elegida. Las órdenes siguientes verifican las copias existentes y muestran el plan para la siguiente versión. Al quitar `--plan` se genera una versión en una carpeta libre. La última operación es una simulación de Telegram.
 
 ```powershell
+python -B producir.py 1 --episodio cielo --comprobar
+python -B producir.py 2 --episodio cielo --plan
 python -B producir.py 3 --episodio farol --comprobar
 python -B producir.py 4 --episodio farol --solo-fondo --pista original --plan
 ```

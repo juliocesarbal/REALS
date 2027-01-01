@@ -2,6 +2,7 @@
 
 ## Versiones de 120 segundos
 
+- [El cielo a sus pies · V1](el-cielo-a-sus-pies/v01/guion.md) · Año Nuevo 2027 · [Acciones](el-cielo-a-sus-pies/v01/acciones.json) · [Mezcla y subtítulos](el-cielo-a-sus-pies/v01/montaje.json) · [Saludo para historias](../reals/cielo/historia.py)
 - [El último farol · V2](el-ultimo-farol/v02/guion.md) · Numbers · [Flujo](../guias/aventura-v2.md) · [Mezcla y subtítulos](el-ultimo-farol/v02/montaje.json)
 
 El [catálogo de edición](../guias/retoques.md) conserva la referencia temporal del material que recibió el titular.

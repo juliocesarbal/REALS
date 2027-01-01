@@ -2,6 +2,14 @@
 
 ## Grabaciones de la edición de 120 segundos
 
+### El cielo a sus pies · Año Nuevo 2027 · V1
+
+Los originales se conservan en `privados/el-cielo-a-sus-pies/v01/`. El [guion](../produccion/el-cielo-a-sus-pies/v01/guion.md) y los [cortes](../produccion/el-cielo-a-sus-pies/v01/cortes.json) permiten reconstruir las 31 intervenciones.
+
+- Brian CM narra en `narrador.mp3`, Antonia interpreta a Lía en `lia.mp3` y Abuelo Ramón al guardián en `guardian.mp3`. Voces de ElevenLabs v4. Las marcas de narración se prepararon con Scribe y se ajustaron al montaje.
+- Sound generó el instrumental original de 120 segundos, conservado como `musica.wav`. El [motor de efectos](../reals/cielo/sonido.py) sintetiza los pasos, la gota, el hielo, la corriente, las campanadas y los estallidos.
+- Los [modelos y la plaza](../reals/cielo/escena.mjs) son propios. El [retrato y los planos del saludo](../reals/cielo/portada.mjs) reutilizan las figuras, el vestuario y las luces de la historia. La mezcla del saludo sale de los últimos diez segundos del episodio.
+
 ### El último farol · V2
 
 *Numbers* · TEMPOREX · aporte de Julio · [Aporte para el piloto de Roblox](../../roblox-ia/produccion/la-ultima-letra/README.md). Copia instrumental aportada por Julio para el montaje privado. El [estudio de FinyWAR](../investigacion/finywar-musica.md) distingue el crédito de YouTube de las versiones sin identificar en Instagram. Conservar la copia sin música para elegir el audio al publicar.

@@ -4,6 +4,7 @@
 
 ## Próximas decisiones
 
+- [ ] Validar en el VPS el perfil privado de Postiz y su MCP con la cuenta del servicio. Medir una primera publicación solo tras la aprobación de una tarjeta nueva que anuncie los tres canales. Verificar el resultado de cada red antes de repetir cualquier envío dudoso.
 - [ ] Revisión de Julio de [El cielo a sus pies · Año Nuevo 2027](resultados/el-cielo-a-sus-pies/v01/telegram.mp4). La V1 ya verificada sigue local.
 - [ ] Conservar por separado decisiones del titular y opiniones del invitado sobre las ediciones de [El último farol](resultados/README.md). Consultar cada acuse antes de retomar entregas.
 - [ ] Antes del traslado autorizado, rotar el token, actualizar las credenciales activas y trasladar en privado la base, los perfiles, la música y los medios pendientes. Mantener un solo receptor.
@@ -11,6 +12,7 @@
 
 ## Serie · 1 de enero de 2027
 
+- [x] Integrar los textos de Instagram, Facebook y YouTube en el mismo guion. Preparar el [alta de Postiz](../../envios/postiz/README.md) y vincular la aprobación del titular al máster con música y a sus tres destinos. Verificar con datos ficticios la pausa, los reinicios, las respuestas inciertas y la protección de las tarjetas privadas.
 - [x] Reemplazar las tres tandas por una producción activa, hasta tres pendientes incluyendo En espera, y recuperación de la misma versión ante reinicios.
 - [x] Separar conceptos, reparto, guion, comprobación y control visual. Integrar el gancho en el mismo reel, sin avance ni portada. Rotar elenco, guion, mundo, dinámica y resolución.
 - [x] Incorporar [184 fichas](investigacion/metodo/README.md) y [dos estudios de suspenso](investigacion/suspenso.md) con pruebas de aplicación y retorno.

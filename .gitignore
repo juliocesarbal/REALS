@@ -36,6 +36,8 @@ credenciales.*
 .pypirc
 *.pem
 *.key
+postiz.json
+postiz.activo
 *.p12
 *.pfx
 *.jks

@@ -1,6 +1,6 @@
 # Aprobar una versión desde Telegram
 
-> Para el piloto en uso, consultá el [bot de revisión privada y opinión independiente](bot.md). Esta página describe una posible fase posterior. La publicación automática permanece fuera del proyecto activo.
+> Consultá el [bot de revisión privada y opinión independiente](bot.md) y la [activación de Postiz para las tres redes de Minecraft IA](../envios/postiz/README.md). Esta página conserva la propuesta anterior para una futura ampliación a otros destinos.
 
 **Diseño para la etapa de publicación · 31 de diciembre de 2026 UTC.** Los nombres de estados son una propuesta de integración. Esta guía no registra un bot, envía mensajes ni pone servicios en marcha. Todo ejemplo usa datos ficticios. La aprobación de una versión tiene alcance finito y cada red conserva su propio resultado. Los requisitos técnicos de cada destino están en [Publicación por red](redes.md).
 

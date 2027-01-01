@@ -29,10 +29,11 @@ flowchart TD
     P -->|Con acuse e invitado configurado| C["Copia privada para opinar"]
     C --> O["Me gustó · Haría cambios · No me convenció"]
     A --> DB[("Decisión local")]
+    DB -->|Solo aprobación del titular con ficha de publicación| PS["Postiz · un MP4, tres destinos"]
     O --> OP[("Opinión independiente")]
 ```
 
-Las líneas discontinuas indican motores en diseño. El menú se actualiza sobre el mismo mensaje. Al cerrar la decisión, el titular puede iniciar una nueva versión si la huella es editable. El recorrido termina en la revisión privada. Una aprobación se vincula al contenido de esa versión y nunca activa una publicación en redes.
+Las líneas discontinuas indican motores en diseño. El menú se actualiza sobre el mismo mensaje. Al cerrar la decisión, el titular puede iniciar una nueva versión si la huella es editable. Las revisiones son privadas salvo en las nuevas tarjetas de Minecraft IA que muestran los tres destinos de [Postiz](envios/postiz/README.md), los textos y el efecto de aprobar. Cada destino tiene su propio acuse.
 
 ## Serie de Minecraft IA
 
@@ -114,6 +115,6 @@ En Roblox IA, [la mezcla](agentes/roblox-ia/reals/mezcla.py) permite marcar la v
 - **Git** conserva código, guías, pruebas, índices y parámetros. [Las exclusiones](.gitignore) dejan fuera los medios, los datos privados, los entornos de trabajo y todo lo que haya dentro de cada `resultados/` salvo su `README.md` directo. Una copia de Git requiere restaurar los [recursos privados del motor](agentes/roblox-ia/recursos/README.md) para reproducir el piloto.
 - **Telegram** guarda credenciales protegidas e historial de revisión fuera del repositorio. El mismo bot atiende a todas las líneas. Sigue disponible el comando anterior `python -m reals.telegram` para las instalaciones existentes.
 - **Compatibilidad** permite ejecutar los comandos históricos de Roblox desde la raíz. Los módulos de producción siguen en `agentes/roblox-ia/reals/`. Los agentes nuevos usan su propia carpeta y el módulo común de envíos.
-- **Pendiente** quedan los motores de 8 bits, Salud y Generativo, el despliegue al VPS, la operación nocturna y la publicación en redes. El [estado general](PENDIENTES.md) recoge lo que requiere otra decisión.
+- **Pendiente** quedan los motores de 8 bits, Salud y Generativo, el despliegue al VPS, la operación nocturna y la validación del primer piloto aprobado en las tres redes. El [estado general](PENDIENTES.md) recoge lo que requiere otra decisión.
 
 [Pruebas sin envíos](reals/README.md) · [Guía del bot](guias/bot.md) · [Flujo editorial](guias/flujo.md)

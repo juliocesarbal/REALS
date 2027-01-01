@@ -6,7 +6,9 @@ La entrada común desde la raíz es `python -m envios.telegram`. Se conserva el 
 
 En la [serie de Minecraft IA](../agentes/minecraft-ia/guias/lotes.md) hay tres lugares para revisiones abiertas. **En espera** conserva el lugar. **Aprobar** o **Denegar** lo libera. Las opiniones se registran por separado. Si querés orientar los próximos reels, respondé directamente al MP4 con `/nota Mostrá antes la pista del puente`. La observación se guarda sin modificar la decisión y puede llegar a los agentes editoriales de Codex. No incluyas información privada. Las notas funcionan incluso en el receptor básico y se distinguen de los retoques de una versión.
 
-[@reels_ia_pro_bot](https://t.me/reels_ia_pro_bot) entrega cada nuevo MP4 de revisión a dos chats privados. El titular decide sobre la versión y el invitado tiene un menú de opinión. Los identificadores y el saludo se guardan en la configuración privada del equipo. [La posible publicación futura](telegram.md) está documentada por separado y carece de conexión con estos botones.
+[@reels_ia_pro_bot](https://t.me/reels_ia_pro_bot) entrega cada nuevo MP4 de revisión a dos chats privados. El titular decide sobre la versión y el invitado tiene un menú de opinión. Los identificadores y el saludo se guardan en la configuración privada del equipo.
+
+**Cuando la tarjeta de Minecraft IA avisa que aprobar publica en tres redes**, el botón del titular solicita la publicación inmediata por [Postiz](../envios/postiz/README.md). Antes de aprobar, revisá las tres cuentas, el audio y los textos indicados. Las tarjetas privadas anteriores conservan su alcance. El [diseño para otros destinos](telegram.md) queda separado.
 
 ```mermaid
 flowchart LR

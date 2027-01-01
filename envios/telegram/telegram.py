@@ -1,4 +1,4 @@
-"""Revisión privada del titular y copia opcional con opinión independiente. Sin publicación."""
+"""Revisión privada, con publicación opcional y explícita en tarjetas nuevas de la serie."""
 import argparse
 import hashlib
 import http.client
@@ -14,7 +14,7 @@ import time
 from contextlib import closing, contextmanager, nullcontext
 
 from .clave_telegram import cargar, cargar_titular, directorio
-from . import notas, opinion
+from . import notas, opinion, publicacion
 
 
 ACCIONES = {"a": ("✅ Aprobar", "aprobada"), "e": ("⏸ En espera", "en espera"),
@@ -128,6 +128,7 @@ def abrir(ruta=None):
     from . import subida
     subida.instalar(db)
     notas.instalar(db)
+    publicacion.instalar(db)
     return db
 
 
@@ -202,7 +203,8 @@ def botones(marcado):
         return []
 
 
-def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=None,sello_esperado=None):
+def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=None,sello_esperado=None,
+           propuesta=None):
     from . import finales, subida
     if not titulo.strip() or len(titulo)>200 or api.cfg['token'] in titulo:
         raise ValueError("Revisa el título.")
@@ -247,15 +249,19 @@ def enviar(db,api,bot,archivo,titulo,*,sha_esperado=None,referencia=None,origen=
                 if ocupados >= 3:
                     raise ValueError("La bandeja de Minecraft IA tiene tres revisiones pendientes o sin confirmar.")
             if anterior:
+                db.execute("DELETE FROM postiz_fichas WHERE llave=?", (anterior["llave"],))
                 db.execute("DELETE FROM subidas WHERE llave=?",(anterior['llave'],))
                 db.execute("DELETE FROM entregas WHERE llave=?",(anterior['llave'],))
             llave = secrets.token_urlsafe(16)
             db.execute("INSERT INTO entregas(llave,bot,chat,sha,titulo,estado) VALUES(?,?,?,?,?,?)",
                        (llave,bot,chat,sha,titulo,'sin confirmar'))
             subida.reservar(db,llave,invitado,referencia,origen)
+            if propuesta is not None:
+                publicacion.reservar(db, llave, referencia, sha, origen, propuesta)
     info = campos_mp4(datos)
     teclado = menu(llave, responder=_editable(db,bot,chat,sha))
-    r = subida.transferir(db,api,bot,llave,mensaje,datos,info,leyenda(titulo,'pendiente'),teclado)
+    pie = publicacion.pie(db, llave, "pendiente") or leyenda(titulo, "pendiente")
+    r = subida.transferir(db,api,bot,llave,mensaje,datos,info,pie,teclado)
     ok = botones(r.get('reply_markup'))
     correcto = ok==botones(teclado)
     with db:
@@ -299,6 +305,9 @@ def decidir(db,bot,chat,q):
         if estado not in ('pendiente','en espera'):
             return None
         nuevo = ACCIONES[accion][1]
+        if nuevo == "aprobada" and publicacion.revision(db, llave):
+            if not publicacion.aprobar(db, llave, msg, estado):
+                return None
         db.execute("UPDATE entregas SET estado=?,fecha=CURRENT_TIMESTAMP,visible=0 WHERE llave=?",(nuevo,llave))
         db.execute("INSERT INTO decisiones(llave,accion) VALUES(?,?)",(llave,nuevo))
     if nuevo in FINALES:
@@ -310,9 +319,17 @@ def reflejar(db,api,bot):
     for fila in db.execute("SELECT * FROM entregas WHERE bot=? AND chat=? AND visible=0",
                            (bot,api.cfg['chat'])).fetchall():
         estado = fila['estado']
+        version = publicacion.revision(db, fila["llave"])
+        try:
+            pie = publicacion.pie(db, fila["llave"], estado) or leyenda(fila["titulo"], estado)
+        except (KeyError, ValueError, TypeError):
+            pie = "⚠️ Revisá la ficha de Postiz. No se pudo comprobar esta tarjeta."
+        extra = opinion.resumen(db, api.cfg, fila["llave"])
+        if len((pie+extra).encode("utf-16-le")) > 2048:
+            extra = "\n\n💬 Opinión · " + extra.rsplit(" · ", 1)[-1]
         try:
             api('editMessageCaption',{'chat_id':fila['chat'],'message_id':fila['mensaje'],
-                'caption':leyenda(fila['titulo'],estado)+opinion.resumen(db,api.cfg,fila['llave']),
+                'caption':pie+extra,
                 'reply_markup':menu(fila['llave'],estado,
                                     responder=_editable(db,bot,fila['chat'],fila['sha']))})
         except TelegramError as exc:
@@ -324,8 +341,9 @@ def reflejar(db,api,bot):
         else:
             actualizada = 1
         with db:
-            db.execute("UPDATE entregas SET visible=? WHERE llave=? AND estado=?",
-                       (actualizada,fila['llave'],estado))
+            db.execute("""UPDATE entregas SET visible=? WHERE llave=? AND estado=?
+                          AND COALESCE((SELECT revision FROM postiz_fichas WHERE llave=entregas.llave),0)=?""",
+                       (actualizada,fila['llave'],estado,version))
     opinion.reflejar(db,api,bot)
 
 
@@ -347,7 +365,14 @@ def consultar(db,api,bot,espera=0,*,asistente=None):
                 print("Revisá el estado de la tarjeta de respuesta. "+str(exc),flush=True)
         elif q.get('id'):
             es_opinion = (q.get('data') or '').startswith('o1:')
-            estado = opinion.decidir(db,bot,api.cfg,q) if es_opinion else decidir(db,bot,api.cfg['chat'],q)
+            try:
+                estado = opinion.decidir(db,bot,api.cfg,q) if es_opinion else decidir(db,bot,api.cfg['chat'],q)
+            except publicacion.Pausada as aviso:
+                estado = None
+                try:
+                    api('answerCallbackQuery', {'callback_query_id': q['id'], 'text': str(aviso), 'show_alert': True})
+                except TelegramError:
+                    pass
             if estado is not None:
                 print(("Opinión registrada · " if es_opinion else "Decisión registrada · ")+estado,flush=True)
                 try:
@@ -394,11 +419,12 @@ def receptor_unico():
 
 
 def atender(db,api,bot,segundos,*,asistente=None):
+    from . import postiz
     tareas = nullcontext()
     if asistente is not None:
         from .asistente import trabajadores
         tareas = trabajadores(db,api,bot,asistente)
-    with receptor_unico(), tareas as fallo:
+    with receptor_unico(), tareas as fallo, postiz.receptor(db, bot, api.cfg["chat"]) as despachar:
         fin = time.monotonic()+segundos if segundos else None
         print("Escuchando las decisiones del chat configurado.",flush=True)
         if asistente is not None:
@@ -410,6 +436,7 @@ def atender(db,api,bot,segundos,*,asistente=None):
             try:
                 consultar(db,api,bot,25 if fin is None else min(25,max(0,int(fin-time.monotonic()))),
                           asistente=asistente)
+                despachar()
                 errores = 0
             except TelegramError as exc:
                 if not exc.temporal or errores>=7:
@@ -493,6 +520,9 @@ def main():
                                    (cfg['chat'],int(cfg['token'].split(':',1)[0]))):
                 print(f"{fila['sha'][:12]} · {fila['titulo']} · {fila['estado']} · {fila['fecha']} UTC"
                       +(" · revisar menú" if fila['visible']!=1 else ""))
+                for red, estado in db.execute("SELECT red,estado FROM postiz_destinos WHERE llave=?",
+                                              (fila["llave"],)):
+                    print(f"  Postiz · {red} · {estado}")
                 carga = db.execute("SELECT estado,intentos FROM subidas WHERE llave=?",(fila["llave"],)).fetchone()
                 if carga and carga['estado']!='confirmada':
                     print(f"  Subida · {carga['estado']} · intentos {carga['intentos']}")

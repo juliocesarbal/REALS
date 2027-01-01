@@ -199,7 +199,7 @@ def revisiones(agente, *, sello_esperado=None):
 
 
 def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, destino_esperado=None,
-              sello_esperado=None):
+              sello_esperado=None, propuesta=None):
     """Valida una versión final y la entrega a los chats configurados, una sola vez."""
     ruta = _archivo(agente, archivo)
     if not isinstance(titulo, str) or not titulo.strip():
@@ -224,6 +224,14 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, dest
     if any(valor in encabezado for valor in privados):
         raise ValueError("Quitá los datos privados del título.")
     fuente = _origen_controlado(ruta, origen)
+    if propuesta is not None:
+        if (not sello_esperado or not sha_esperado or agente != "minecraft-ia" or ruta.name != "telegram.mp4"
+                or fuente != propuesta["master"] or origen != propuesta["copia"] or _reducir(ruta, campos)
+                or not _control_exportacion(ruta).get("telegram.mp4", {}).get("sha256_master")):
+            raise ValueError("Falta comprobar el máster y la copia destinados a publicación.")
+        contenido = json.dumps(propuesta["textos"], ensure_ascii=False)
+        if any(valor in contenido for valor in privados):
+            raise ValueError("Hay datos privados en los textos de publicación.")
     with closing(bot.abrir()) as db:
         _comprobar_sello(db, cfg, sello_esperado)
         anterior = _entrega(db, cfg, origen, fuente)
@@ -262,7 +270,8 @@ def finalizar(agente, archivo, titulo, *, sha_esperado=None, simular=False, dest
             raise ValueError("El bot de entrega no es el del pedido.")
         # enviar vuelve a verificar la huella y reserva la entrega en una transacción.
         return bot.enviar(db, api, identidad, ruta, encabezado, sha_esperado=huella,
-                          referencia=referencia, origen=fuente, sello_esperado=sello_esperado)
+                          referencia=referencia, origen=fuente, sello_esperado=sello_esperado,
+                          propuesta=propuesta)
 
 
 def enviar_archivo(archivo, titulo):

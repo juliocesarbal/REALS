@@ -6,6 +6,8 @@ Todos los agentes usan este único módulo. Un motor termina sus controles, guar
 
 ## Devoluciones para series
 
+La [activación de Postiz](../postiz/README.md) añade a las tarjetas nuevas de Minecraft IA las cuentas y los tres textos públicos. Una aprobación del titular guarda las tres solicitudes junto con la decisión. El receptor usa un solo hilo de trabajo para la carga y refleja el resultado por red en la tarjeta. Las opiniones, notas y decisiones de tarjetas sin esa ficha conservan su alcance privado.
+
 El titular puede responder directamente al MP4 con `/nota` y una observación editorial de hasta 1.500 caracteres. El [receptor](notas.py) valida el mensaje, la identidad y la revisión, guarda la nota en SQLite y la separa de los pedidos de edición. La nota no modifica botones, no dispara una nueva versión ni cambia el estado. Funciona con `atender` y con `atender --asistente`. El invitado conserva su menú independiente.
 
 El [productor de Minecraft IA](../../agentes/minecraft-ia/guias/lotes.md) lee las decisiones y la última nota de cada revisión reciente. La reserva de esa línea cuenta hasta tres tarjetas pendientes, en espera o con subida sin confirmar del mismo titular y bot. El límite se aplica también a los envíos manuales identificados de la línea. Las otras temáticas conservan su circuito.

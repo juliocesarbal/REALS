@@ -58,6 +58,8 @@ Transferí solo ese JSON por un canal privado al administrador del VPS. Instalal
 
 ## 3. Probar antes de dejarlo en espera
 
+Para que **Aprobar** solicite la publicación directa en Instagram, la página de Facebook y YouTube, ejecutá el [alta única de Postiz](../../../envios/postiz/README.md) con el usuario del servicio. El productor y el receptor deben ver el mismo perfil. Sin esa activación, la revisión sigue siendo privada. Las mismas órdenes de estas unidades sirven para ambas modalidades.
+
 Las siguientes son **plantillas inactivas** para el administrador. Se necesitan dos procesos independientes. El receptor escucha decisiones y `/nota` sin lanzar ediciones por su cuenta. El productor consulta SQLite y duerme cuando no hay cupo. No instalar [el antiguo cron](crontab.example). La entrada [por turno](ejecutar-turno.sh) solo conserva el uso manual de un episodio sin envío.
 
 Base de cada unidad de servicio, duplicada con una sola orden `ExecStart` por archivo. Ajustá `PATH` al directorio que contiene Codex. El servicio y la sesión manual deben resolver el mismo `HOME` y `CODEX_HOME`.

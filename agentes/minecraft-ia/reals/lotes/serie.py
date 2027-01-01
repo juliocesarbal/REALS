@@ -8,7 +8,7 @@ import shutil
 import sys
 
 from reals import biblioteca, compresion
-from . import editorial, ideas, produccion
+from . import editorial, ideas, produccion, textos_redes
 
 ACTIVOS = ("pendiente", "en espera")
 FINALES = ("aprobada", "denegada")
@@ -79,7 +79,7 @@ def comentarios(base, filas, leer_nota):
     return respuesta
 
 
-def verificar(base, clave, fila):
+def verificar(base, clave, fila, *, propuesta=None):
     """No basta un proceso exitoso. Vincular dictamen, versión, evidencia y el MP4 real."""
     if not CLAVE.fullmatch(clave):
         raise ValueError("Identidad de producción inválida.")
@@ -160,6 +160,14 @@ def verificar(base, clave, fila):
         if (m["cuadros"] != 3600 or m["segundos"] != 120 or f.stat().st_size != m["bytes"]
                 or f.resolve() != f or biblioteca.huella(f) != m["sha256"]):
             raise ValueError("Cambió una de las copias verificadas.")
+    if propuesta is not None:
+        textos = textos_redes.desde_guion(ficha)
+        if not textos:
+            raise ValueError("Un guion histórico sin textos solo admite revisión privada.")
+        if "musica_original" not in registro or not (original or registro["pista"] == produccion.PISTA_PREDETERMINADA):
+            raise ValueError("Revisá la autorización de esta pista antes de usarla en las tres redes.")
+        propuesta.update(textos=textos, copia=sha, master=master["sha256"], pista=registro["pista"],
+                         archivo=ruta.relative_to(base/"resultados").as_posix())
     return ruta, f"{registro['titulo']} · V{v}", sha, master["sha256"]
 
 
@@ -258,6 +266,7 @@ def paso(base, cfg, canal, producir, guardar, *, ahora=None, medir=recursos, res
             raise ValueError("La identidad reservada ya existe. Comprobá el registro.")
         estado["iniciados"] += 1
         activo = estado["activo"] = {"clave": clave, "fase": "reservado", "pista": cfg["pista"],
+                    "postiz": bool(cfg.get("postiz")),
                     "modelo": cfg["modelo"], "visual": cfg["modelo_visual"], "destino": sello}
         anotar("episodio reservado")
     if activo["fase"] == "trabajando":
@@ -289,7 +298,10 @@ def paso(base, cfg, canal, producir, guardar, *, ahora=None, medir=recursos, res
                 return apartar("control técnico")
             activo.update(fase="listo", fila=fila)
             anotar("verificando entrega")
-        video, titulo, sha, master = verificar(base, clave, activo["fila"])
+        opciones = {}
+        if activo.get("postiz") and cfg.get("postiz"):
+            opciones["propuesta"] = {}
+        video, titulo, sha, master = verificar(base, clave, activo["fila"], **opciones)
         if reintento and (sha != activo["sha"] or master != activo["master"]):
             raise ValueError("Cambió la versión reservada.")
     except (ideas.CandidatoAgotado, produccion.TomaIncompatible) as error:
@@ -314,7 +326,7 @@ def paso(base, cfg, canal, producir, guardar, *, ahora=None, medir=recursos, res
     if previo["estado"] == "sin entregar" or (reintento and (previo["estado"] == "rechazo API"
             or (previo["reanudable"] and previo["sha"] == reserva))):
         try:
-            canal.finalizar("minecraft-ia", video, titulo, sha_esperado=sha, sello_esperado=sello)
+            canal.finalizar("minecraft-ia", video, titulo, sha_esperado=sha, sello_esperado=sello, **opciones)
         except Exception as error:
             activo["incidencia"] = type(error).__name__
             anotar("conciliar entrega con Telegram")

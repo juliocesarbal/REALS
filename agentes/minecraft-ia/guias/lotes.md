@@ -2,7 +2,9 @@
 
 [Volver al agente](../README.md) · [Qué aprendemos de las fichas](../investigacion/metodo/README.md) · [Perfil editable](../ops/serie.json) · [Instalación y recuperación](../ops/README.md)
 
-El proceso permanente es [Python](../orquestar.py). Cada 60 s lee la bandeja local de Telegram y verifica si hay capacidad. **Si hay tres pendientes, espera sin abrir Codex, ElevenLabs, Chromium ni FFmpeg para un episodio nuevo.** En espera ocupa un lugar. La aprobación y la denegación liberan uno. También cuentan las revisiones manuales de Minecraft IA del mismo titular. La publicación sigue fuera del circuito.
+El proceso permanente es [Python](../orquestar.py). Cada 60 s lee la bandeja local de Telegram y verifica si hay capacidad. **Si hay tres pendientes, espera sin abrir Codex, ElevenLabs, Chromium ni FFmpeg para un episodio nuevo.** En espera ocupa un lugar. La aprobación y la denegación liberan uno. También cuentan las revisiones manuales de Minecraft IA del mismo titular.
+
+El mismo guionista escribe [textos por red](../reals/lotes/textos_redes.py) dentro de su respuesta y el comprobador revisa las tres versiones. Si se activó [Postiz](../../../envios/postiz/README.md), el titular ve los textos, la mezcla y las cuentas antes de aprobar. El receptor publica el máster por versión, con música en los tres destinos, al recibir esa aprobación. Se conservan las revisiones privadas anteriores.
 
 ## Reparto de trabajo
 

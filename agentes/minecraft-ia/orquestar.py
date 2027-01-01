@@ -80,6 +80,7 @@ def procesar(*args, **kwargs):
 
 def correr(cfg, continuo, reanudar):
     from envios import telegram
+    from envios.postiz.configuracion import habilitado
     control = BASE/"resultados"/"lotes"
     anterior = None
     with lote.exclusividad(control/"orquestador.lock"):
@@ -90,7 +91,8 @@ def correr(cfg, continuo, reanudar):
                 from reals.exclusion import Ocupado
                 try:
                     with lote.turno(BASE):
-                        mensaje = serie.paso(BASE, cfg, telegram, procesar, lote.guardar, resolver=reanudar)
+                        mensaje = serie.paso(BASE, dict(cfg, postiz=habilitado()), telegram, procesar,
+                                             lote.guardar, resolver=reanudar)
                     reanudar = False
                 except Ocupado:
                     mensaje = "otro render en curso"
@@ -129,10 +131,12 @@ def main(argv=None):
         # La revisión del servidor es explícita. Las consultas de espera no arrancan Codex.
         correr(cfg, args.continuo, args.reanudar)
     else:
+        from envios.postiz.configuracion import habilitado
         print("Minecraft IA · 1 reel activo ·", cfg["pendientes"], "pendientes como máximo en Telegram")
         print("Concepto → reparto → guion → comprobación → voz y render → control visual → revisión privada")
         print(cfg["modelo"], "medium · visual", cfg["modelo_visual"], "medium")
-        print("Fondo privado ·", cfg["pista"], "· solo Telegram para revisión")
+        print("Fondo privado ·", cfg["pista"], "·", "aprobar en Telegram solicita publicación en "
+              "Instagram, Facebook y YouTube por Postiz" if habilitado() else "solo Telegram para revisión")
         print(f"Máximo {cfg['reels_dia_utc']} inicios al día UTC, {cfg['llamadas_por_reel']} consultas "
               f"y {cfg['caracteres_por_reel']} caracteres de voz por reel. Sin ejecución.")
 

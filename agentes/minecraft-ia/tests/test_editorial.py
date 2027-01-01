@@ -73,6 +73,14 @@ class Editorial(unittest.TestCase):
                          aliado=dict(nombre="Siro", diseno=perfiles[1], tono=2))
         elif "escenas" in campos:
             datos = guion(self.palabra)
+            self.assertIn("textos_redes", contrato["required"])
+            datos["textos_redes"] = {
+                "instagram": "¿Viste qué flota sobre el puente?",
+                "facebook": "María y Siro corren tras un cristal que no pueden tocar.",
+                "youtube": {"titulo": "El cristal que huyó del puente",
+                            "descripcion": "Una carrera con un rival inesperado.",
+                            "etiquetas": ["aventura", "cristal"]},
+            }
             if self.conflicto == "reconocimiento":
                 datos["camara"].update(retorno="abierto")
         else:

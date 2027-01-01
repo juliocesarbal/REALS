@@ -3,7 +3,7 @@ from itertools import product
 import json
 import re
 
-from . import conceptos, ideas
+from . import conceptos, ideas, textos_redes
 from .ideas import clave
 
 PERFILES = ("trenzas", "rulos", "cresta", "melena", "rapado", "coleta", "robot", "felino")
@@ -26,6 +26,7 @@ GUION = ideas.objeto({
     **{k: ideas.TEXTO for k in ("titulo", "recurso", "regla", "giro", "gancho")},
     "camara": ideas.objeto({k: ideas.opcion(PLANOS) for k in ("apertura", "retorno")}),
     "escenas": {"type": "array", "items": ESCENA},
+    textos_redes.CAMPO: textos_redes.ESQUEMA,
 })
 CRITERIOS = ("apertura", "reparto", "aprendizaje", "variedad", "continuidad", "desenlace")
 CONTROL = ideas.objeto({**{k: {"type": "boolean"} for k in CRITERIOS}, "motivo": ideas.TEXTO})
@@ -173,16 +174,39 @@ protagonista al suelo y entregar del protagonista al aliado. Sólo esas acciones
 No cambies de lugar cuando el objeto empieza en el suelo. En correr o saltar nunca queda en el
 suelo, tampoco al caminar. Para entregar, esperá a las dos últimas escenas. El desenlace
 resuelve la promesa inicial. No es obligatorio entregar ni encender el objeto.
+En textos_redes escribí una versión distinta para cada red a partir del primer conflicto.
+Instagram Reels: abrí con el detalle visual que sorprende. Facebook: situá a los personajes
+y el problema con una frase que se entienda por sí sola. YouTube Shorts: escribí un título
+de hasta 90 caracteres, una descripción que lo complemente y de una a cinco palabras o
+frases clave como etiquetas, sin almohadillas. Mantené el voseo y dejá el giro por descubrir,
+también en las etiquetas. Cada cadena va en una línea de texto plano y todas juntas suman
+hasta 640 caracteres. Omití enlaces, rutas, HTML, menciones y cualquier dato privado.
+Usá solo el episodio como materia prima, sin copiar títulos de referencias ni datos de notas.
 """ + json.dumps({**contexto, "evitar_apertura": anteriores[-1]["escenas"][0]["lugar"]
                   if anteriores else None}, ensure_ascii=False)
     respuesta, _ = ideas.consultar(pedido, GUION, modelo)
-    return {**respuesta, "objeto": direccion["objeto"], "direccion": direccion, "concepto": concepto,
-            "fuentes": fuentes, "referencia": fuentes["historia"]}
+    episodio = {**respuesta, "objeto": direccion["objeto"], "direccion": direccion, "concepto": concepto,
+                "fuentes": fuentes, "referencia": fuentes["historia"]}
+    try:
+        if textos_redes.desde_guion(episodio) is None:
+            raise ValueError("El nuevo borrador debe incluir los textos de publicación.")
+    except ValueError:
+        # El llamador guarda el borrador antes de validarlo. Conservar el rechazo,
+        # sin persistir el campo del modelo que podría traer datos privados.
+        episodio[textos_redes.CAMPO] = None
+    return episodio
 
 
 def validar(e, referencias, anteriores):
-    if set(e) != {*GUION["properties"], "direccion", "objeto", "concepto", "fuentes", "referencia"}:
+    campos = {*GUION["properties"], "direccion", "objeto", "concepto", "fuentes", "referencia"}
+    if set(e) - {textos_redes.CAMPO} != campos - {textos_redes.CAMPO}:
         raise ValueError("Guion incompleto.")
+    if textos := textos_redes.desde_guion(e):
+        firmas = textos_redes.firmas(textos)
+        for anterior in anteriores:
+            previo = textos_redes.desde_guion(anterior)
+            if previo and firmas & textos_redes.firmas(previo):
+                raise ValueError("Uno de los textos públicos ya se usó en otro episodio.")
     concepto = conceptos.validar(e["concepto"], anteriores)
     if (not isinstance(e["camara"], dict) or set(e["camara"]) != {"apertura", "retorno"}
             or any(p not in PLANOS for p in e["camara"].values())):
@@ -246,6 +270,8 @@ colocar, encender o entregar el objeto. También se ve el efecto elegido en la p
 escenas, con otra función narrativa al volver. Rechazá una apertura sin curiosidad, un final
 intercambiable o poderes sin correspondencia en pantalla.
 Marcá apertura, reparto, aprendizaje, variedad, continuidad y desenlace por separado.
+Si el guion incluye textos_redes, marcá apertura como falsa cuando un texto no refleje
+el conflicto inicial, repita otro texto con otra fórmula o revele el giro, incluso en las etiquetas.
 Para aprendizaje contestá la prueba de historia y verificá que la puesta y la curiosidad
 elegidas se puedan ver. Si hay suspenso, para aprobar aprendizaje debés poder responder
 su prueba. Evitá finales que dependan de preguntar al público. Rechazá referencias decorativas.

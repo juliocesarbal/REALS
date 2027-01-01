@@ -1,6 +1,6 @@
 # Entregar un episodio a cada red
 
-> La entrega operativa termina en [dos chats privados de Telegram](bot.md). La [guía de música por plataforma](../agentes/roblox-ia/guias/bibliotecas/README.md) detalla los límites de cada biblioteca y la selección en el teléfono. Ninguna de las rutas de publicación siguientes está habilitada.
+> La serie de Minecraft IA puede publicar a través de [Postiz](../envios/postiz/README.md) tras la aprobación de una tarjeta explícita en [Telegram](bot.md). Las rutas directas descritas abajo son alternativas de diseño. La [guía de música por plataforma](../agentes/roblox-ia/guias/bibliotecas/README.md) detalla los límites de cada biblioteca y la selección en el teléfono.
 
 **Guía de integración futura · fuentes oficiales consultadas el 31 de diciembre de 2026 UTC.** Las cuentas, sus permisos reales, cuotas disponibles y elegibilidad comercial aún requieren comprobación en cada servicio. Este documento no publica, programa, envía ni da de alta ninguna cuenta.
 

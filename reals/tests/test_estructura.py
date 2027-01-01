@@ -45,6 +45,7 @@ class Estructura(unittest.TestCase):
                            "resultados/uno/README.md", "resultados/audio.mp3", "resultados/ficha.md",
                            "recursos/privados/documento.txt", ".local/edicion/escena.js", ".env",
                            "recursos/.env.local", "secrets/config.json", "receptor.lock", "bot.dpapi",
+                           "postiz.json", "postiz.activo", "postiz.key",
                            "archivo/decisiones.sqlite3", "boceto.MP4", "voz.Mp3", "clip.mov", "clip.wEbM",
                            "escenas/archivo.PNG", "prueba.WAV", "animacion.blend", "mi-canal.zip",
                            "mi-canal/instalacion.py", "node_modules/ejemplo/index.js"):

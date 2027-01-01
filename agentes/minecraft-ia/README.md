@@ -6,6 +6,8 @@ Un solo reel vertical de 120 s en producción. El gancho ocurre dentro de los pr
 
 ## Empezar sin producir
 
+La [integración opcional con Postiz](../../envios/postiz/README.md) presenta en Telegram los tres textos escritos por el guionista y los canales verificados. Con la integración activa, aprobar una tarjeta que anuncie la publicación envía el máster con música a Instagram, la página de Facebook y YouTube.
+
 Desde esta carpeta, con las [dependencias](ops/README.md) instaladas, estas consultas no generan contenido ni envían mensajes.
 
 ```sh

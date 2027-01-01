@@ -53,4 +53,4 @@ La [sala de revisión](guias/revision.html) reúne cinco másteres, copias de Te
 - [Resultados de Roblox IA](agentes/roblox-ia/resultados/README.md) indica cómo abrir el MP4 con música y la base limpia en el equipo de producción.
 - [Envíos por Telegram](envios/telegram/README.md) explica cómo conectar el cierre de un video al bot. La [guía de revisión](guias/bot.md) describe las dos tarjetas privadas. El titular decide y el invitado aporta una opinión independiente.
 
-La publicación automática y el despliegue siguen aplazados. Julio gestionará manualmente la publicación del repositorio privado.
+La [integración opcional de Postiz](envios/postiz/README.md) permite al titular publicar una nueva revisión de Minecraft IA en Instagram, Facebook y YouTube al aprobarla. Se habilita por usuario en el VPS. El despliegue y la publicación del repositorio privado siguen a cargo de Julio.

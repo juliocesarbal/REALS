@@ -69,6 +69,6 @@ python -m envios.telegram finalizar roblox-ia agentes/roblox-ia/resultados/La-ul
 
 Para conectar otro agente, consultá la [llamada desde Python](../reals/README.md#integración-desde-python). El receptor de botones se ejecuta desde la raíz con `python -m envios.telegram atender`.
 
-El bot identifica la revisión por la huella del archivo. Si una entrega queda sin confirmar, [comprobá su estado](bot.md) antes de repetirla. Una decisión privada no activa publicaciones en redes. Los despliegues y la programación nocturna siguen aplazados.
+El bot identifica la revisión por la huella del archivo. Si una entrega queda sin confirmar, [comprobá su estado](bot.md) antes de repetirla. Solo las tarjetas de Minecraft IA con destinos y aviso explícito de [Postiz](../envios/postiz/README.md) permiten publicar al aprobar. Los despliegues y la programación nocturna siguen aplazados.
 
 [Cómo añadir una línea](repositorio.md) · [Inicio](../README.md)
